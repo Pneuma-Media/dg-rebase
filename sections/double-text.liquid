@@ -1,5 +1,7 @@
 <div class="block-type-double-text">
-  <img src="{{ section.settings.background_image | img_url:'1200x' }}" class="bg-image" />
+      {%-  assign alt =  section.settings.background_image.alt | default: 'hero image' %}
+      {%- assign widths = '198, 432, 642, 900, 1284, 1800' -%}
+      {{ section.settings.background_image | image_url: width: section.settings.background_image.width | image_tag: widths: widths, alt: alt, title: alt, class: 'bg-image' }}
   <div class="split container">
     <div class="left">
       {{ section.settings.richtext_1 }}

@@ -22,7 +22,7 @@
             {% render 'icon_five-stars.svg' %}
             <h3> {{ block.settings.title}}</h3>
             <p class="p xl">{{ block.settings.testimonial_quote }}</p>
-            <p class="bywho">{{ block.settings.testimonial_name }} {% if block.settings.is_verified == true %}<img src="{{ 'verified-by-shop.svg' | asset_url }}" />{% endif %}</p>
+            <p class="bywho">{{ block.settings.testimonial_name }} {% if block.settings.is_verified == true %}<img src="{{ 'verified-by-shop.svg' | asset_url }}" alt="Verified by Shop icon with shield and checkmark indicating secure, trusted checkout process." loading="lazy">{% endif %}</p>
             
           </div>
         {% endfor %}

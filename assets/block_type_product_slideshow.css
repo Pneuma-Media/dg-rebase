@@ -70,3 +70,11 @@
     margin-bottom:20px;
   }
 }
+@media screen and (max-width: 800px) {
+  .product-slideshow-section {
+  
+  & {
+    padding:35px 0 90px;
+  }
+  }
+}

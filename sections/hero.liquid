@@ -3,7 +3,7 @@
 	<div class="text">
 
   
-		<h1 class="chonk" style="font-size:{{ section.settings.title_size }}vw;--mobile-size:{{ section.settings.mobile_title_size }}vw">{{ section.settings.title }}</h1>
+		<h2 class="chonk container" style="font-size:{{ section.settings.title_size }}vw;--mobile-size:{{ section.settings.mobile_title_size }}vw">{{ section.settings.title }}</h2>
 
     {% if section.settings.subtitle != blank %}
       <div class="container">
@@ -54,7 +54,10 @@
 				<source type="video/mp4" src="{{ section.settings.background_video }}">
 			</video>
 		{% elsif section.settings.background_image != blank %}
-			<img src="{{ section.settings.background_image | img_url: '1200x' }}" />
+      {%-  assign alt =  section.settings.background_image.alt | default: 'hero image' %}
+      {%- assign widths = '198, 432, 642, 900, 1284, 1800' -%}
+      {%- assign sizes = '100vw' -%}
+      {{ section.settings.background_image | image_url: width: section.settings.background_image.width | image_tag: widths: widths, alt: alt, sizes: sizes, title: alt, fetchpriority: 'high' }}
 		{% endif %}
 	</div>
 	

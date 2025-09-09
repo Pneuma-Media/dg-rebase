@@ -1,16 +1,17 @@
 <div class="block-type-key-facts container">
-  
-  <img src="{{ section.settings.featured_image | img_url:'900x' }}" class="bg-image">
-  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line mobile-only"/>
+ {%-  assign alt =  section.settings.background_image.alt | default: 'key-facts-image' %}
+    {%- assign widths = '198, 432, 642, 900' -%}
+    {{ section.settings.featured_image | image_url: width: section.settings.featured_image.width | image_tag: loading: 'lazy', widths: widths, alt: alt, title: alt, class: 'bg-image' }} 
+  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line mobile-only" alt="Key facts line graphic for highlighting essential product details about Danger Coffee">
   <h1 class="chonk">{{ section.settings.section_title }}</h1>
 
   <h2 class="half-width h4">{{ section.settings.subtitle_1 }}</h2>
-  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line"/>
+  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line" alt="Key facts line graphic for highlighting essential product details about Danger Coffee"/>
   <p class="half-width">{{ section.settings.paragraph_1 }}</p>
 
 
   <h2 class="half-width h4">{{ section.settings.subtitle_2 }}</h2>
-  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line"/>
+  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line" alt="Key facts line graphic for highlighting essential product details about Danger Coffee"/>
   <p class="half-width">{{ section.settings.paragraph_2 }}</p>
 
   <p class="disclaimer">{{ section.settings.disclaimer }}</p>

@@ -16,9 +16,11 @@
     </div>
 
     <div class="center">
-      <a href="/" class="main-logo">
+      <h1>
+      <a href="/" class="main-logo" aria-label="Main logo">
         {% include 'main-logo.svg' %}
         </a>
+      </h1>
     </div>
 
     <div class="right">
@@ -30,7 +32,7 @@
 
 
       <a href="/cart" class="h5">
-        Cart{% if cart.item_count != 0 %}({{ cart.item_count }}){% endif %}        
+        Cart <span class="cart-count">{{ cart.item_count }}</span>
       </a>
 
     </div>
@@ -38,7 +40,8 @@
 
 
     <a href="/cart" class="cart-icon">
-      <img src="{{ 'cart-icon.svg' | asset_url }}" />
+      <img src="{{ 'cart-icon.svg' | asset_url }}" alt="Cart icon for adding Danger Coffee products to online shopping cart">
+     <span class="cart-count" data-cart-render="item_count">{{cart.item_count}}</span>
     </a>
 
 

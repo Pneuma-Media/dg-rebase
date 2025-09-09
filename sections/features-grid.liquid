@@ -9,7 +9,7 @@
       
       {% for block in section.blocks %}
         <div>
-          <img src="{{ block.settings.image | img_url: '450x' }}">
+          <img src="{{ block.settings.image | img_url: '450x' }}" alt="Small placeholder no-image graphic for Danger Coffee website product thumbnails">
           <h4 class="accent">{{ block.settings.title }}</h4>
           <p>{{ block.settings.description }}</p>
         </div>
