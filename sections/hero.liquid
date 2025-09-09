@@ -1,4 +1,4 @@
-<div class="block_type_hero {{ section.settings.bg_position }} theme-{{ section.settings.theme }}">
+<div class="block_type_hero {{ section.settings.bg_position }} theme-{{ section.settings.theme }} {{ section.settings.classname }}">
 
 	<div class="text">
 
@@ -69,8 +69,13 @@
 {
   "name": "CNDL - Hero",
   "tag": "section",
-  "class": "hero",
+  "class": "hero hero-text-section",
   "settings": [
+     {
+      "type": "text",
+      "id": "classname",
+      "label": "Classname",
+    },
     {
       "id":"theme",
       "type":"select",

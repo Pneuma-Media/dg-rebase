@@ -1,6 +1,6 @@
 
 
-<section class="product-slideshow-section">
+<section class="product-slideshow-section {{ section.settings.classname }}">
   {% assign section_id = section.id | sha1 %}
   <!-- Section Title & Paragraph -->
 
@@ -126,6 +126,11 @@
 {
   "name": "CNDL - Product Slider",
   "settings": [
+    {
+      "type": "text",
+      "id": "classname",
+      "label": "Classname",
+    },
     {
       "type": "collection",
       "id": "collection",

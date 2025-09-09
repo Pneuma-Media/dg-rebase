@@ -70,7 +70,7 @@
 
       </div>
 
-      <div class="text">
+      <div class="text desktop-only">
         <div data-delay="100" class="pad text">
           {{product.description}}
         </div>
@@ -96,8 +96,17 @@
 
       </div>
 
+      <div class="text mobile-only">
+        <div data-delay="100" class="pad text">
+          {{product.description}}
+        </div>
+      </div>
 
-      {% render 'product-accordion' %}
+
+      <div class="pdp_accordin">
+        {% render 'product-accordion' %}
+      </div>
+      
     </div> <!-- end product form -->
 
     
