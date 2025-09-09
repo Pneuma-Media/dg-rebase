@@ -1,0 +1,78 @@
+{% assign can_subscribe = false %}
+
+{% assign selling_plan_length =  product.selling_plan_groups | size %}
+
+
+{% if selling_plan_length > 0 %}
+  {% assign can_subscribe = true %}
+
+
+  {% if product.selling_plan_groups[0].name contains "hidden" %}
+    {% assign can_subscribe = false %}
+  {% endif %}
+{% endif %}
+
+
+
+{% if can_subscribe %}
+<div class="subscription-options">
+
+  <button class="light faux-radio subscribe-option">
+
+    <span class="sub-meta">
+      <span class="accent">
+        <span>{{ section.settings.subscribe_message | default:"Subscribe &amp; Save 10%" }}</span>
+        <span class="price">
+          {% if section.settings.subscribe_discount == 0 %}
+            <span class="subscribe normal" style="color:black;">{{ product.price | money }}</span>
+          {% else %}
+            <span class="subscribe strike">{{ product.price | money }}</span>
+            <span class="subscribe normal">{{ product.price | times: 0.9 | money }}</span>
+          {% endif %}
+          
+        </span>
+      </span>
+      <p>{{ section.settings.subscribe_desc | default:"Save on every order, schedule your frequency, change or cancel anytime." }}</p>
+    </span>
+
+    <select class="truckin">
+      <option value="" disabled>Select a Schedule</option>
+
+      {% for group in product.selling_plan_groups %}
+        {% if group.app_id != "4836205"  %} {% continue %} {% endif %}
+
+        {% if group.name != "Subscribe & Save 10%" and group.name != "Subscribe" %} {% continue %} {% endif %}
+        
+
+        {% for plan in group.selling_plans %}
+          {% assign is_default = false %}
+          {% if plan.name contains "every 2 weeks" %}
+            {% assign is_default = true %}
+          {% endif %}
+
+          <option value="{{ plan.id }}" {% if is_default %} selected {% endif %}>{{plan.name}}</option>
+        {% endfor %}
+      {% endfor %}
+
+    </select>
+
+  </button>
+
+  <button class="light faux-radio accent active one-time">
+    <span>One-Time Purchase</span>
+    <span class="price"><span class="normal one-time">{{ product.price | money }}</span></span>
+  </button>
+
+</div>
+<style>
+
+</style>
+
+<script>
+  $(".subscription-options .faux-radio").click(function(){
+    $(".subscription-options .faux-radio.active").removeClass("active")
+    $(this).addClass("active")
+  })
+</script>
+
+{% endif %}

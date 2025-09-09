@@ -1,0 +1,281 @@
+
+
+<header>
+  <div class="container main-bar">
+
+    <div class="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <div class="left">
+      {% for block in section.blocks %}
+        <a href="" class="h5" data-index="{{ forloop.index }}">{{ block.settings.title }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="center">
+      <a href="/" class="main-logo">
+        {% include 'main-logo.svg' %}
+        </a>
+    </div>
+
+    <div class="right">
+      
+      <span class="search-icon">{% render 'icon_search.svg' %}</span>
+
+
+      <a href="/account/login" class="h5">Login</a>
+
+
+      <a href="/cart" class="h5">
+        Cart{% if cart.item_count != 0 %}({{ cart.item_count }}){% endif %}        
+      </a>
+
+    </div>
+
+
+
+    <a href="/cart" class="cart-icon">
+      <img src="{{ 'cart-icon.svg' | asset_url }}" />
+    </a>
+
+
+  </div>
+
+  <div class="close-nav">✕</div>
+
+  <div class="supernav">
+    
+    {% for block in section.blocks %}
+      <div class="dropdown {% if forloop.last %} last {% endif %}" data-index="{{ forloop.index }}">
+        <div class="container">
+          <div class="left">
+
+            {% for link in linklists[block.settings.menu_links].links %}
+              <div class="nav">
+                <h4 class="mnaco">{{ link.title }}</h4>
+                <div class="nav-group">                
+                  {% for child in link.links %}
+                    <a href="{{ child.url }}" style="--delay:{{ forloop.index | times: 100 }}ms">{{ child.title }}</a>
+                    {% if child.links != blank %}
+                      <div class="grandkids">
+                        {% for grandchild in child.links %}
+                          <a href="{{ grandchild.url }}" style="--delay:{{ forloop.index | times: 100 }}ms">{{ grandchild.title }}</a>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="right">
+            {% if block.settings.featured_image_1 != blank %}
+              <a href="{{ block.settings.featured_link_1 }}">
+                <img src="{{ block.settings.featured_image_1 | img_url: '400x' }}" alt="Picture supporting this link ({{ block.settings.featured_title_1 }})" />
+                <h4>{{ block.settings.featured_title_1 }}</h4>
+                <p>{{ block.settings.featured_subtitle_1 }}</p>
+              </a>
+            {% endif %}
+           
+           
+            {% if block.settings.featured_image_2 != blank %}
+              <a href="{{ block.settings.featured_link_2 }}">
+                <img src="{{ block.settings.featured_image_2 | img_url: '400x' }}" alt="Picture supporting this link ({{ block.settings.featured_title_2 }})" />
+                <h4>{{ block.settings.featured_title_2 }}</h4>
+                <p>{{ block.settings.featured_subtitle_2 }}</p>
+              </a>
+            {% endif %}
+          
+            
+            
+          </div>
+
+          <div class="bottom">
+              <hr>
+              {% if block.settings.bottom_link_1_text != blank %}
+                <a class="button red" href="{{ block.settings.bottom_link_1 }}">{{ block.settings.bottom_link_1_text }}</a>
+              {% endif %}
+              {% if block.settings.bottom_link_2_text != blank %}
+                <a class="inline" href="{{ block.settings.bottom_link_2 }}">{{ block.settings.bottom_link_2_text }}</a>
+              {% endif %}
+            </div>
+
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="mobile-only">
+      <div class="flex">
+        <a href="/account/register" class="button">Create Account</a>
+        <a href="/account/login">Login</a>
+      </div>
+
+      <div class="tiles">
+        {% assign block = section.blocks[0] %}
+        {% if block.settings.featured_image_1 != blank %}
+          <a href="{{ block.settings.featured_link_1 }}" class="tile">
+            <img src="{{ block.settings.featured_image_1 | img_url: '400x' }}" alt="Picture supporting this link ({{ block.settings.featured_title_1 }})" />
+            <h4>{{ block.settings.featured_title_1 }}</h4>
+            <p>{{ block.settings.featured_subtitle_1 }}</p>
+          </a>
+        {% endif %}
+        
+        
+        {% if block.settings.featured_image_2 != blank %}
+          <a href="{{ block.settings.featured_link_2 }}" class="tile">
+            <img src="{{ block.settings.featured_image_2 | img_url: '400x' }}" alt="Picture supporting this link ({{ block.settings.featured_title_2 }})" />
+            <h4>{{ block.settings.featured_title_2 }}</h4>
+            <p>{{ block.settings.featured_subtitle_2 }}</p>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</header>
+
+
+<script>
+
+  $(".hamburger").click(function(){
+    $(".supernav").addClass("active")
+    $(".close-nav").addClass("active")
+  })
+  $(".close-nav").click(function(){
+    $(".supernav").removeClass("active")
+    $(".close-nav").removeClass("active")
+  })
+
+  const navTriggers = document.querySelectorAll('.main-bar .left [data-index]');
+  const dropdowns = document.querySelectorAll('.supernav .dropdown');
+
+  function activateDropdown(index) {
+    dropdowns.forEach(dropdown => {
+      dropdown.classList.toggle('active', dropdown.getAttribute('data-index') === index);
+    });
+  }
+
+  navTriggers.forEach(trigger => {
+    const index = trigger.getAttribute('data-index');
+
+    // Handle click
+    trigger.addEventListener('click', e => {
+      e.preventDefault();
+      activateDropdown(index);
+    });
+
+    // Handle hover
+    trigger.addEventListener('mouseenter', () => {
+      activateDropdown(index);
+    });
+  });
+
+  // Optional: hide on mouse leave of entire supernav
+  document.querySelector('.supernav').addEventListener('mouseleave', () => {
+    dropdowns.forEach(dropdown => dropdown.classList.remove('active'));
+  });
+
+</script>
+
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Parent Menu Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title"
+        },
+        {
+          "type": "link_list",
+          "id": "menu_links",
+          "label": "Link List"
+        },
+        {
+          "type": "header",
+          "content": "Featured Tiles"
+        },
+        {
+          "type": "image_picker",
+          "id": "featured_image_1",
+          "label": "Featured Tile 1 - Image"
+        },
+        {
+          "type": "text",
+          "id": "featured_title_1",
+          "label": "Featured Tile 1 - Title"
+        },
+        {
+          "type": "text",
+          "id": "featured_subtitle_1",
+          "label": "Featured Tile 1 - Subtitle"
+        },
+        {
+          "type": "url",
+          "id": "featured_link_1",
+          "label": "Featured Tile 1 - Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "featured_image_2",
+          "label": "Featured Tile 2 - Image"
+        },
+        {
+          "type": "text",
+          "id": "featured_title_2",
+          "label": "Featured Tile 2 - Title"
+        },
+        {
+          "type": "text",
+          "id": "featured_subtitle_2",
+          "label": "Featured Tile 2 - Subtitle"
+        },
+        {
+          "type": "url",
+          "id": "featured_link_2",
+          "label": "Featured Tile 2 - Link"
+        },
+        {
+          "type": "header",
+          "content": "Final Links"
+        },
+        {
+          "type": "url",
+          "id": "bottom_link_1",
+          "label": "Bottom Link 1"
+        },
+        {
+          "type": "text",
+          "id": "bottom_link_1_text",
+          "label": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "bottom_link_2",
+          "label": "Bottom Link 2"
+        },
+        {
+          "type": "text",
+          "id": "bottom_link_2_text",
+          "label": "Link Text"
+        },
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Mega Menu"
+    }
+  ]
+}
+{% endschema %}

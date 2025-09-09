@@ -1,0 +1,154 @@
+
+
+<section class="product-slideshow-section">
+  {% assign section_id = section.id | sha1 %}
+  <!-- Section Title & Paragraph -->
+
+  <div class="text container narrow">
+      <h2 class="h1">{{ section.settings.section_title }}</h2>
+      <p>{{ section.settings.section_paragraph }}</p>
+  </div>
+
+
+  <!-- Swiper container -->
+  <div class="swiper-container swip_{{ section_id }}">
+    <div class="swiper-wrapper">
+      {% if section.settings.collection %}
+        {% assign my_collection = collections[section.settings.collection] %}
+        {% if my_collection and my_collection.products.size > 0 %}
+          {% for product in my_collection.products %}
+            <div class="swiper-slide product-card">
+              <!-- Image wrapper -->
+              <a class="image-wrapper" href="{{ product.url }}">
+                <!-- Featured (primary) image -->
+                {% if product.images.size > 1 %}
+
+                  <img
+                    src="{{ product.featured_image | img_url: '500x' }}"
+                    alt="{{ product.title }}"
+                    class="hover-image"
+                  />
+
+                  <img
+                    src="{{ product.images[1] | img_url: '500x' }}"
+                    alt="{{ product.title }}"
+                    class="primary-image"
+                  />
+
+                {% else %}
+                  <img
+                    src="{{ product.featured_image | img_url: '500x' }}"
+                    alt="{{ product.title }}"
+                    class="primary-image"
+                  />
+                {% endif %}
+
+
+              </a>
+              <a href="{{ product.url }}" class="button">Shop Now</a>
+              <h3>{{ product.title }}</h3>
+
+              {% if product.metafields.custom.short_description != blank %}
+                <div class="description p l">
+                  {{ product.metafields.custom.short_description | metafield_tag }}
+                </div>
+                
+              {% endif %}
+              
+
+              <div class="meta-bottom">
+                <div class='jdgm-widget jdgm-preview-badge'>
+                  {{ product.metafields.judgeme.badge }}
+                </div>
+
+                {% if product.price_varies %}
+                  <span>From {{ product.price | money }}</span>
+                {% else %}
+                  <span>{{ product.price | money }}</span>
+                {% endif %}
+              
+              </div>
+
+
+
+ 
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endif %}
+    </div>
+    <!-- Swiper Pagination & Navigation -->
+    {% comment %} <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div> {% endcomment %}
+  </div>
+</section>
+
+<!-- Initialize Swiper -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var swiper_{{ section_id }} = new Swiper('.swiper-container.swip_{{ section_id }}', {
+      loop: false,
+      slidesPerView: 1.6, // Adjust as needed
+      spaceBetween: 20,
+      autoplay: true,
+      delay: 4000,
+      centeredSlides: false,
+      slidesOffsetBefore: 20,
+      breakpoints: {
+        800: {
+          slidesPerView: 3.5, // Adjust as needed
+          spaceBetween: 50,
+          centeredSlides: false,
+          slidesOffsetBefore: 30
+        }
+      }
+      {% comment %} navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev'
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      } {% endcomment %}
+    });
+  });
+</script>
+
+
+<!-- CSS for hover image effect -->
+<style>
+
+</style>
+
+
+{% schema %}
+{
+  "name": "CNDL - Product Slider",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select a collection"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "section_paragraph",
+      "label": "Section Paragraph",
+      "default": "Explore our latest products."
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "CNDL - Product Slider"
+    }
+  ]
+}
+{% endschema %}

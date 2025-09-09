@@ -1,0 +1,43 @@
+<div class="block-type-split-text">
+  <div class="split container">
+    <div class="left">
+      <h2 class="chonk" style="font-size:{{ section.settings.title_size }}vw">{{ section.settings.title | newline_to_br }}</h2>
+    </div>
+    <div class="right">
+      {{ section.settings.text }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CNDL - Split Text",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Left Title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Right Rich Text"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title Size",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "%"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Split Text"
+    }
+  ]
+}
+{% endschema %}

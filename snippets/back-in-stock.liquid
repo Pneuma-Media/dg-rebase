@@ -1,0 +1,111 @@
+<script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
+
+<div class="bis-popup" style="display:none">
+  <script>
+    var bis_product_id = {{product.id}}
+  </script>
+  <div class="inner pad">
+
+    <div class="form">
+      <p class="bis-description">Sign up & we'll holler when we've got more.</p>
+      <br/>
+      <div class="flex-between" style="width:100%">
+        <input id="bis_email" type="email" placeholder="Enter Email Address" /><button class="button">Notify Me</button>
+      </div>
+      <p class="bis-error"></p>
+
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .bis-popup {
+    margin-bottom:20px;
+  }
+.bis-popup #bis_email {
+    width: 100%;
+    margin-right: 20px;
+}
+.bis-popup button {
+cursor:pointer;
+}
+</style>
+
+
+<script>
+
+
+$(".bis-popup .button").click(async function(){
+    var email = $("#bis_email").val()
+    var variant = toolkit.get_query_variable("variant")
+    if (email == "") {
+      $(".bis-error").html("Please enter a valid email address")
+      return
+    }
+
+    var response_json = await submit_bis(email, variant)
+    if (response_json.success){
+      $(".bis-error").html("Thank you!<br>")
+      $(".bis-popup input").hide()
+      $(".bis-popup .button").hide()
+      $(".bis-description").hide()
+    }
+    else {
+      $(".bis-error").html("There was an error")
+    }
+  })
+
+
+async function submit_bis(email, variant_id){
+
+  return new Promise(async function(resolve){
+    var klaviyo_key = ''
+    var platform = "shopify"
+
+    fetch("https://a.klaviyo.com/onsite/components/back-in-stock/subscribe", {
+      "headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
+      },
+      "body": new URLSearchParams({
+          "a": klaviyo_key,
+          "email": email,
+          "platform": "shopify",
+          "variant": variant_id,
+          "product": bis_product_id,
+      }),
+      "method": "POST",
+    })
+    .then(async function(response){
+      var body = await response.json()
+      resolve(body)
+    })
+    .catch(err => {
+      console.error(err);
+      resolve(err)
+    });
+
+
+  })
+
+
+  async function postData(url = '', data = {}) {
+    // Default options are marked with *
+    const response = await fetch(url, {
+      method: 'POST', // *GET, POST, PUT, DELETE, etc.
+      mode: 'cors', // no-cors, *cors, same-origin
+      cache: 'no-cache', // *default, no-cache, reload, force-cache, only-if-cached
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      redirect: 'follow', // manual, *follow, error
+      referrerPolicy: 'no-referrer', // no-referrer, *no-referrer-when-downgrade, origin, origin-when-cross-origin, same-origin, strict-origin, strict-origin-when-cross-origin, unsafe-url
+      body: data // body data type must match "Content-Type" header
+    });
+    return response
+  }
+
+}
+
+</script>

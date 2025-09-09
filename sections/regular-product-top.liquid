@@ -1,0 +1,235 @@
+
+
+<div class="product-top">
+
+  <div class="container grid">
+
+    <div class="product-intro mobile-only">
+      <h1 reveal data-delay="100">{{product.title}}</h1>
+      {% comment %} <h2>{{ product.type }}</h2> {% endcomment %}
+
+      <div class="top-meta">
+        {% comment %} <h2 class="p xl">{{ product.type }}</h2> {% endcomment %}
+        <div class='jdgm-widget jdgm-preview-badge'>
+          {{ product.metafields.judgeme.badge }}
+        </div>
+      </div>
+      
+    </div>
+
+    <div class="images">
+
+
+      <div class="product-media">
+        
+        <div class="swiper gallery-top">
+          <div class="swiper-wrapper">
+            {% for media in product.media %}
+              <div class="swiper-slide">
+                {% if media.media_type == 'image' %}
+                  <img src="{{ media | img_url: '1024x1024' }}" alt="{{ media.alt }}">
+                {% else %}
+                  <video controls src="{{ media | video_url }}"></video>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="swiper gallery-thumbs">
+          <div class="swiper-wrapper">
+            {% for media in product.media %}
+              <div class="swiper-slide">
+                {% if media.media_type == 'image' %}
+                  <img src="{{ media | img_url: '200x200' }}" alt="{{ media.alt }}">
+                {% else %}
+                  <video muted src="{{ media | video_url }}"></video>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="product-form">
+
+      <div class="product-intro desktop-only">
+        <h1 reveal data-delay="100">{{product.title}}</h1>
+        <div class="top-meta">
+          {% comment %} {% if product.type %}
+            <h2 class="p xl">{{ product.type }}</h2>
+          {% endif %} {% endcomment %}
+          <div class='jdgm-widget jdgm-preview-badge'>
+            {{ product.metafields.judgeme.badge }}
+          </div>
+        </div>
+      </div>
+
+      <div class="text">
+        <div reveal data-delay="100" class="pad text">
+          {{product.description}}
+        </div>
+      </div>
+
+
+
+          <div reveal data-delay="100" class="product-options">
+
+ 
+            {% render 'judgeme_widgets', widget_type:'judgeme_all_reviews_text' %}
+
+
+            {% render 'product-options' %}
+
+
+
+          </div>
+
+          
+          <div class="product-atc">
+            <button data-delay="100" class="button atc atc-trigger cart-js-trigger" data-variant-id="{{ product.first_available_variant.id }}">Add To Cart</button>
+            <div data-delay="100" class="product-price price h3">
+              <p style="display:flex;font-size:28px;margin-top:12px;">
+                $<span class="normal one-time" style="color:white">{{product.first_available_variant.price | money_without_currency }}</span>
+              </p>
+              
+            </div>
+          </div>
+
+
+          {% render 'back-in-stock' %}
+
+          {% render 'product-accordion' %}
+          
+
+
+    </div>
+
+
+
+
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+const galleryThumbs = new Swiper('.gallery-thumbs', {
+  spaceBetween: 20,
+  slidesPerView: 5,
+  freeMode: true,
+  watchSlidesProgress: true,
+}); 
+new Swiper('.gallery-top', {
+  spaceBetween: 10,
+  slidesPerView:1,
+  thumbs: { swiper: galleryThumbs },
+});
+
+
+$(".qty-select .plus").click(function(){
+    var current_qty = parseInt($(".qty-select .label").attr("data-qty"))
+    var new_qty = current_qty + 1
+    $(".qty-select .label").attr("data-qty", new_qty)
+    $(".qty-select .label").html(new_qty)
+
+
+    update_prices()
+
+  })
+  $(".qty-select .minus").click(function(){
+  	var current_qty = parseInt($(".qty-select .label").attr("data-qty"))
+    var new_qty = current_qty - 1
+    if (new_qty <= 0) new_qty = 1
+
+    $(".qty-select .label").attr("data-qty", new_qty)
+    $(".qty-select .label").html(new_qty)
+
+    update_prices()
+  })
+
+  $("#qty").change(function(){
+    update_prices()
+  })
+
+
+  $(".dots .dot").click(function(){
+    var to_pop = $(this).attr("data-for")
+    $("#" + to_pop).addClass("active")
+  })
+  $(".close-dot-pop").click(function(){
+    $(".dot-pop").removeClass("active")
+  })
+
+
+
+  var sc_this_line_item = null
+  $(".cart-js-trigger").click(function(e){
+    var that = $(this)
+    that.html("One Sec...")
+    var id = that.attr("data-variant-id")
+    var qty = $("#qty").val()
+
+    var options = {}
+    if ($(".faux-radio.subscribe-option").hasClass("active")){
+      options = {"selling_plan": parseInt($(".subscription-options select.truckin").val())}
+    }
+
+
+    CartJS.addItem(id,qty, options, {
+        "success":function(line_item){
+          	sc_this_line_item = line_item
+            Rebuy.SmartCart.show()
+            Rebuy.Cart.fetchShopifyCart()
+            that.html("Add to Cart")
+    	},
+        "error":function(e){
+          that.html("Error :(")
+          console.log(e)
+          alert("There was an error adding to cart. This item may be out of stock.")
+        }
+    });
+
+
+  })
+
+
+
+</script>
+
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Accordion tab",
+      "settings": [
+        { "type": "text",      "id": "title",       "label": "Tab title" },
+
+        { "type": "text",      "id": "subtitle_1",  "label": "Subtitle 1" },
+        { "type": "richtext",  "id": "body_1",      "label": "Body 1" },
+
+        { "type": "text",      "id": "subtitle_2",  "label": "Subtitle 2"},
+        { "type": "richtext",  "id": "body_2",      "label": "Body 2" },
+
+        { "type": "text",      "id": "subtitle_3",  "label": "Subtitle 3" },
+        { "type": "richtext",  "id": "body_3",      "label": "Body 3"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product"
+    }
+  ]
+}
+{% endschema %}

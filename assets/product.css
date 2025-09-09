@@ -1,0 +1,328 @@
+.product-top {
+
+  margin-top:40px;
+
+  .faux-radio {
+    position:relative;
+  }
+
+  .faux-radio:before {
+    content: ' ';
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    top: 10px;
+    margin:auto;
+    right: 4px;
+    height: 14px;
+    width: 14px;
+    border-radius: 100px;
+    background: var(--color-white);
+    border: 1px solid var(--color-black);
+  }
+  .faux-radio:after {
+    content: ' ';
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 13px;
+    margin:auto;
+    height: 10px;
+    width: 10px;
+    border-radius: 100px;
+    right: 7px;
+    background: var(--color-red);
+  }
+  .faux-radio.active:after, .faux-radio.selected:after {
+    opacity:1;
+  }
+
+
+  .container.grid {
+    display:flex;
+    justify-content:space-between;
+  }
+  
+  .images {
+    width:calc(50% - 20px);
+    min-width:0; /* Fixes strange Swiper bug */
+
+    img {
+      border-radius:12px;
+      overflow:hidden;
+      border: 1px solid var(--color-white);
+    }
+    & .product-media {
+      position:sticky;
+      top:0;
+    }
+
+
+    /* Featured (top) slider */
+    .gallery-top {
+      min-width:0;
+    }
+    .gallery-top .swiper-slide img,
+    .gallery-top .swiper-slide video {
+      width: 100%;
+      aspect-ratio: 1/1;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Thumbnails (bottom) slider */
+    .gallery-thumbs img {
+      width: 100%;
+      height: var(--thumb-size);
+    }
+    .gallery-thumbs {
+      margin-top:22px;
+    }
+    .gallery-thumbs .swiper-slide {
+      width: var(--thumb-size);
+      height: var(--thumb-size) ;
+      opacity: 0.4;
+      cursor: pointer;
+    }
+    .gallery-thumbs .swiper-slide-thumb-active {
+      opacity: 1;
+    }
+    .gallery-thumbs .swiper-slide img,
+    .gallery-thumbs .swiper-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+    
+  }
+
+  .product-form {
+    width:calc(50% - 20px);
+
+    & > .text {
+      margin:20px 0 40px;
+    }
+
+    & .coffee-nav {
+      display:flex;
+      justify-content: space-between;
+      margin-bottom:20px;
+
+      & a {
+        background:var(--color-white);
+        border:2px solid var(--color-white);
+        color:var(--color-black);
+        width:100%;
+        padding:12px 16px;
+        margin: 0 3px;
+        position:relative;
+        font-weight:500;
+      }
+      & a.active {
+        border-color:var(--color-red);
+      }
+      & a:first-child {
+        margin-left:0;
+      }
+      & a:last-child {
+        margin-right:0;
+      }
+    }
+
+
+    & .sub-meta {
+      & > .accent {
+        display:flex;
+        justify-content: space-between;
+      }
+    }
+    & .one-time {
+      display:flex;
+      justify-content: space-between;
+    }
+    & .price {
+
+      & .strike {
+        text-decoration: line-through;
+      }
+      & .normal {
+        color:var(--color-red);
+      }
+      & .normal.one-time {
+        color:var(--color-black);
+      }
+    }
+
+    & .product-options {
+      & .option-buttons button {
+        border:2px solid var(--color-white);
+        width: 100%;
+        text-align:left;
+        margin: 0 3px;
+      }
+      & .option-buttons button .servings {
+        white-space:nowrap;
+      }
+      & .option-buttons button.selected {
+        border-color:var(--color-red);
+      }
+      & label, & legend {
+        margin-bottom:8px;
+      }
+
+    }
+
+    & .option-group {
+      margin-bottom:20px;
+
+      & button {
+        padding-left:16px;
+        padding-right:24px;
+      }
+    }
+
+    & .subscription-options {
+
+      & select {
+        border: 1px solid var(--color-light-gray);
+        background-repeat: no-repeat;
+        background-size: 20px;
+        -webkit-appearance:none;
+      }
+
+      & .faux-radio:after {
+        top: 7px;
+        bottom: auto;
+      }
+      & .faux-radio:before {
+        top: 4px;
+        bottom: auto;
+      }
+
+      & button {
+        width:100%;
+        text-align:left;
+        margin-bottom:6px;
+        padding-left:16px;
+        cursor:pointer;
+        padding-right:24px;
+        border:2px solid var(--color-white);
+
+        & p {
+          text-transform: none;
+          font-weight: 400;
+          line-height: 100%;
+          margin-bottom: 16px;
+        }
+      }
+      & button.selected {
+        border:2px solid var(--color-red);
+      }
+    }
+
+
+    & .product-atc button {
+      width:100%;
+    }
+
+    & .option-buttons {
+      display:flex;
+    }
+
+
+    & .qty-select {
+      display:flex;
+      background:var(--color-white);
+      color:var(--color-black);
+      align-items:center;
+      & .minus {
+        padding:12px;
+        cursor:pointer;
+        user-select:none;
+      }
+      & .plus {
+        padding:12px;
+        cursor:pointer;
+        user-select:none;
+      }
+    }
+  }
+
+
+
+  .product-intro {
+    width:100%;
+
+    & .top-meta {
+      display:flex;
+      align-items:end;
+      margin-top:18px;
+      & .p.xl {
+        margin-right:40px;
+      }
+    }
+  }
+
+  & .block-type-accordion {
+    padding-left:0;
+    padding-right:0;
+  }
+
+  
+
+
+  @media screen and (max-width:800px){
+    .mobile-only {
+      display:block;
+    }
+    .product-form {
+      width:100%;
+    }
+    .container.grid {
+      flex-wrap:wrap;
+    }
+    .images {
+      width:100%;
+    }
+    .product-intro h1 {
+      margin-bottom:12px;
+    }
+
+
+    & .option-buttons button .servings {
+      font-size:12px;
+    }
+    
+  }
+}
+
+@media screen and (max-width:800px){
+  .product-top .product-form .product-options .option-buttons button {
+    width:auto;
+    margin-left:0;
+    flex-grow:1;
+    margin-bottom:8px;
+  }
+  
+  .product-top {
+    & .product-form {
+        & .qty-select {
+          margin-bottom:8px;
+        } 
+        & .option-buttons {
+          flex-wrap:wrap;
+        }
+    }
+  }
+
+
+}
+
+@media screen and (max-width:500px){
+  .product-top .product-form .product-options .option-buttons button {
+    width: calc(50% - 10px);
+  }
+}

@@ -1,0 +1,195 @@
+<div class="block-type-half-slider" id="{{ section.id }}">
+
+  
+  
+  <section watch-visibility>
+
+    <div class="background">
+      <img src="{{ section.settings.image | img_url:'1200x' }}" />
+    </div>
+
+    <div class="content">
+
+      <div class="container narrow">
+        <h2 class="h1">{{ section.settings.title }}</h2>
+        <p>{{ section.settings.subtitle }}</p>
+      </div>
+
+
+      <div class="the-slider">
+            <!-- Slider main container -->
+        <div class="swiper">
+          <!-- Additional required wrapper -->
+          <div class="swiper-wrapper">
+            <!-- Slides -->
+
+            {% for block in section.blocks %}
+              <div class="swiper-slide">
+
+                <div class="slide-inner">
+                  <img src="{{ block.settings.image | img_url: '400x' }}" alt="">
+                   <h4>{{ block.settings.title }}</h4>
+                   {{ block.settings.the_text }}
+                   {% if block.settings.button_link != blank %}
+                    <a href="{{ block.settings.button_link }}" class="button">{{ block.settings.button_text }}</a>
+                   {% endif %}
+                </div>
+
+              </div>
+            {% endfor %}
+
+
+
+
+          </div>
+
+
+          <div class="container swiper-nav-container">
+            <div class="swiper-scrollbar"></div>
+
+            <div class="swiper-button-prev">
+              {% render 'icon_arrow-left-small.svg' %}
+            </div>
+            <div class="swiper-button-next">
+              {% render 'icon_arrow-right-small.svg' %}
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+</div>
+
+
+<script>
+
+
+  // W: total (container) width
+  // S: number of slides visible
+  // P: gap (in pixels) between each slide
+
+
+
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+    
+    const swiper_bg_{{section.id | md5}} = document.querySelector("#{{ section.id }} .background")
+
+    const swiper_{{section.id | md5}} = new Swiper('#{{ section.id }} .swiper', {  
+      // Optional parameters
+      direction: 'horizontal',
+
+      loop: false,
+      //slidesPerView:1.2,
+      slidesPerView: 1,
+      spaceBetween: "30px",
+      slidesOffsetBefore: 0,
+      slidesOffsetAfter: 0,
+      breakpoints: {
+        800: {
+          slidesOffsetBefore: 90,
+          slidesOffsetAfter: -90,
+        }
+      },
+      initialSlide:0,
+      // Navigation arrows
+      scrollbar: {
+        el: ".swiper-scrollbar",
+        hide: false,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+      {% comment %} on: {
+        progress(swiper, progress) {
+
+          console.log('Overall progress:', progress); // from 0 to 1
+          
+          const mapped = (progress * 20 * 100) / -100;
+          console.log(mapped)
+
+          swiper_bg_{{section.id | md5}}.style.transform = `translateX(${mapped}%)`;
+        },
+      } {% endcomment %}
+    });
+
+
+  })
+
+
+</script>
+
+
+{% schema %}
+{
+  "name": "CNDL - Half Slider",
+  "tag": "section",
+  "class": "half-slider",
+  "settings": [
+    {
+      "id":"title",
+      "label":"Title",
+      "type":"text"
+    },
+    {
+      "id":"subtitle",
+      "label":"Subitle",
+      "type":"text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image",
+    },
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Half Slider"
+    }
+  ],
+  "blocks": [
+     {
+       "name": "Slide",
+       "type": "slide",
+       "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Icon",
+          },
+          {
+            "id":"title",
+            "label":"Title",
+            "type":"text"
+          },
+          {
+            "type":"richtext",
+            "id":"the_text",
+            "label":"Body Text"
+          },
+          {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text",
+          },
+          {
+            "type": "url",
+            "id": "button_link",
+            "label": "Button Link",
+          },
+         
+       ]
+     }
+   ]
+}
+{% endschema %}

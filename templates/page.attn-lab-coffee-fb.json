@@ -1,0 +1,296 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "attn_lab_product_with_text_m7cQMx": {
+      "type": "attn-lab-product-with-text",
+      "blocks": {
+        "metaobject_block_XWxXDc": {
+          "type": "metaobject_block",
+          "source": "{{ page.metafields.custom._paid_product_with_text.value }}",
+          "settings": {
+            "metaobjectidentifier": "{{ page.metafields.custom._paid_product_with_text.value.section_identifier.value }}",
+            "product": "{{ page.metafields.custom._paid_product_with_text.value.paid_product.value }}",
+            "product_image": "{{ page.metafields.custom._paid_product_with_text.value.bottom_badges.value }}",
+            "layout": "text_first",
+            "layout_mobile": "image_first",
+            "subheading": "{{ page.metafields.custom._paid_product_with_text.value.subheading.value }}",
+            "heading": "{{ page.metafields.custom._paid_product_with_text.value.heading.value }}",
+            "text": "{{ page.metafields.custom._paid_product_with_text.value.description | metafield_tag }}",
+            "image": "{{ page.metafields.custom._paid_product_with_text.value.reviewer_profile_photo.value }}",
+            "comment": "<p>{{ page.metafields.custom._paid_product_with_text.value.add_review | metafield_tag }}</p>",
+            "name": "{{ page.metafields.custom._paid_product_with_text.value.reviewer_name.value }}",
+            "button_label": "{{ page.metafields.custom._paid_product_with_text.value.button_label.value }}",
+            "button_link": "#subs-product"
+          }
+        }
+      },
+      "block_order": [
+        "metaobject_block_XWxXDc"
+      ],
+      "custom_css": [],
+      "settings": {
+        "section_identifier": "paid-product-with-text-coffee-fb",
+        "hide_description_mobile": true,
+        "as_seen_title": ""
+      }
+    },
+    "attn_llab_coffee_as_seen_8MmkY7": {
+      "type": "attn-llab-coffee-as-seen",
+      "settings": {}
+    },
+    "section_rich_text_PAR3H3": {
+      "type": "section-rich-text",
+      "custom_css": [
+        "{padding-bottom: 0px; margin-bottom: 0px;}",
+        "p {color: black;}",
+        "@media (max-width: 428px) {{padding-top: 40px; }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "section_title": "",
+        "text": "<p>JUST ASK OUR CUSTOMERS</p><h1>Why 10,000+ Customers Are Loving Danger Coffee</h1>"
+      }
+    },
+    "173230328355b70415": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_homepage_GrFeHT": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "product": "whole-bean-coffee"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_homepage_GrFeHT"
+      ],
+      "custom_css": [
+        "{padding: 0px; margin: 0px;}"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "section_liquid_9ANEf9": {
+      "type": "section-liquid",
+      "custom_css": [
+        "{margin-bottom: 60px;}"
+      ],
+      "settings": {
+        "custom_liquid": "<a href=\"#subs-product\" class=\"button image-with-text_Btn\"> <span class=\"nav--link\" data-link=\"#subs-product\">SECURE YOUR OFFER</span> </a>"
+      }
+    },
+    "attn_lab_paid_image_with_text_jwFNjg": {
+      "type": "attn-lab-paid-image-with-text",
+      "blocks": {
+        "heading_7GD4cz": {
+          "type": "heading",
+          "settings": {}
+        },
+        "single_review_cqbywD": {
+          "type": "single_review",
+          "settings": {}
+        },
+        "text_rCNwMn": {
+          "type": "text",
+          "settings": {
+            "border": false
+          }
+        },
+        "button_dPLcba": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_7GD4cz",
+        "single_review_cqbywD",
+        "text_rCNwMn",
+        "button_dPLcba"
+      ],
+      "custom_css": [],
+      "settings": {
+        "custom_class": "",
+        "metaobjectidentifier": "COFFEE THAT DOES MORE",
+        "enable_checkboxes": false,
+        "height": "fit",
+        "layout": "image_first",
+        "layout_mobile": "image_first"
+      }
+    },
+    "pagefly_section_fQWJpb": {
+      "type": "pagefly-section",
+      "custom_css": [
+        "{margin: 0px !important; padding: 0px !important;}"
+      ],
+      "settings": {
+        "section_id": "pf-a17d9eb8"
+      }
+    },
+    "attn_coffe_fb_pagefly1_irBi6p": {
+      "type": "attn-coffe-fb-pagefly1",
+      "settings": {}
+    },
+    "attn_coffee_fb_pagefly2_U8EFzf": {
+      "type": "attn-coffee-fb-pagefly2",
+      "settings": {}
+    },
+    "attn_lab_buy_block_BhUai9": {
+      "type": "attn-lab-buy-block",
+      "blocks": {
+        "metaobject_block_MEGBWQ": {
+          "type": "metaobject_block",
+          "source": "{{ page.metafields.custom._paid_subscription_featured_product.value }}",
+          "settings": {
+            "metaobjectidentifier": "{{ page.metafields.custom._paid_subscription_featured_product.value.identifier.value }}",
+            "heading": "{{ page.metafields.custom._paid_subscription_featured_product.value.heading.value }}",
+            "product": "{{ page.metafields.custom._paid_subscription_featured_product.value.select_product.value }}",
+            "product_image": "{{ page.metafields.custom._paid_subscription_featured_product.value.product_image.value }}",
+            "product_top_text": "{{ page.metafields.custom._paid_subscription_featured_product.value.top_description | metafield_tag }}",
+            "bottom_description": "{{ page.metafields.custom._paid_subscription_featured_product.value.bottom_description | metafield_tag }}",
+            "atc_icon_1": "{{ page.metafields.custom._paid_subscription_featured_product.value.atc_icon_1.value }}",
+            "atc_icon_1_text": "{{ page.metafields.custom._paid_subscription_featured_product.value.atc_icon_text_2.value }}",
+            "atc_icon_2": "{{ page.metafields.custom._paid_subscription_featured_product.value.atc_icon_2.value }}",
+            "atc_icon_2_text": "{{ page.metafields.custom._paid_subscription_featured_product.value.review_count_text.value }}",
+            "shipping_icon": "{{ page.metafields.custom._paid_subscription_featured_product.value.shipping_icon.value }}",
+            "shipping_text": "{{ page.metafields.custom._paid_subscription_featured_product.value.shipping_text.value }}"
+          }
+        },
+        "buy_buttons_kNFGAK": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        }
+      },
+      "block_order": [
+        "metaobject_block_MEGBWQ",
+        "buy_buttons_kNFGAK"
+      ],
+      "custom_css": [
+        "{margin-top: 50px !important;}"
+      ],
+      "settings": {
+        "section_identifier": "subscription-coffee",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "show_addToCart_button": true
+      }
+    },
+    "attn_coffee_fb_pagefly3_aYWxwr": {
+      "type": "attn-coffee-fb-pagefly3",
+      "settings": {}
+    },
+    "section_rich_text_mURdjX": {
+      "type": "section-rich-text",
+      "custom_css": [
+        "{padding-top: 60px; padding-bottom: 0px; margin-bottom: 0px;}",
+        "p {color: black;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "section_title": "",
+        "text": "<p>JUST ASK OUR CUSTOMERS</p><h1>Why 10,000+ Customers Are Loving Danger Coffee</h1>"
+      }
+    },
+    "1732649309485059f7": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_homepage_tDCRqK": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "product": "danger-coffee-original-ground"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_homepage_tDCRqK"
+      ],
+      "custom_css": [],
+      "settings": {
+        "include_margins": false
+      }
+    },
+    "attn_coffee_fb_pagefly4_WeyjiQ": {
+      "type": "attn-coffee-fb-pagefly4",
+      "settings": {}
+    },
+    "attn_lab_buy_block2_CfTqmP": {
+      "type": "attn-lab-buy-block2",
+      "blocks": {
+        "metaobject_block_JkYXGT": {
+          "type": "metaobject_block",
+          "source": "{{ page.metafields.custom._paid_subscription_featured_product.value }}",
+          "settings": {
+            "metaobjectidentifier": "{{ page.metafields.custom._paid_subscription_featured_product.value.identifier.value }}",
+            "heading": "{{ page.metafields.custom._paid_subscription_featured_product.value.heading.value }}",
+            "product": "{{ page.metafields.custom._paid_subscription_featured_product.value.select_product.value }}",
+            "product_image": "{{ page.metafields.custom._paid_subscription_featured_product.value.product_image.value }}",
+            "product_top_text": "{{ page.metafields.custom._paid_subscription_featured_product.value.bottom_description | metafield_tag }}",
+            "bottom_description": "{{ page.metafields.custom._paid_subscription_featured_product.value.top_description | metafield_tag }}",
+            "atc_icon_1": "{{ page.metafields.custom._paid_subscription_featured_product.value.atc_icon_1.value }}",
+            "atc_icon_1_text": "{{ page.metafields.custom._paid_subscription_featured_product.value.atc_icon_text_2.value }}",
+            "atc_icon_2": "{{ page.metafields.custom._paid_subscription_featured_product.value.atc_icon_2.value }}",
+            "atc_icon_2_text": "{{ page.metafields.custom._paid_subscription_featured_product.value.review_count_text.value }}",
+            "shipping_icon": "{{ page.metafields.custom._paid_subscription_featured_product.value.shipping_icon.value }}",
+            "shipping_text": "{{ page.metafields.custom._paid_subscription_featured_product.value.shipping_text.value }}"
+          }
+        },
+        "buy_buttons_BdeVe7": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        }
+      },
+      "block_order": [
+        "metaobject_block_JkYXGT",
+        "buy_buttons_BdeVe7"
+      ],
+      "custom_css": [
+        "{margin-top: 50px !important;}"
+      ],
+      "settings": {
+        "section_identifier": "subscription-coffee",
+        "padding_top": 0,
+        "padding_bottom": 36,
+        "show_addToCart_button": true
+      }
+    },
+    "attn_coffee_fb_pagefly3_tyid9W": {
+      "type": "attn-coffee-fb-pagefly3",
+      "settings": {}
+    },
+    "attn_coffee_fb_pagefly6_V8zBFd": {
+      "type": "attn-coffee-fb-pagefly6",
+      "settings": {}
+    }
+  },
+  "order": [
+    "attn_lab_product_with_text_m7cQMx",
+    "attn_llab_coffee_as_seen_8MmkY7",
+    "section_rich_text_PAR3H3",
+    "173230328355b70415",
+    "section_liquid_9ANEf9",
+    "attn_lab_paid_image_with_text_jwFNjg",
+    "pagefly_section_fQWJpb",
+    "attn_coffe_fb_pagefly1_irBi6p",
+    "attn_coffee_fb_pagefly2_U8EFzf",
+    "attn_lab_buy_block_BhUai9",
+    "attn_coffee_fb_pagefly3_aYWxwr",
+    "section_rich_text_mURdjX",
+    "1732649309485059f7",
+    "attn_coffee_fb_pagefly4_WeyjiQ",
+    "attn_lab_buy_block2_CfTqmP",
+    "attn_coffee_fb_pagefly3_tyid9W",
+    "attn_coffee_fb_pagefly6_V8zBFd"
+  ]
+}

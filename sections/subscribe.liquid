@@ -1,0 +1,760 @@
+<script>
+
+    var product_images = {
+        "310g": {
+
+            "medium":{
+                "whole":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-310-Med-Bean.webp?v=1747751992",
+                "ground":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-310-Med-Ground.webp?v=1747751992"
+            },
+            "dark":{
+                "whole":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-310-Dark-Bean.webp?v=1747751992",
+                "ground":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-310-Dark-Ground.webp?v=1747751992"
+            },
+            "decaf":{
+                "whole":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-310-Decaf-Bean.webp?v=1747751992",
+                "ground":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-Decaf-Ground.webp?v=1747751993"
+            },
+
+            "single":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-310-1_29679b45-cf3f-4530-88b6-2024aaab7633.webp?v=1747751578",
+            "double":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-310-2_aa023cc5-8df1-4cd9-9147-8699502ad17b.webp?v=1747751579",
+            "triple":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-310-3_2e0d3fce-6fe7-4b2f-9fde-9bf95f647b79.webp?v=1747751579"
+        },
+        "775g": {
+
+            "medium":{
+                "whole":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-775-Med-Bean.webp?v=1747751992",
+                "ground":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-775-Med-Ground.webp?v=1747751992"
+            },
+            "dark":{
+                "whole":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-775-Dark-Bean.webp?v=1747751992",
+                "ground":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-775-Dark-Ground.webp?v=1747751992"
+            },
+            "decaf":{
+                "whole":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-775-Decaf-Bean.webp?v=1747751992",
+                "ground":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-775-Decaf-Ground.webp?v=1747751992"
+            },
+
+            "single":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-775-1_cadcfbc9-1901-4f3f-9f23-0f6d836bde4b.webp?v=1747751579",
+            "double":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-775-2_cc5755a7-da16-4466-bfb1-1160bf1011eb.webp?v=1747751579",
+            "triple":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-775-3_088ccfc7-7447-4ffb-93f4-b7f4a3af69e6.webp?v=1747751579"
+        },
+        "pods": {
+
+
+
+            "single":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-Pods-1_0283de7f-3acc-4671-b0f9-2bb5d259e92e.webp?v=1747751579",
+            "double":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-Pods-Dark-2.webp?v=1747751578",
+            "triple":"https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Quantity-Pods-Dark-3.webp?v=1747751579"
+        }
+        
+    } 
+
+
+
+    var products = []
+
+    {% for product in collections["subscription-products"].products %}
+        products.push({{ product | json }})
+    {% endfor %}
+
+</script>
+
+<div class="block-type-subscribe container">
+
+
+    <div class="subscribe-nav">
+        <div>
+            <h1>{{ section.settings.title | newline_to_br }}</h1>
+            <br><br>
+            {{ section.settings.intro_text }}
+        </div>
+    </div>
+
+    <div class="progress">
+        <div class="prog-step" id="nav-type">
+            <span class="num">1</span>
+            <span>
+                <h4>Format</h4>
+                <p class="format-type">&nbsp;</p>
+            </span>
+        </div>
+
+        <div class="prog-step" id="nav-roast">
+            <span class="num">2</span>
+            <span>
+                <h4>Roast</h4>
+                <p class="roast-type">&nbsp;</p>
+            </span>
+        </div>
+
+        <div class="prog-step" id="nav-grind">
+            <span class="num">3</span>
+            <span>
+                <h4>Grind</h4>
+                <p class="grind-type">&nbsp;</p>
+            </span>
+        </div>
+
+        <div class="prog-step" id="nav-qty">
+            <span class="num">4</span>
+            <span>
+                <h4>Quantity</h4>
+                <p class="qty-type">&nbsp;</p>
+            </span>
+        </div>
+    </div>
+
+
+    <div class="swiper">
+    <!-- Additional required wrapper -->
+    <div class="swiper-wrapper">
+        <!-- Slides -->
+        <div class="swiper-slide">
+            <div class="title">
+                <p class="p l">What type of coffee would you like?</p>
+            </div>
+            
+            <div class="selection-tiles" id="format-sel">
+                <div class="tile faux-radio" data-val="310g">
+                    <img src="https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Format-310.webp?v=1747751333" />
+                    <div>
+                        <p class="accent">310G Bag</p>
+                        <p>36 Servings</p>
+                    </div>
+                    
+                </div>
+                <div class="tile faux-radio" data-val="775g">
+                    <img src="https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Format-775.webp?v=1747751335" />
+                    <div>
+                        <p class="accent">775G Bag</p>
+                        <p>90 Servings</p>
+                    </div>
+                </div>
+                <div class="tile faux-radio" data-val="pods">
+                    <img src="https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Format-Pods.jpg?v=1747775149" />
+                    <div>
+                        <p class="accent">Pods</p>
+                        <p>12 Servings</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prev-next">
+                <div class="swiper-next">Select Roast &rarr;</div>
+            </div>
+        </div>
+
+
+        <div class="swiper-slide">
+            <div class="title">
+                <p class="p l">Select your favorite roast to sip and savor.</p>
+            </div>
+            
+            <div class="selection-tiles" id="roast-sel">
+                <div class="tile faux-radio" data-val="medium">
+                    <img src="https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-Med.webp?v=1747751439" />
+                    <div>
+                        <p class="accent">Medium</p>
+                        <p>Nutty sweetness & pipe tobacco</p>
+                    </div>
+                </div>
+                <div class="tile faux-radio" data-val="dark">
+                    <img src="https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-Dark.webp?v=1747751439" />
+                    <div>
+                        <p class="accent">Dark</p>
+                        <p>Chocolate & Nougat</p>
+                    </div>
+                </div>
+                <div class="tile faux-radio no-pods" data-val="decaf">
+                    <img src="https://cdn.shopify.com/s/files/1/0610/0785/5788/files/Sub-Roast-Decaf.webp?v=1747751439" />
+                    <div>
+                        <p class="accent">Decaf</p>
+                        <p>Fruity Sweetness</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prev-next">
+                <div class="swiper-prev">&larr; Edit Format</div>
+                <div class="swiper-next edit-grind">Select Grind &rarr;</div>
+            </div>
+        </div>
+
+
+
+        <div class="swiper-slide grinds">
+            <div class="title">
+                <p class="p l">Would you like whole bean or freshly ground?</p>
+            </div>
+            
+            <div class="selection-tiles" id="grind-sel">
+                <div class="tile faux-radio" data-val="whole">
+                    <img src="https://cdn.shopify.com/s/files/1/0610/0785/5788/files/wb.webp?v=1747234334" />
+                    <p class="accent">Whole Bean</p>
+                </div>
+                <div class="tile faux-radio" data-val="ground">
+                    <img src="https://cdn.shopify.com/s/files/1/0610/0785/5788/files/ground.webp?v=1747234336" />
+                    <p class="accent">Ground</p>
+                </div>
+            </div>
+
+            <div class="prev-next">
+                <div class="swiper-prev">&larr; Edit Roast</div>
+                <div class="swiper-next">Select Quantity &rarr;</div>
+            </div>
+        </div>
+
+
+
+        <div class="swiper-slide">
+            <div class="title">
+                <p class="p l">How much coffee would you like per delivery?</p>
+            </div>
+            
+            <div class="selection-tiles" id="qty-sel">
+                <div class="tile faux-radio" data-val="1">
+                    <img src="" />
+                    <div>
+                        <p class="accent">Single</p>
+                        <p><span class="total-serv-1"></span> Servings Total</p>
+                    </div>
+                </div>
+                <div class="tile faux-radio" data-val="2">
+                    <img src="" />
+                    <div>
+                        <p class="accent">Double</p>
+                        <p><span class="total-serv-2"></span> Servings Total</p>
+                    </div>
+                </div>
+                <div class="tile faux-radio" data-val="3">
+                    <img src="" />
+                    <div>
+                        <p class="accent">Triple</p>
+                        <p><span class="total-serv-3"></span> Servings Total</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prev-next">
+                <div class="swiper-prev edit-grind">&larr; Edit Grind</div>
+                <div class="swiper-next">Select Schedule &rarr;</div>
+            </div>
+        </div>
+
+        
+
+        <div class="swiper-slide">
+            <div class="title">
+                <p class="p l">How often do you want your coffee delivered?</p>
+            </div>
+            
+            <div class="final-subscribe">
+                <div class="freq-sel" id="freq-sel">
+                    <div class="faux-radio accent active" data-val="2">Every 2 Weeks</div>
+                    <div class="faux-radio accent" data-val="4">Every 4 Weeks</div>
+                    <div class="faux-radio accent" data-val="6">Every 6 Weeks</div>
+                    <div class="faux-radio accent" data-val="8">Every 8 Weeks</div>
+                </div>
+                <div class="order-summary">
+                    <div>
+                        <p class="no-pods">Save 10% on every order.</p>
+                        <p>Pause, change, or cancel anytime.<br>Never run out.</p>
+                        <p class="price accent desktop-only">
+                            <span class="old">$0.00</span>
+                            <span class="new">$0.00</span>
+                        </p>
+                    </div>
+                    <p class="price accent mobile-only">
+                        <span class="old">$0.00</span>
+                        <span class="new">$0.00</span>
+                    </p>
+                    <button class="atc">Subscribe &amp; Save 10%</button>
+                </div>
+            </div>
+            <div class="prev-next">
+                <div class="swiper-prev">&larr; Edit Quantity</div>
+                <div class="start-over"><span class="desktop-only">Looking for something else?</span> Start Over.</div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- If we need navigation buttons -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+
+    </div>
+
+
+</div>
+
+<script>
+
+    var selections = {
+        type:"",
+        roast:"",
+        grind:"",
+        qty:"",
+        frequency:"",
+        product: null,
+    }
+
+    window.sub_swiper = new Swiper('.swiper', {
+        // Optional parameters
+        direction: 'horizontal',
+        slidesPerView: 1,
+        loop: false,
+        watchSlidesProgress: true,
+        observer: true,
+        autoHeight:true,
+        allowSlideNext: false,
+
+        breakpoints: {
+            800: {
+                autoHeight:false
+            }
+        },
+
+        // Navigation arrows
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        on: {
+            slideChange: function () {
+                update_model();
+                update_ui();
+            }
+        }
+    });
+
+
+    $(".tile.faux-radio").click(function(){
+        $(this).closest(".selection-tiles").find(".tile.active").removeClass("active")
+        $(this).addClass("active")
+
+        if ($(this).closest(".selection-tiles").attr("id") == "roast-sel" && window.selections.type == "pods"){
+            window.sub_swiper.update()
+            window.sub_swiper.allowSlideNext = true;          // unlock
+            window.sub_swiper.slideTo(3)         // go forward
+            window.sub_swiper.once('transitionEnd', () => {   // relock when the move finishes
+                window.sub_swiper.allowSlideNext = false;
+            });
+
+
+            
+            
+        }
+        else {
+            window.sub_swiper.allowSlideNext = true;          // unlock
+            window.sub_swiper.slideNext()       // go forward
+            window.sub_swiper.once('transitionEnd', () => {   // relock when the move finishes
+                window.sub_swiper.allowSlideNext = false;
+            });
+            
+        }
+
+        update_model();
+        update_ui();
+        
+    })
+    $(".freq-sel .faux-radio").click(function(){
+        $(this).closest(".freq-sel").find(".active").removeClass("active")
+        $(this).addClass("active")
+
+        update_model()
+        update_ui()
+    })
+
+    $(".swiper-next").click(function(){
+
+        if ($('.swiper-slide-active .selection-tiles .tile.active').length == 0){
+            alert("Please make a selection before continuing.")
+            return
+        }
+
+        window.sub_swiper.allowSlideNext = true;          // unlock
+        window.sub_swiper.slideNext()       // go forward
+        window.sub_swiper.once('transitionEnd', () => {   // relock when the move finishes
+            window.sub_swiper.allowSlideNext = false;
+        });
+    })
+    $(".swiper-prev").click(function(){
+        window.sub_swiper.slidePrev()
+    })
+
+
+    $(".start-over").click(function(){
+
+        $(".tile.faux-radio.active").removeClass("active")
+
+        
+        update_model()
+
+        update_ui()
+        
+
+        sub_swiper.slideTo(0)
+        
+    })
+
+
+    function update_model(){
+        console.log("updating model")
+
+        selections.type = $("#format-sel .tile.active").attr("data-val") || ""
+        selections.roast = $("#roast-sel .tile.active").attr("data-val") || ""
+        selections.grind = $("#grind-sel .tile.active").attr("data-val") || ""
+        selections.qty = $("#qty-sel .tile.active").attr("data-val") || ""
+        selections.frequency = $("#freq-sel .active").attr("data-val") || ""
+
+
+        find_product()
+    }
+    function update_ui(){
+
+        console.log("updating UI")
+
+        update_nav()
+        update_images()
+        update_servings()
+
+
+        if (selections.type == "pods"){
+            $(".swiper-slide.grinds").css("opacity","0.4")
+            window.sub_swiper.update()
+            $("#nav-grind").css("opacity","0.4")
+            $(".no-pods").hide();
+
+            $("button.atc").html("Subscribe")
+
+            $(".edit-grind.swiper-prev").html("&larr; Edit Roast") //gross
+            $(".edit-grind.swiper-next").html("Select Quantity &rarr;") //gross
+        }
+        else {
+            $(".swiper-slide.grinds").css("opacity","1")
+            window.sub_swiper.update()
+            $("#nav-grind").css("opacity","1")
+            $(".no-pods").show();
+
+            $("button.atc").html("Subscribe &amp; Save 10%")
+
+            $(".edit-grind.swiper-prev").html("&larr; Edit Grind")
+            $(".edit-grind.swiper-next").html("Select Grind &rarr;") //gross
+        }
+
+
+
+        if (window.sub_swiper.activeIndex == 2 && selections.type == "pods"){
+            if (sub_swiper.previousIndex == 1){
+                window.sub_swiper.slideNext()
+            }
+            if (sub_swiper.previousIndex == 3){
+                window.sub_swiper.slidePrev()
+            }
+        }
+
+        if (selections.variant) {
+
+            if (selections.type == "pods"){
+                $(".price .new").html("$" + ((selections.variant.price / 100.0) * parseInt(selections.qty)).toFixed(2)  )
+                $(".price .old").hide()
+            }
+            else {
+                var discounted = selections.variant.price * 0.9;
+                $(".price .new").html("$" + ((discounted / 100.0) * parseInt(selections.qty)).toFixed(2)  )
+                $(".price .old").show().html("$" + ((selections.variant.price / 100.0) * parseInt(selections.qty)).toFixed(2)  )
+            }
+            
+        }
+        
+
+
+        $(".progress .format-type").text(selections.type)
+        $(".progress .roast-type").text(selections.roast)
+        $(".progress .grind-type").text(selections.grind)
+        $(".progress .qty-type").text(selections.qty)
+
+
+        function update_nav(){
+        
+            if (selections.type){
+                $("#nav-type").addClass("active")
+            }
+            else {
+                $("#nav-type").removeClass("active")
+            }
+
+
+
+            if (selections.roast){
+                $("#nav-roast").addClass("active")
+            }
+            else {
+                $("#nav-roast").removeClass("active")
+            }
+
+
+
+            if (selections.grind){
+                $("#nav-grind").addClass("active")
+            }
+            else {
+                $("#nav-grind").removeClass("active")
+            }
+
+            
+            if (selections.qty){
+                $("#nav-qty").addClass("active")
+            }
+            else {
+                $("#nav-qty").removeClass("active")
+            }
+
+
+            if (selections.frequency){
+                $("#nav-frequency").addClass("active")
+            }
+            else {
+                $("#nav-frequency").removeClass("active")
+            }
+        }
+
+        
+
+
+        function update_servings(){
+            var base = 36
+            if (selections.type == "775")
+                base = 90
+            if (selections.type == "pods")
+                base = 12
+
+            $(".total-serv-1").html(base)
+            $(".total-serv-2").html(base * 2)
+            $(".total-serv-3").html(base * 3)
+        }
+
+
+
+        function update_images(){
+
+            if (selections.type) {
+                $("#qty-sel .tile[data-val='1'] img").attr("src", product_images[selections.type]["single"])
+                $("#qty-sel .tile[data-val='2'] img").attr("src", product_images[selections.type]["double"])
+                $("#qty-sel .tile[data-val='3'] img").attr("src", product_images[selections.type]["triple"])
+                
+                
+                {% comment %} $("#roast-sel .tile[data-val='medium'] img").attr("src", product_images[selections.type]["med"])
+                $("#roast-sel .tile[data-val='dark'] img").attr("src", product_images[selections.type]["dark"])
+                $("#roast-sel .tile[data-val='decaf'] img").attr("src", product_images[selections.type]["decaf"]) {% endcomment %}
+
+            }
+
+
+
+            
+            {% comment %} if (selections.type == "pods"){
+
+                //update 1,2,3 qty
+                {% comment %} $("#qty-sel .tile[data-val='1'] img").attr("val", product_images["pods"]["single"])
+                $("#qty-sel .tile[data-val='2'] img").attr("val", product_images["pods"]["double"])
+                $("#qty-sel .tile[data-val='3'] img").attr("val", product_images["pods"]["triple"]) {% endcomment %}
+
+                //update roast
+
+            }
+            else if (selections.type == "310"){
+                //update 1,2,3 qty
+
+                
+                //update roast
+            }
+            else {
+                //update 1,2,3 qty
+                //update roast
+            } {% endcomment %}
+
+        }
+
+
+    }
+
+    function find_product(){
+        //based on the model, try and find a correspodning product
+
+        //not enough info to find it
+        if (!selections.type || !selections.roast){
+            return
+        }
+        if (selections.type != "pods" && !selections.grind){
+            return
+        }
+
+
+        console.log("trying to find product!")
+        for (const product of products) {
+            
+            var titleMatch = false
+
+            if (selections.type == "pods") {
+                titleMatch =
+                product.title.toLowerCase().includes("pods")
+            }
+            else {
+                titleMatch =
+                product.title.toLowerCase().includes(selections.roast.toLowerCase()) &&
+                product.title.toLowerCase().includes(selections.grind.toLowerCase())
+            }
+            
+
+            if (!titleMatch) {
+                console.log(product.title.toLowerCase() + "," + selections.roast + "," + selections.grind)
+                console.log("no title match")
+                continue;
+            }
+
+            console.log("found a match")
+
+            for (const variant of product.variants) {
+
+                if (selections.type == "pods"){
+                    const sizeMatch = variant.title.toLowerCase().includes(selections.roast);
+                    if (sizeMatch) {
+                        selections.product = product
+                        selections.variant = variant
+                    }
+                }
+                else {
+                    const sizeMatch = variant.title.toLowerCase().includes(selections.type);
+                    if (sizeMatch) {
+                        selections.product = product
+                        selections.variant = variant
+                    }
+                }
+                
+            }
+        }
+
+    }
+
+
+    $(".atc").click(function(){
+
+        $(".atc").html("One Moment...")
+
+        var options = {}
+        var sub_target = "Subscribe & Save 10%"
+        if (selections.type == "pods")
+            sub_target = "Subscribe"
+
+            var week_to_find = $("#freq-sel .active").attr("data-val")
+            for (var group of selections.product.selling_plan_groups){
+                
+                
+                if (group.name == sub_target){
+                    console.log("Has sub n save")
+                    for (plan of group.selling_plans){
+                        if (plan.name.includes(week_to_find + " weeks")){
+                            options = {"selling_plan": plan.id}
+                            break;
+                        }
+                        else {
+                            console.log("No: " + plan.name + "," + week_to_find)
+                        }
+                    }
+                }
+            }
+
+        CartJS.addItem(selections.variant.id, parseInt(selections.qty), options, {
+            "success":function(line_item){
+                sc_this_line_item = line_item
+            },
+            "error":function(e){
+            that.html("Error :(")
+            console.log(e)
+            alert("It looks like you have the last of it in your cart already!")
+            }
+        });
+
+    })
+
+
+
+    function slideNextVisible(swiper) {
+        const slides = sub_swiper.slides;
+        let nextIndex = sub_swiper.activeIndex + 1;
+
+        while (nextIndex < slides.length) {
+            const slide = slides[nextIndex];
+            if (window.getComputedStyle(slide).display !== 'none') {
+            sub_swiper.slideTo(nextIndex);
+            return;
+            }
+            nextIndex++;
+        }
+    }
+
+    function slidePrevVisible(swiper) {
+        const slides = sub_swiper.slides;
+        let prevIndex = swiper.activeIndex - 1;
+
+        while (prevIndex >= 0) {
+            const slide = slides[prevIndex];
+            if (window.getComputedStyle(slide).display !== 'none') {
+            sub_swiper.slideTo(prevIndex);
+            return;
+            }
+            prevIndex--;
+        }
+    }
+</script>
+
+
+
+{% schema %}
+{
+  "name": "CNDL - Subscribe",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Main image"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_text",
+      "label": "Intro Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Subscribe",
+      "category": "Custom",
+      "blocks": []
+    }
+  ]
+}
+{% endschema %}

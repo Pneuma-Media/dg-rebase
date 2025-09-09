@@ -1,0 +1,77 @@
+<div class="product-grid">
+  <div class="pad p-80"></div>
+  <div class="container">
+
+
+    <div class="grid">
+      {% for product in collection.products %}
+
+        {% for block in section.blocks %}
+          {% if block.settings.index == forloop.parentloop.index %}
+            <a reveal href="{{ block.settings.link }}" class="span-4 product-tile featured-tile">
+              <div reveal data-delay="100" class="image bg-contain" style="background-image:url('{{block.settings.image | img_url: '800x'}}')">
+                <h2 class="h1">{{ block.settings.title }}</h2>
+                <br><br>
+                <p>{{ block.settings.description }}</p>
+                <br><br>
+                <button>Learn More</button>
+              </div>
+            </a>
+          {% endif %}
+        {% endfor %}
+
+        <a reveal href="{{ product.url  }}" class="span-4 product-tile">
+
+          {% liquid
+
+            if section.settings.alt_grid
+              if product.images[1] != blank
+                assign img_for_listing = product.images[1] | img_url: '800x'
+                assign alt_img = product.images[0] | img_url: '800x'
+              else:
+                assign img_for_listing = product.images[0] | img_url: '800x'
+                assign alt_img = blank
+              endif
+            else:
+              assign img_for_listing = product.images[0] | img_url: '800x'
+              assign alt_img = product.images[1] | img_url: '800x'
+            endif
+            
+          %}
+
+          <div reveal data-delay="100" class="image bg-contain" style="background-image:url('{{img_for_listing}}')">
+            {% if alt_img %}
+              <div class="hover" style="background-image:url('{{ alt_img }}')"></div>
+            {% endif %}
+            <button>Shop Now</button>
+          </div>
+          
+          <div class="product-info">
+            <div class="pad p-20"></div>
+            <div class="">
+              <h4 reveal data-delay="100" class="title">{{product.title}}</h4>
+
+              <div class="bottom-meta">
+                <div class='jdgm-widget jdgm-preview-badge'>
+                  {{ product.metafields.judgeme.badge }}
+                </div>
+
+                {% if product.price_varies %}
+                  <p reveal data-delay="100">{{product.price_min | money}} - {{product.price_max | money}}</p>
+                {% else %}
+                  <p reveal data-delay="100">{{ product.price | money }}</p>
+                {% endif %}
+
+                
+
+              </div>
+              
+
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="pad p-80"></div>
+</div>

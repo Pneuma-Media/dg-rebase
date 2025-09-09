@@ -1,0 +1,96 @@
+{%- comment -%}
+  Search overlay snippet
+  Add {% render 'search-overlay' %} just after your header’s .search-icon element
+{%- endcomment -%}
+
+<style>
+  /* --- SEARCH OVERLAY --- */
+  .search-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    padding: 2rem;
+    transition: opacity .3s ease;
+  }
+  .search-overlay.is-active { display: flex; }
+
+  .search-overlay__form {
+    display: flex;
+    gap: .5rem;
+    width: 100%;
+    max-width: 480px;
+  }
+  .search-overlay__input {
+    flex: 1;
+    padding: .75rem 1rem;
+    font-size: 1rem;
+    border: 2px solid var(--color-white);
+  }
+  .search-overlay__submit {
+    padding: .75rem 1.25rem;
+    border: none;
+    background: var(--color-red);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .search-overlay__close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    font-size: 2rem;
+    line-height: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+  }
+</style>
+
+<div id="search-overlay" class="search-overlay" aria-hidden="true">
+  <button type="button" class="search-overlay__close" aria-label="Close search">&times;</button>
+
+  <form action="/search" method="get" role="search" class="search-overlay__form">
+    <input
+      type="search"
+      name="q"
+      class="search-overlay__input"
+      placeholder="Search products…"
+      autocomplete="off"
+    >
+    <button type="submit" class="search-overlay__submit">Search</button>
+  </form>
+</div>
+
+<script>
+  (() => {
+    const icon   = document.querySelector('.search-icon');
+    const overlay = document.getElementById('search-overlay');
+    if (!icon || !overlay) return; // nothing to do
+
+    const closeBtn = overlay.querySelector('.search-overlay__close');
+    const input    = overlay.querySelector('.search-overlay__input');
+
+    const open = () => {
+      overlay.classList.add('is-active');
+      overlay.setAttribute('aria-hidden', 'false');
+      setTimeout(() => input.focus(), 100);
+    };
+
+    const close = () => {
+      overlay.classList.remove('is-active');
+      overlay.setAttribute('aria-hidden', 'true');
+    };
+
+    icon.addEventListener('click',   e => { e.preventDefault(); open(); });
+    closeBtn.addEventListener('click', close);
+
+    // ESC key or click‑outside closes overlay
+    overlay.addEventListener('keydown', e => e.key === 'Escape' && close());
+    overlay.addEventListener('click',  e => e.target === overlay && close());
+  })();
+</script>

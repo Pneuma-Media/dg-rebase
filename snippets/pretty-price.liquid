@@ -1,0 +1,15 @@
+{%liquid
+
+  assign decimal = price_dollars | modulo: 10
+  assign price_dollars = price | divided_by: 100.0
+
+  assign decimal_tens = price_dollars | modulo: 1 | times: 10 | floor
+  assign decimal_hundreds = price_dollars | times: 10.0 | modulo: 1 | times: 10 | round
+
+  if decimal_tens == 0 and decimal_hundreds == 0
+    assign pretty_price = price_dollars | round
+  else
+    assign pretty_price = price | divided_by: 100 | append: "." | append: decimal_tens | append: decimal_hundreds
+  endif
+
+  %}{{pretty_price}}

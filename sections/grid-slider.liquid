@@ -1,0 +1,103 @@
+
+
+<section class="block-type-grid-slider">
+  {% assign section_id = section.id | sha1 %}
+  <!-- Section Title & Paragraph -->
+
+
+  <!-- Swiper container -->
+  <div class="swiper-container swip_{{ section_id }}">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide">
+          
+          <img src="{{ block.settings.image | img_url: '500x' }}">
+          <h4>{{ block.settings.title }}</h4>
+          <p>{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+
+
+      {% for block in section.blocks %}
+        <div class="swiper-slide">
+          
+          <img src="{{ block.settings.image | img_url: '500x' }}">
+          <h4>{{ block.settings.title }}</h4>
+          <p>{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+
+    </div>
+    <!-- Swiper Pagination & Navigation -->
+    {% comment %} <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div> {% endcomment %}
+  </div>
+</section>
+
+<!-- Initialize Swiper -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var swiper_{{ section_id }} = new Swiper('.swiper-container.swip_{{ section_id }}', {
+      loop: true,
+      slidesPerView: 1.4, // Adjust as needed
+      spaceBetween: 30,
+      centeredSlides: true,
+      autoplay: true,
+      breakpoints: {
+        800: {
+          spaceBetween: 60,
+          slidesPerView: 3.5
+        }
+      }
+      {% comment %} navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev'
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      } {% endcomment %}
+    });
+  });
+</script>
+
+
+
+
+
+{% schema %}
+{
+  "name": "CNDL - Grid Slider",
+  "settings": [
+  ],
+  "blocks": [
+     {
+       "name": "Slide",
+       "type": "logo",
+       "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Icon",
+          },
+          {
+            "id":"title",
+            "label":"Title",
+            "type":"text"
+          },
+          {
+            "id":"description",
+            "label":"Description",
+            "type":"textarea"
+          }
+       ]
+     }
+   ],
+  "presets": [
+    {
+      "name": "CNDL - Grid Slider"
+    }
+  ]
+}
+{% endschema %}

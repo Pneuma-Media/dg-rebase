@@ -1,0 +1,311 @@
+<form>
+  {%- for filter in collection.filters -%}
+    <details>
+      <summary>
+        <div>
+          <span>Filter By {{ filter.label }}</span>
+
+          {%- if filter.active_values.size > 0 -%}
+            <span>({{ filter.active_values.size }})</span>
+          {%- endif -%}
+        </div>
+      </summary>
+
+      <div>
+        <div>
+          <p>{{ filter.active_values.size }} selected</p>
+          {%- if filter.active_values.size > 0 -%}
+            <p><a href="{{ filter.url_to_remove }}">Reset</a></p>
+          {%- endif -%}
+        </div>
+        {%- case filter.type -%}
+          {%- when 'boolean' -%}
+            <ul>
+                <li>
+                  <label for="Filter-{{ filter.param_name }}-{{ filter.true_value.value }}">
+                  <input type="checkbox"
+                    name="{{ filter.param_name }}"
+                    value="{{ filter.true_value.value }}"
+                    id="Filter-{{ filter.param_name }}"
+                    {% if filter.true_value.active -%}checked{%- endif %}
+                    {% if filter.true_value.count == 0 and filter.true_value.active == false -%}disabled{%- endif -%}
+                  >{{ filter.true_value.label }}</label>
+                </li>
+                <li>
+                  <label for="Filter-{{ filter.param_name }}-{{ filter.false_value.value }}">
+                  <input type="checkbox"
+                    name="{{ filter.param_name }}"
+                    value="{{ filter.false_value.value }}"
+                    id="Filter-{{ filter.param_name }}"
+                    {% if filter.false_value.active -%}checked{%- endif %}
+                    {% if filter.false_value.count == 0 and filter.false_value.active == false -%}disabled{%- endif %}
+                  >{{ filter.false_value.label }}</label>
+                </li>
+            </ul>
+
+            <div>
+              <input type="submit" class="button" value="Apply">
+            </div>
+          {%- when 'list' -%}
+            <ul>
+              {%- for filter_value in filter.values -%}
+                <li>
+                  <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}">
+                  <input type="checkbox"
+                    name="{{ filter_value.param_name }}"
+                    value="{{ filter_value.value }}"
+                    id="Filter-{{ filter.param_name }}-{{ forloop.index }}"
+                    {% if filter_value.active -%}checked{%- endif %}
+                    {% if filter_value.count == 0 and filter_value.active == false -%}disabled{%- endif %}
+                  >
+                    <span>
+                      {%- case filter_value.display.type -%}
+                        {%- when 'colors' -%}
+                          {% liquid
+                            assign size_limit = filter_value.display.value.size | at_most: 4
+                            assign rotation = '0deg'
+                            if size_limit == 2
+                              assign rotation = '45deg'
+                            endif
+
+                            assign angle_increment = 360 | divided_by: size_limit
+                            assign angle = 0
+                          %}
+                          {%- capture conic_gradient -%}
+                            {%- for color in filter_value.display.value limit: size_limit -%}
+                              {{ color }} {{ angle }}deg{%- assign angle = angle | plus: angle_increment %} {{ angle }}deg{%- unless forloop.last %}, {%- endunless -%}
+                            {%- endfor -%}
+                          {%- endcapture -%}
+                          <span style="
+                            width: 25px;
+                            height: 25px;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            background: conic-gradient({{ conic_gradient }}); transform: rotateZ({{ rotation }});
+                          "></span>
+                        {%- when 'image' -%}
+                          {{
+                            filter_value.display.value
+                            | image_url: width: 25
+                            | image_tag: alt: filter_value.display.value.alt
+                          }}
+                        {%- else -%}
+                          <span class="visual-display__child"></span>
+                      {%- endcase -%}
+                    </span>
+                    {{ filter_value.label }}
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+
+            <div>
+              <input type="submit" class="button" value="Apply">
+            </div>
+          {%- when 'price_range' -%}
+            <div class="filter-group-display__price-range">
+              <div class="filter-group-display__price-range-from">
+                <span>{{ cart.currency.symbol }}</span>
+
+                <input name="{{ filter.min_value.param_name }}"
+                  id="Filter-{{ filter.min_value.param_name }}"
+                  {% if filter.min_value.value -%}
+                    value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                  {%- endif %}
+                  type="number"
+                  placeholder="0"
+                  min="0"
+                  max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                >
+
+                <label for="Filter-{{ filter.min_value.param_name }}">From</label>
+              </div>
+              <div class="filter-group-display__price-range-to">
+                <span>{{ cart.currency.symbol }}</span>
+
+                <input name="{{ filter.max_value.param_name }}"
+                  id="Filter-{{ filter.max_value.param_name }}"
+                  {% if filter.max_value.value -%}
+                    value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+                  {%- endif %}
+                  type="number"
+                  placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                  min="0"
+                  max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                >
+
+                <label for="Filter-{{ filter.max_value.param_name }}">To</label>
+              </div>
+            </div>
+
+            <div class="filter-group-display__submit">
+              <input type="submit" class="button" value="Apply">
+            </div>
+        {%- endcase -%}
+      </div>
+    </details>
+  {%- endfor -%}
+
+  <div>
+    <p><a href="{{ collection.url }}?sort_by={{ collection.sort_by }}">Clear all</a></p>
+
+    {%- for filter in collection.filters -%}
+      {%- if filter.type == "price_range" -%}
+        {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+          <p>
+            <a href="{{ filter.url_to_remove }}">
+              {%- assign min_value = filter.min_value.value | default: 0 -%}
+              {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
+              {{ min_value | money }} - {{ max_value | money }} X
+            </a>
+          </p>
+        {%- endif -%}
+      {%- else -%}
+        {%- for filter_value in filter.active_values -%}
+          <p>
+            <a href="{{ filter_value.url_to_remove }}">
+              {{ filter.label }}: {{ filter_value.label }} X
+            </a>
+          </p>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</form>
+
+<style>
+    .product-filters {
+        /* Container */
+        form {
+        max-width: 600px;
+        margin: 2rem auto;
+        }
+
+        /* Each filter group */
+        form details {
+          border: 1px solid #ddd;
+          margin-bottom: 1rem;
+          overflow: hidden;
+          padding-right:20px;
+          background-image:url('{{ 'down-chevron.svg' | asset_url }}');
+          background-repeat: no-repeat;
+          background-size: 10px;
+          background-position: calc(100% - 10px) 16px;
+          transition: background 0.2s ease;
+        }
+        form details[open] {
+        }
+
+        /* Summary header */
+        form summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        cursor: pointer;
+        list-style: none;
+        background:black;
+        }
+        form summary::-webkit-details-marker {
+        display: none;
+        }
+        form summary::before {
+        font-weight: bold;
+        margin-right: 0.5rem;
+        transition: transform 0.2s ease;
+        }
+        form details[open] summary::before {
+        transform: rotate(45deg);
+        }
+
+        /* Inner panel */
+        form details > div {
+          padding: 1rem;
+          background:black;
+        }
+
+        /* List styles */
+        form ul {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0;
+        }
+        form ul li {
+        margin-bottom: 0.5rem;
+        }
+
+        /* Checkbox labels */
+        form label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        gap: 0.5rem;
+        }
+        form input[type="checkbox"] {
+        flex-shrink: 0;
+        }
+
+        /* “Apply” button */
+        form input[type="submit"] {
+        padding: 0.5rem 1.2rem;
+        width:100%;
+
+        }
+
+
+        /* Price range inputs */
+        .filter-group-display__price-range {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        }
+        .filter-group-display__price-range-from,
+        .filter-group-display__price-range-to {
+        position: relative;
+        flex: 1;
+        }
+        .filter-group-display__price-range-from span,
+        .filter-group-display__price-range-to span {
+        position: absolute;
+        top: 50%;
+        left: 0.5rem;
+        transform: translateY(-50%);
+        pointer-events: none;
+        }
+        .filter-group-display__price-range-from input,
+        .filter-group-display__price-range-to input {
+        width: 100%;
+        padding: 0.5rem 0.5rem 0.5rem 1.8rem;
+        border: 1px solid #ccc;
+        }
+        .filter-group-display__price-range-from label,
+        .filter-group-display__price-range-to label {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.85rem;
+        color: #666;
+        }
+
+        /* “Reset” and “Clear all” links */
+        form a {
+        text-decoration: none;
+        }
+        form a:hover {
+        text-decoration: underline;
+        }
+
+        /* Active filters list at bottom */
+
+        form > div p {
+        margin: 0.5rem 0;
+        font-size: 0.9rem;
+        }
+        form > div p a {
+        display: inline-block;
+        background: none;
+        padding: 0;
+        }
+
+    }
+</style>

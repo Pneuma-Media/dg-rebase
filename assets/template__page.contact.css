@@ -1,0 +1,52 @@
+
+
+main .globo-form-app.boxed-layout {
+  box-shadow:none;
+  background:transparent!important;
+}
+
+
+
+main .globo-form-app {
+  font-family:"Montserrat";
+  background:transparent;
+}
+main .globo-form-app .footer .action {
+  display: inline-block;
+border-radius: 30px;
+padding: 8px 26px;
+text-transform: uppercase;
+color: var(--color-black)!important;
+text-decoration: none;
+border:none!important;
+background: var(--color-orange)!important;
+font-family: "Montserrat", sans-serif;
+font-weight: bold;
+font-size: 14px;
+border: none;
+}
+
+main .globo-form-id-88191 .globo-form-app {
+  padding:30px;
+  background:var(--color-light-gray);
+}
+
+main .globo-form-app .globo-form-control input, main .globo-form-app .globo-form-control textarea {
+  background:transparent;
+  border:1px solid #707070;
+  border-radius:0;
+  box-shadow:none;
+}
+
+
+main .globo-form-app .globo-form-control label {
+  font-weight:bold;
+}
+
+#shopify-section-footer{
+	background: black;
+}
+
+.header.dismiss.hidden {
+  display:none;
+}

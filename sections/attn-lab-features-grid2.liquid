@@ -1,0 +1,104 @@
+<div class="block-type-features-grid style-{{ section.settings.style }} black-background" id="{{ section.id }}">
+
+
+  <section watch-visibility>
+
+    <h4>{{ section.settings.title }}</h4>
+
+    <div class="container logo-grid">
+      
+      {% for block in section.blocks %}
+        <div>
+          <img src="{{ block.settings.image | img_url: '450x' }}">
+          <h4 class="accent">{{ block.settings.title }}</h4>
+          <p>{{ block.settings.description }}</p>
+        </div>
+          
+      {% endfor %}
+          <a class="nav--links" href="#subs-product">SECURE YOUR OFFER</a>
+    </div>
+
+  </section>
+
+  
+
+</div>
+<style>
+  .black-background {
+    background-color: black;
+    color: white;
+    padding: 40px 0;
+  }
+
+  #shopify-section-{{ section.id }} .nav--links {
+    display: inline-table;
+    margin: auto;
+}
+
+#shopify-section-{{ section.id }} .block-type-features-grid.style-grid .logo-grid>div {
+    margin-bottom: 50px;
+}
+
+@media(max-width:768px){
+
+  #shopify-section-{{ section.id }} .nav--links {
+    margin-bottom: 20px;
+}
+
+#shopify-section-{{ section.id }} .block-type-features-grid.style-grid .logo-grid>div {
+    margin-bottom: 30px;
+}
+
+
+}
+
+
+</style>
+
+{% schema %}
+{
+  "name": "CNDL - Features Grid",
+  "tag": "section",
+  "class": "features-grid",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "inline", "label": "Inline" },
+        { "value": "grid", "label": "Grid with Border" }
+      ],
+      "default": "inline"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Features Grid"
+    }
+  ],
+  "blocks": [
+     {
+       "name": "Feature",
+       "type": "logo",
+       "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Icon",
+          },
+          {
+            "id":"title",
+            "label":"Title",
+            "type":"text"
+          },
+          {
+            "id":"description",
+            "label":"Description",
+            "type":"textarea"
+          }
+       ]
+     }
+   ]
+}
+{% endschema %}

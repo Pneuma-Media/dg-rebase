@@ -1,0 +1,258 @@
+<div class="block-type-fancy-slider" id="{{ section.id }}">
+
+  
+  
+  <section watch-visibility>
+    {% if section.settings.hide_lines == false %}
+      <div class="lines"></div>
+    {% endif %}
+
+
+    <div class="container intro-text">
+
+      {% if section.settings.accent_image != blank %}
+        <img src="{{ section.settings.accent_image | img_url: '400x' }}" style="max-width:{{ section.settings.image_size }}px">
+      {% endif %}
+
+      <h2 {% if section.settings.the_text == blank %} class="decorative" {% endif %}>{{ section.settings.title }}</h2>
+      <div reveal class="text">
+        {{ section.settings.the_text }}
+      </div>
+
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_url }}" class="button">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+
+
+
+    <div class="the-slider">
+          <!-- Slider main container -->
+      <div class="swiper">
+        <!-- Additional required wrapper -->
+        <div class="swiper-wrapper">
+          <!-- Slides -->
+
+          {% for block in section.blocks %}
+            <div class="swiper-slide">
+              <div class="media" style="aspect-ratio:{{ section.settings.aspect_ratio }}">
+              
+                {% if block.settings.desktop_video != blank %}
+                  <video class="bg_vid" playsinline controls poster="{{ block.settings.image | img_url: '900x' }}">
+                    <source src="{{ block.settings.desktop_video }}" type="video/mp4">
+                  </video>
+                {% else %}
+                  <img src="{{ block.settings.image | img_url: '1000x' }}" alt="">
+                {% endif %}
+          
+              </div>
+              <div class="text">
+                <div class="left">
+                  {{ block.settings.the_text }}
+                </div>
+                <div class="right">
+                  <h4>{{ block.settings.accent_text }}</h4>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+
+
+
+
+        </div>
+
+        <!-- If we need navigation buttons -->
+        <div class="swiper-button-prev">
+          {% render 'arrow-left.svg' %}
+        </div>
+        <div class="swiper-button-next">
+          {% render 'arrow-right.svg' %}
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  
+
+</div>
+
+
+<script>
+
+
+  // W: total (container) width
+  // S: number of slides visible
+  // P: gap (in pixels) between each slide
+
+
+
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+    
+
+    const swiper_{{section.id | md5}} = new Swiper('#{{ section.id }} .swiper', {  
+      // Optional parameters
+      direction: 'horizontal',
+
+      loop: {{ section.settings.loop_slides }},
+      centeredSlides: {{ section.settings.centered_slides }},
+      //slidesPerView:1.2,
+      slidesPerView: "{{ section.settings.slides_per_view }}",
+      spaceBetween: "30px",
+      initialSlide:0,
+      // Navigation arrows
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      }
+    });
+
+    var W = window.innerWidth
+    var total_gaps = Math.ceil(parseFloat("{{ section.settings.slides_per_view }}"))
+   
+
+    var S = parseFloat("{{ section.settings.slides_per_view }}")
+    var slideWidth = W  / S;
+    {% comment %} var slideWidth = 908 {% endcomment %}
+
+    var decimal = S % 1
+    var decimal_2 = decimal / 2.0
+    
+    var offset = slideWidth * decimal_2 + (total_gaps * 15)
+    
+    document.querySelector('#{{ section.id }} .swiper .swiper-button-prev').style = "left:" + offset + "px"
+    document.querySelector('#{{ section.id }} .swiper .swiper-button-next').style = "right:" + offset + "px"
+
+  })
+
+
+</script>
+
+
+{% schema %}
+{
+  "name": "Fancy Slider",
+  "tag": "section",
+  "class": "fancy-slider",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "info": "If you'd like to force line breaks, use a '*' for desktop and a '#' for mobile."
+    },
+    {
+      "id": "accent_image",
+      "type": "image_picker",
+      "label": "Accent Image",
+    },
+    {
+      "id": "image_size",
+      "type": "number",
+      "default":100,
+      "label": "Image Size",
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type":"richtext",
+      "id":"the_text",
+      "label":"Main text"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_lines",
+      "label": "Hide Decorative Lines",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "centered_slides",
+      "label": "Center Slides",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "loop_slides",
+      "label": "Loop Slides",
+      "default": false
+    },
+    {
+      "type": "number",
+      "id":"slides_per_view",
+      "label": "Slides Per Screen",
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Aspect Ratio",
+      "options": [
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "7/5",
+          "label": "7:5"
+        },
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "5/7",
+          "label": "5:7"
+        }
+      ],
+      "default": "16/9"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slider"
+    }
+  ],
+  "blocks": [
+     {
+       "name": "Slide",
+       "type": "slide",
+       "settings": [
+          {
+            "type":"richtext",
+            "id":"the_text",
+            "label":"Main text"
+          },
+        {
+          "type": "url",
+          "id": "desktop_video",
+          "label": "URL for video",
+        },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "If you upload an image here, it will override any uploaded videos"
+          },
+          {
+            "id":"accent_text",
+            "label":"Accent Text",
+            "type":"text"
+          }
+       ]
+     }
+   ]
+}
+{% endschema %}

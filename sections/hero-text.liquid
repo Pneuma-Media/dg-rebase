@@ -1,0 +1,48 @@
+<div class="block_type_hero_text container" watch-visibility>
+
+	<div class="text-area">
+    <img src="{{ section.settings.title_image | img_url: '1200x' }}" />
+    <div class="overflow">
+      {{ section.settings.the_text }}
+    </div>
+   
+	</div>
+
+	<div class="background">
+		<img src="{{ section.settings.background_image | img_url: '1200x' }}" />
+	</div>
+	
+
+</div>
+
+
+
+{% schema %}
+{
+  "name": "CNDL - Hero Text",
+  "tag": "section",
+  "class": "hero-text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image",
+    },
+    {
+      "type": "image_picker",
+      "id": "title_image",
+      "label": "Title Image",
+    },
+    {
+      "type":"richtext",
+      "id":"the_text",
+      "label":"Main text"
+    },
+  ],
+   "presets": [
+    {
+      "name": "CNDL - Hero Text"
+    }
+  ]
+}
+{% endschema %}

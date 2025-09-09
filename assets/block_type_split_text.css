@@ -1,0 +1,20 @@
+
+.block-type-split-text {
+  & .split {
+    display:flex;
+    gap: 30px;
+  }
+}
+
+
+@media screen and (max-width:800px){
+  .block-type-split-text {
+
+    & .chonk {
+      font-size:14vw!important;
+    }
+    & .split {
+      flex-wrap:wrap;
+    }
+  }
+}

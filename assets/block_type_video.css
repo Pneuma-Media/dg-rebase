@@ -1,0 +1,18 @@
+.block-type-video {
+  padding:60px 0 0;
+  --overlap: 60px;
+}
+
+.block-type-video video {
+  width:100%;
+}
+.block-type-video iframe {
+  width:100%;
+  aspect-ratio:16/9;
+}
+
+.block-type-video .video, .block-type-video .video > div {
+  position:relative;
+  z-index:1;
+}
+

@@ -1,0 +1,60 @@
+<div class="block-type-video-image-split orient-{{ section.settings.image_position }}" id="{{ section.id }}">
+
+  
+    {% if section.settings.video_url != blank %}
+    <div class="video-container" style="aspect-ratio: 16/9;">
+      <video
+        src="{{ section.settings.video_url }}"
+        
+        autoplay
+        muted
+        playsinline
+        loop
+        
+        style="width: 100%; height: 100%; object-fit: cover;">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    {% endif %}
+
+    {% if section.settings.image %}
+      <div class="image-container">
+        <img
+          src="{{ section.settings.image | image_url: width: 1200 }}"
+          alt="{{ section.settings.image.alt | escape }}"
+          loading="lazy"
+          style="width: 100%; height: auto;" />
+      </div>
+    {% endif %}
+
+</div>
+
+{% schema %}
+{
+  "name": "CNDL - Video Image Split",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video Embed URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+
+  "blocks": [
+
+  ],
+
+  "max_blocks": 10,
+
+  "presets": [
+    {
+      "name": "CNDL - Video Image Split",
+    }
+  ]
+}
+{% endschema %}

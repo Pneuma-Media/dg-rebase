@@ -1,0 +1,57 @@
+  <div class="bundle-builder__header">
+    <div class="left">
+      <div class="inner">
+        <h1>{{ section.settings.title }}</h1>
+        <br>
+        {{ section.settings.intro_text }}
+        <select id="filter-sel">
+
+          <option disabled selected>Filter</option>
+
+          <option value="all" >All</option>
+
+          <option disabled>Filter by Format</option>
+          <option value="Ground">Ground</option>
+          <option value="Whole Bean">Whole Bean</option>
+          <option value="Pods">Pods</option>
+
+          <option disabled>Filter by Roast</option>
+          <option value="Dark">Dark</option>
+          <option value="Medium">Medium</option>
+          <option value="Decaf">Decaf</option>
+          
+        </select>
+      </div>
+    </div>
+    <div class="right">
+      <img src= "{{ section.settings.image | img_url: '900x' }}">
+    </div>
+  </div>
+
+
+
+
+
+{% schema %}
+{
+  "name": "BYOB Intro",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Main image"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_text",
+      "label": "Intro Text"
+    }
+  ]
+}
+{% endschema %}

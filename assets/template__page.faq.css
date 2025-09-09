@@ -1,0 +1,222 @@
+
+
+.hero:before{
+  background: var(--color-orange) !important;
+  height: 50px;
+}
+
+.hero{
+  height: 50px;
+}
+.overlay{
+  height: 400px;
+  pointer-events: none;
+  background: none !important;
+}
+
+.hero .overlay .content{
+  width: 75%;
+}
+
+
+h1{
+  margin-top: 40px;
+  font-size: 3.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.contactArea{
+  display: none;
+}
+
+.contactArea::last-child{
+  display: block;
+}
+
+.contactArea{
+  text-align: center;
+  padding-top: 30px;
+}
+
+.contactArea a{
+  text-decoration: none;
+  color: var(--color-ss-orange);
+}
+
+.contactArea .button.ss-orange{
+  margin-top: 20px;
+}
+
+
+.faq-container{
+  padding-top: 100px;
+  padding-bottom: 50px;
+}
+
+.faq-container .container > h1{
+  padding: 40px 0px;
+  color: var(--color-light-gray);
+  font-family: noway;
+}
+
+/* Style the buttons that are used to open and close the accordion panel */
+.accordion {
+  background-color: transparent;
+  display: block;
+
+}
+
+.accordion h3{
+  font-weight: 600;
+}
+
+.accordion:first-of-type {
+
+}
+
+/* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
+.active .accordionHead, .accordion:hover .accordionHead {
+  padding-left: 30px;
+}
+
+.faq-container h1 {
+  margin-top:60px;
+}
+.faq-container .container:first-child h1 {
+  margin-top:0px;
+}
+
+/* Style the accordion panel. Note: hidden by default */
+.panel {
+  background-color:  transparent;
+  max-height: 3px;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out;
+  font-weight: 600;
+  border-bottom: 3px solid var(--color-dark-gray);
+
+}
+
+.panel h4{
+  font-weight: 600;
+  color: black;
+}
+
+.panel p{
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+.panel > div {
+	max-width:1600px;
+	margin:0 auto;
+	padding:0px 0px 40px;
+    padding-left: 90px;
+    padding-right: 90px;
+}
+.panel ul {
+	list-style:disc;
+	display:block;
+	padding-left:20px;
+	margin:18px 0;
+}
+.panel ul li {
+	padding:8px 0;
+}
+.accordion:after {
+  color: #f1f2f2;
+  float: right;
+  margin-left: 5px;
+  top: 100%;
+}
+
+.accordion-text {
+	float: left;
+  padding-left:0;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  width: 80%;
+  white-space: break-spaces;
+  color: var(--color-light-gray);
+}
+.accordion-text svg {
+	width: 40px;
+	margin-right: 20px;
+    color: var(--color-light-gray);
+    fill: var(--color-light-gray);
+}
+.accordionHead {
+	max-width:100%;
+    padding-left: 0px;
+    transition: padding-left 0.2s linear;
+}
+.accordion-indicator{
+	float: right;
+	margin-right: 0px;
+	transition: 0.4s;
+  display: flex;
+    color: var(--color-light-gray);
+    fill: var(--color-light-gray);
+}
+
+.change .accordion-indicator{
+	transform: rotate(45deg);
+}
+
+@media screen and (max-width:980px) {
+  .faq-container{
+    padding-top: 50px;
+  }
+  .faq-container h1{
+    font-size: 25px;
+  }
+
+  .accordionHead{
+    font-size: 18px;
+  }
+
+  .panel h4{
+    font-size: 15px;
+  }
+  .accordion-text svg {
+  	width: 40px;
+  	margin-right: 0px;
+      color: var(--color-light-gray);
+      fill: var(--color-light-gray);
+  }
+  .panel > div {
+  	max-width:1600px;
+  	margin:0 auto;
+  	padding:0px 0px 20px;
+      padding-left: 20px;
+      padding-right: 20px;
+  }
+  .active .accordionHead, .accordion:hover .accordionHead {
+    padding-left: 0px;
+  }
+
+  .accordion > .container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .accordion-indicator{
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+}
+
+
+@media screen and (max-width:980px) {
+  .hero .overlay .content{
+    width: 100%;
+  }
+}

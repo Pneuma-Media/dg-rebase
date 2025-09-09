@@ -1,0 +1,66 @@
+<div class="block-type-key-facts container">
+  
+  <img src="{{ section.settings.featured_image | img_url:'900x' }}" class="bg-image">
+  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line mobile-only"/>
+  <h1 class="chonk">{{ section.settings.section_title }}</h1>
+
+  <h2 class="half-width h4">{{ section.settings.subtitle_1 }}</h2>
+  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line"/>
+  <p class="half-width">{{ section.settings.paragraph_1 }}</p>
+
+
+  <h2 class="half-width h4">{{ section.settings.subtitle_2 }}</h2>
+  <img src="{{ 'key-facts-line.svg' | asset_url }}" class="line"/>
+  <p class="half-width">{{ section.settings.paragraph_2 }}</p>
+
+  <p class="disclaimer">{{ section.settings.disclaimer }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "CNDL - Key Facts",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "Featured Image"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_1",
+      "label": "Subtitle 1"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_1",
+      "label": "Paragraph 1"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_2",
+      "label": "Subtitle 2"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_2",
+      "label": "Paragraph 2"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer Text"
+    },
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Key Facts",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

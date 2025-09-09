@@ -1,0 +1,73 @@
+<div class="faq-container container outer_container" id="{{ section.name | handleize}}" {{ section.shopify_attributes }}>
+
+  <h3 class="text-orange">{{section.settings.title}}</h3>
+  {% for block in section.blocks %}
+    <button class="accordion reveal acc-other">
+      <div class="container">
+        <div class="accordion-text">
+          <h3 class="accordionHead">{{block.settings.question}}</h3>
+        </div>
+        <div class="accordion-indicator">
+          <h1 class="indicatorText">+</h1>
+        </div>
+      </div>
+    </button>
+    <div class="panel">
+      <div>
+        {% render 'markdown', raw: block.settings.answer%}
+      </div>
+    </div>
+  {% endfor %}
+
+
+</div>
+
+
+{% schema %}
+{
+  "name": "FAQs",
+  "tag": "section",
+  "class": "faqs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Category Title"
+    },
+    {
+      "type": "text",
+      "id": "contact-email",
+      "label": "Contact Email"
+    },
+    {
+      "type": "text",
+      "id": "contact-phone",
+      "label": "Contact Phone Number"
+    }
+  ],
+  "blocks": [
+     {
+       "name": "FAQ",
+       "type": "faq",
+       "settings": [
+         {
+           "type": "textarea",
+           "id": "question",
+           "label": "Question"
+         },
+         {
+           "type": "textarea",
+           "id": "answer",
+           "label": "Answer"
+         }
+       ]
+     }
+   ]
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,346 @@
+<div class="hero">
+<div class="swiper-slide video">
+ <div class="video-container ">
+    <!-- The video -->
+    <video loop preload="metadata" id="myVideo" {%- if section.settings.mobile_video != blank -%} class="desktop-only"{%- endif -%}>
+      <source src="{{ section.settings.desktop_video }}#t=0.5" type="video/mp4">
+    </video>
+    {%- if section.settings.mobile_video != blank -%}
+      <video loop preload="metadata" id="myVideo" class="mobile-only">
+        <source src="{{ section.settings.mobile_video }}#t=0.5" type="video/mp4">
+      </video>
+    {%- endif -%}
+  </div>
+    <div class="overlay">
+
+  </div>
+</div>
+<div class="upper text container">
+  <div id="playButton">
+    <img src="{{ section.settings.play_image | img_url: "200x200" }}" alt="play and pause button" width="100%" height="100%">
+  </div>
+  {% if section.settings.title != blank %}
+    <h3 class="text-white title">{{ section.settings.title }}</h2>
+  {% endif %}
+  
+  
+  {% if section.settings.text-content != blank %}
+    <p class="story-text-content">{{ section.settings.text-content }}</p>
+  {% endif %}
+
+  <div id="signature">
+    <img src="{{ section.settings.sig-image | img_url: "700x350" }}" alt="Signature" width="100%" height="100%">
+  </div>
+
+</div>
+</div>
+<div class="lowerSection">
+  <div class="lowerSectionImagePart container">
+        <img src="{{ section.settings.lower-image | img_url: "1920x1080" }}" alt="Big Image" width="100%" height="100%">
+  </div>
+  <div class="lowerSectionTextPart lower text container">
+    <h3 class="text-white title">{{ section.settings.lower-title }}</h2>
+    <p class="lowerText">{{section.settings.lower-text}}</p>
+  </div>
+</div>
+<!-- <div class="stickyMessage">
+  <p>Click anywhere to play and pause the video</p>
+</div> -->
+<style>
+
+  .lowerSection{
+    padding-bottom: 100px;
+    padding-top: 50px;
+  }
+
+    .lowerSectionImagePart{
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .lowerSectionImagePart img{
+      object-fit: fill;
+    }
+
+    .regular-page .pad.p-120{
+      padding: 0px;
+    }
+
+	#myVideo {
+	  min-width: 100%;
+	  min-height: 100%;
+	  position: relative;
+	  top: 50%;
+	  left: 50%;
+	  transform: translate(-50%,-50%);
+	  z-index: 0;
+	}
+
+
+	.hero .video-container {
+	  top: 0;
+	  bottom: 0;
+	  width: 100%;
+	  height: 100vh;
+	  overflow: hidden;
+	  z-index: 1;
+	  max-height: 100%;
+      cursor:pointer;
+	}
+	.hero:before {
+		content:' ';
+		display:block;
+		position:absolute;
+		top:0;
+		left:0;
+		width:100%;
+		height:100%;
+		background:rgba(0,0,0,0.35);
+	}
+
+	.hero .video-container .image-bg {
+		height:100%;
+		width:100%;
+		background-size:cover;
+		background-position:50% 50%;
+	}
+
+	.overlay{
+		right: 0;
+		bottom: 0;
+		min-width: 100%;
+		min-height: 100%;
+		background-image: linear-gradient(transparent, black);
+		z-index: 2;
+      	position: absolute;
+      display: flex;
+      cursor:pointer;
+	}
+
+	.upper.text.container{
+      margin-top: -50vh;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 700px;
+      text-align: center;
+    }
+
+	.lower.text.container{
+      margin-top: 5vh;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 700px;
+      text-align: center;
+    }
+
+  	.upper.text.container #playButton{
+      margin-bottom: 20vh;
+      width: 100px;
+      height: 100px;
+      opacity: 0.2;
+      margin-left: auto;
+      margin-right: auto;
+      cursor: pointer;
+      transition: opacity 1s linear;
+    }
+
+    .upper.text.container .title{
+      margin-bottom: 20px;
+    }
+
+    .upper.text.container p{
+      line-spacing: 5px;
+    }
+
+    #signature{
+      width: 50%;
+      aspect-ratio: 2 / 1;
+      margin-left: auto;
+      margin-right: auto;
+      padding-top: 40px;
+      padding-bottom: 140px;
+    }
+
+    .stickyMessage{
+      position: fixed;
+      bottom: 5px;
+      right: 5px;
+      z-index: 100;
+    }
+
+
+
+	@media screen and (max-width:980px) {
+		#heroHeader:before {
+			display:none;
+		}
+		.hero-accent-text {
+			position:static;
+			transform:none;
+			margin-left:40px;
+			margin-bottom:20px;
+		}
+		#steelAtScale{
+			position: absolute;
+			transform: rotate(0deg);
+			left: 0;
+			color: white;
+			top: -32%;
+			transform-origin: 0% 0%;
+			font-size: 12px;
+			width: 150px;
+		}
+
+		#heroHeader{
+			color:white;
+			border-top:4px solid white;
+			padding-top: 20px;
+			border-left: 0px;
+			padding-left: 0;
+			font-size: 40px;
+			margin-left:40px;
+		}
+		#heroHeader h1 {
+			line-height:44px;
+		}
+		#scrollIndicator{
+			background: none;
+			transform: rotate(-90deg);
+			bottom: 20vh;
+			right: 2vw;
+			position: absolute;
+			width: 250px;
+			color: white;
+			display: none;
+		}
+		.hero {
+			position:relative;
+		}
+		.hero .video-container {
+			display: flex;
+    	align-items: center;
+    	justify-content: center;
+		}
+		.hero .video-container #myVideo {
+    	height: 100vh;
+			left:auto;
+			right:auto;
+			top:auto;
+			transform:none;
+			object-fit:cover;
+		}
+      .mobile-only{
+        display: block;
+      }
+	}
+
+</style>
+
+<script>
+
+    $(".video .overlay").click(function(){
+      if($("#myVideo").get(0).paused){
+         $("#myVideo").get(0).play();
+         $("#playButton").attr("style", "opacity: 0;");
+      } else {
+        $("#myVideo").get(0).pause();
+        $("#playButton").attr("style", "opacity: 0.2;");
+      }
+    })
+
+
+  $("#playButton").click(function(){
+      if($("#myVideo").get(0).paused){
+         $("#myVideo").get(0).play();
+         $("#playButton").attr("style", "opacity: 0;");
+      } else {
+        $("#myVideo").get(0).pause();
+        $("#playButton").attr("style", "opacity: 0.2;");
+      }
+    })
+</script>
+
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": [
+        {
+           "id": "title",
+           "type": "text",
+           "label": "Title"
+         },
+        {
+          "id": "text-content",
+          "type": "textarea",
+          "label": "Main Body Text"
+        },
+        {
+           "type": "image_picker",
+           "id": "play_image",
+           "label": "Play Button Image"
+
+         },
+         {
+           "type": "image_picker",
+           "id": "pause_image",
+           "label": "Pause Button Image"
+
+         },
+        {
+          "type": "url",
+          "id": "desktop_video",
+          "label": "URL for hero video: Desktop",
+		  "info": "Follow these instructions to upload and retrieve the URL for your video. Sign in your account and go to your Shopify admin. Go to the Settings section. Click on the Files button. Click on the Upload Files button to upload the MP4 video that you have downloaded to your PC or created before. When the upload process is done, click the 'link' button for your video to copy the url. Paste that link here."
+        },
+        {
+          "type": "url",
+          "id": "mobile_video",
+          "label": "URL for hero video: Mobile",
+		  "info": "Follow these instructions to upload and retrieve the URL for your video. Sign in your account and go to your Shopify admin. Go to the Settings section. Click on the Files button. Click on the Upload Files button to upload the MP4 video that you have downloaded to your PC or created before. When the upload process is done, click the 'link' button for your video to copy the url. Paste that link here."
+        },
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "Bg Image",
+           "info": "If you upload an image here, it will override any uploaded videos"
+
+         },
+         {
+           "type": "image_picker",
+           "id": "sig-image",
+           "label": "Signature Image",
+           "info": "Image of signature at bottom"
+
+         },
+         {
+           "type": "image_picker",
+           "id": "lower-image",
+           "label": "Big Lower Image"
+         },
+        {
+           "id": "lower-title",
+           "type": "text",
+           "label": "Lower Title"
+         },
+        {
+          "id": "lower-text",
+          "type": "textarea",
+          "label": "Lower Body Text"
+        }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

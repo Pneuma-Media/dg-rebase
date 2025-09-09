@@ -1,0 +1,175 @@
+<link rel="stylesheet" href="{{'cart.css' | asset_url}}" />
+<script src="{{'cart.js' | asset_url}}"></script>
+
+
+<main class="cart">
+
+
+  <form action="/cart" method="post">
+    <div class="container page-pad-top">
+
+
+      <div class="grid-5">
+
+        <div class="span-3 line-item-list">
+          <div class="pad p-005"></div>
+          <div class="flex between cart-header">
+            <h1 class="h2">Your Cart <span class="cart-indicator">(<span class="cart-count" data-cart-render="item_count">{{cart.item_count}}</span>)</span></h1>
+            <a href="/collections/all" class="continue-shopping">Continue Shopping</a>
+          </div>
+          <div class="pad p-010"></div>
+
+          <hr/>
+
+          {% for item in cart.items %}
+
+          {% assign product = item.product %}
+          
+
+
+            <div class="line-item" data-handle="{{item.product.handle}}" data-product-id="{{item.product.id}}" data-index="{{forloop.index0}}">
+              <div class="pad p-005"></div>
+
+              <div class="item-content">
+                <a href="{{item.product.url}}?variant={{item.variant.id}}" class="image">
+                  <img src="{{ item.image | img_url:'400x' }}" />
+                  <span class="product-title mobile-only">
+                    {{ item.product.title }}
+                  </span>
+                </a>
+                <div class="meta">
+                  <a href="{{item.product.url}}?variant={{item.variant.id}}" class="product-title desktop-only">
+                    {{ item.product.title }}
+                    {% if is_recurring == "true" %}
+                      {% unless item.product.has_only_default_variant %} - {{item.variant.title}}{% endunless %}
+                      <br>{{frequency}}
+                    {% endif %}
+                  </a>
+
+                </div>
+                <div class="qty">
+                  <div class="qty-select">
+                    <div class="qty-button minus">-</div>
+                    <div class="qty-number">{{item.quantity}}</div>
+                    <div class="qty-button plus">+</div>
+                  </div>
+                  <span class="remove-line">remove</span>
+                </div>
+                <div class="total">
+
+                  {% if customer.tags contains 'wholesale' %}
+                    ${% render 'pretty-price', price:wcp_v_price %}
+                  {% else %}
+                    {% if item.original_price != item.final_price %}
+                      <strike>${% render 'pretty-price', price:item.original_line_price%}</strike>
+                      ${% render 'pretty-price', price:item.line_price%}
+                    {% else  %}
+                      ${% render 'pretty-price', price:item.line_price%}
+                    {% endif %}
+                  {% endif %}
+
+
+
+
+                </div>
+              </div>
+
+
+              <select class="product-select" name="id" style="display:none;">
+                {% for variant in item.product.variants %}
+                  <option {%if variant.id == item.variant_id %}selected{%endif%} value="{{variant.id}}" data-sku="{{variant.sku}}" data-price="{% render 'pretty-price', price:variant.price%}" data-policy="{{variant.inventory_policy}}" data-option-1="{{variant.option1}}" data-option-2="{{variant.option2}}" data-option-3="{{variant.option3}}" data-id="{{variant.id}}" data-stock="{{variant.inventory_quantity}}" data-inv-man="{{variant.inventory_management}}">{{variant.title}}</option>
+                {% endfor %}
+              </select>
+
+              <div class="pad p-005"></div>
+              <hr/>
+            </div>
+          {% endfor %}
+
+
+
+          <div class="pad p-010"></div>
+
+          <div class="cart-bottom-left flex between">
+
+
+            <div class="message">
+              <label for="message">Notes to Danger</label>
+              <textarea maxlength="100" name="note" rows="4" cols="30" placeholder="Leave a gift note, or let us know if you need anything special with your order."></textarea>
+            </div>
+          </div>
+
+
+
+        </div>
+
+        <div class="span-2 cart-summary">
+          <div class="pad p-025">
+
+              <h2>Summary</h2>
+              <div class="pad p-010 desktop-only"></div>
+
+              <div class="pad p-005"></div>
+              <hr/>
+                <div class="pad p-005"></div>
+
+                <div class="flex between">
+                  <span>Subtotal</span>
+                  <span id="cart-total-after-discounts" class="cart-total cart-total-after-discounts">
+                    <span class="wcp-original-cart-total">${% render 'pretty-price', price:cart.total_price%}</span>
+                    <span class="wcp-cart-total"></span>
+                  </span>
+                </div>
+
+                <div class="pad p-005"></div>
+
+
+
+              <hr/>
+              <div class="pad p-005"></div>
+
+              <input type="hidden" name="checkout" value="Checkout" />
+              <a href="/checkout" class="button checkout-button desktop-only big-checkout">Checkout</a>
+
+
+              <p class="tiny desktop-only">Taxes and shipping calculated at checkout.</p>
+
+
+
+
+
+          </div>
+        </div>
+
+
+      </div>
+
+
+      <div class="pad p-020"></div>
+
+
+
+
+      <div class="pad p-020"></div>
+    </div>
+
+    <div class="mobile-only mobile-checkout">
+      <div class="pad p-015">
+
+
+        <div class="flex between">
+          <h2>Subtotal</h2>
+          <h2><strong id="cart-total-after-discounts" class="cart-total cart-total-after-discounts">${% render 'pretty-price', price:cart.total_price%}</strong></h2>
+
+        </div>
+        <div class="flex between">
+          <strong>&nbsp;</strong>
+        </div>
+        <a href="/checkout" class="button checkout-button">Checkout</a>
+        <p class="tiny">Taxes and shipping calculated at checkout.</p>
+
+      </div>
+    </div>
+
+  </form>
+</main>

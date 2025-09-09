@@ -1,0 +1,181 @@
+<div class="block-type-split-slider" id="{{ section.id }}">
+
+  
+  <div class="container orientation-{{ section.settings.image_position }}">
+    <section watch-visibility>
+
+      <div class="left">
+
+
+          <div class="the-slider">
+            <!-- Slider main container -->
+            <div class="swiper images">
+              <!-- Additional required wrapper -->
+              <div class="swiper-wrapper">
+                <!-- Slides -->
+
+                {% for block in section.blocks %}
+                  <div class="swiper-slide">
+                    <img src="{{ block.settings.image | img_url: '1000x' }}" alt="">
+                  </div>
+                {% endfor %}
+
+
+
+
+              </div>
+
+            </div>
+          </div>
+
+
+      
+      </div>
+      <div class="right">
+      
+
+        <div class="the-slider">
+            <!-- Slider main container -->
+            <div class="swiper texts">
+              <!-- Additional required wrapper -->
+              <div class="swiper-wrapper">
+                <!-- Slides -->
+
+                {% for block in section.blocks %}
+                  <div class="swiper-slide">
+                    <div class="text">
+                      <h4>{{ block.settings.accent_text }}</h4>
+                      <h2 class="h1">{{ block.settings.title }}</h2>
+                      {{ block.settings.the_text }}
+                      
+                    </div>
+                  </div>
+                {% endfor %}
+
+
+
+
+              </div>
+
+              <!-- If we need navigation buttons -->
+              <div class="swiper-button-prev">
+                {% render 'icon_arrow-left.svg' %}
+              </div>
+              <div class="swiper-button-next">
+                {% render 'icon_arrow-right.svg' %}
+              </div>
+            </div>
+          </div>
+
+      </div>
+
+
+
+
+    </section>
+  </div>
+  
+
+</div>
+
+
+<script>
+
+
+
+
+  document.addEventListener("DOMContentLoaded", function () {
+
+    
+
+    const swiper_{{section.id | md5}}_images = new Swiper('#{{ section.id }} .swiper.images', {  
+      // Optional parameters
+      direction: 'horizontal',
+
+      loop: true,
+      centeredSlides: true,
+      effect: "fade",
+      //slidesPerView:1.2,
+      slidesPerView: 1,
+    });
+
+
+    const swiper_{{section.id | md5}}_text = new Swiper('#{{ section.id }} .swiper.texts', {  
+      // Optional parameters
+      direction: 'horizontal',
+
+      loop: true,
+      centeredSlides: true,
+      //slidesPerView:1.2,
+      slidesPerView: 1,
+      spaceBetween: "30px",
+      // Navigation arrows
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      }
+    });
+
+
+    swiper_{{section.id | md5}}_text.controller.control = swiper_{{section.id | md5}}_images;
+    swiper_{{section.id | md5}}_images.controller.control = swiper_{{section.id | md5}}_text ;
+
+  })
+
+
+</script>
+
+
+{% schema %}
+{
+  "name": "CNDL - Split Slider",
+  "tag": "section",
+  "class": "split-slider",
+  "settings": [
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left",  "label": "Image left / Text right" },
+        { "value": "right", "label": "Image right / Text left" }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Split Slider"
+    }
+  ],
+  "blocks": [
+     {
+       "name": "Slide",
+       "type": "slide",
+       "settings": [
+          {
+            "id":"accent_text",
+            "label":"Accent Text",
+            "type":"text"
+          },
+          {
+            "id":"title",
+            "label":"Title",
+            "type":"text"
+          },
+          {
+            "type":"richtext",
+            "id":"the_text",
+            "label":"Body Text"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+          },
+         
+       ]
+     }
+   ]
+}
+{% endschema %}

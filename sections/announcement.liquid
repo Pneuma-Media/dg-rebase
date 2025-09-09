@@ -1,0 +1,27 @@
+<div class="announcement">
+  <a href="{{ section.settings.optional_link }}"><p>{{ section.settings.announcement_text }}</p></a>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "Announcement Text",
+      "default": "Free shipping on orders over $50"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "Optional Link",
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Banner"
+    }
+  ]
+}
+{% endschema %}

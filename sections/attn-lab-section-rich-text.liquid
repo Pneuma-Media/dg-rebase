@@ -1,0 +1,80 @@
+<style>
+#shopify-section-{{ section.id }} h1 {
+    font-size: 40px;
+    color: #c8102f;
+    text-align: center;
+    line-height: 1.45;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+}
+
+#shopify-section-{{ section.id }} p {
+    color: black;
+    text-align: center;
+    margin-bottom:10px;
+}
+
+#shopify-section-{{ section.id }} .container--medium {
+    max-width: 1200px;
+    padding: 0 30px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+@media(max-width:428px){
+  #shopify-section-{{ section.id }} h1 {
+    font-size: 30px;
+    line-height:1.2em;
+  }
+}
+</style>
+
+
+
+<section class="section section--rich-text section--{{ section.id }}" data-section-id="{{ section.id }}" data-section-type="rich-text">
+    <div class="home-rich-text">
+        <div class="container{% if section.settings.full_width %} container--medium{% else %} container--tiny{% endif %}">
+            {% if section.settings.section_title != blank %}
+                <div class="section__title section__title--desc section__title--center home-rich-text__title">
+                    <h2 class="section__title-text">{{ section.settings.section_title | escape }}</h2>
+                </div>
+            {% endif %}
+            {% if section.settings.text != blank %}
+                <div class="home-rich-text__content u-text-center rte">
+                    {{ section.settings.text }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+    "name": "Rich text",
+    "class": "js-section__rich-text",
+    "settings": [
+        {
+            "type": "checkbox",
+            "id": "full_width",
+            "label": "Wide container"
+        },
+        {
+            "type": "text",
+            "id": "section_title",
+            "label": "Heading",
+            "default": "Talk about your brand"
+        },
+        {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+        }
+    ],
+    "presets": [
+        {
+            "name": "Rich text"
+        }
+    ]
+}
+{% endschema %}

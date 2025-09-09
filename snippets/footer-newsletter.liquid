@@ -1,0 +1,26 @@
+<div class="newsletter-form">
+  {% form 'customer', id: 'newsletter' %}
+    {{ form.errors | default_errors }}
+    {% if form.posted_successfully? %}
+      <div class="newsletter-message">
+        <h3>Thank you!</h3>
+      </div>
+    {% else %}
+      <div class="newsletter-fields">
+        <div class="newsletter-input-group email-input-group">
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="email"
+                 name="contact[email]"
+                 id="Email-Footer"
+                 value="{% if customer %}{{ customer.email }}{% endif %}"
+                 placeholder="Enter Your Email"
+                 autocorrect="off"
+                 autocapitalize="off">
+        </div>
+        <div class="newsletter-submit-group">
+          <button type="submit" name="commit" id="Subscribe-Footer" class="button dark transparent">Subscribe</button>
+        </div>
+      </div>
+    {% endif %}
+  {% endform %}
+</div>

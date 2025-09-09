@@ -1,0 +1,67 @@
+<!-- sections/accordion.liquid -->
+
+<div class="container block-type-accordion" >
+  <div class="accordion-wrapper" id="accordion-{{ section.id }}">
+
+
+    {% for block in section.blocks %}
+      <div class="accordion-item {% if forloop.index == 1 %} open {% endif %}" data-accordion-index="{{ forloop.index0 }}">
+        <img src="{{ 'down-chevron.svg' | asset_url }}" class="chevron"/>
+        <div class="accordion-title h5">{{ block.settings.title }}</div>
+        <div class="accordion-content flex">
+
+          {% if block.settings.subtitle_1 != blank or block.settings.body_1 != blank %}
+            <span>
+              {% if block.settings.subtitle_1 != blank %}
+                <h5 class='accent'>{{ block.settings.subtitle_1 }}</h5>
+              {% endif %}
+              {% if block.settings.body_1 != blank %}
+                {{ block.settings.body_1 }}
+              {% endif %}
+            </span>
+          {% endif %}
+
+          {% if block.settings.subtitle_2 != blank or block.settings.body_2 != blank %}
+            <span>
+              {% if block.settings.subtitle_2 != blank %}
+                <h5 class='accent'>{{ block.settings.subtitle_2 }}</h5>
+              {% endif %}
+              {% if block.settings.body_2 != blank %}
+                {{ block.settings.body_2 }}
+              {% endif %}
+            </span>
+          {% endif %}
+
+          {% if block.settings.subtitle_3 != blank or block.settings.body_3 != blank %}
+            <span>
+              {% if block.settings.subtitle_3 != blank %}
+                <h5 class='accent'>{{ block.settings.subtitle_3 }}</h5>
+              {% endif %}
+              {% if block.settings.body_3 != blank %}
+                {{ block.settings.body_3 }}
+              {% endif %}
+            </span>
+          {% endif %}
+
+        </div>
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const container = document.getElementById("accordion-{{ section.id }}");
+    const items = container.querySelectorAll(".accordion-item");
+
+    items.forEach((item, index) => {
+      const title = item.querySelector(".accordion-title");
+      title.addEventListener("click", () => {
+        items.forEach(i => i.classList.remove("open"));
+        item.classList.add("open");
+      });
+    });
+  });
+</script>
+

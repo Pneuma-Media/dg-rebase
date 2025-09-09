@@ -1,0 +1,128 @@
+
+<div class="pad p-40"></div>
+
+
+<footer class="footer">
+
+
+  {% render 'footer-stats' %}
+
+  <div class="container">
+    
+    <div class="grid">
+      <div class="newsletter">
+        <h3 class="h1">Get in on the Danger.</h3>
+        <p>{{ section.settings.newsletter-blurb }}</p>
+
+        {% render 'footer-newsletter' %}
+      </div>
+      <nav>
+        <p class="mnaco"><strong>SHOP</strong></p>
+        <div class="nav-group">
+          {% for link in linklists['footer-shop-new'].links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        </div>
+        
+      </nav>
+
+      <nav>
+        <p class="mnaco"><strong>SUBSCRIPTIONS</strong></p>
+        <div class="nav-group">
+          {% for link in linklists['footer-subscribe'].links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+          <div class="footer-login">
+            <a href="/account/login">Login</a>
+            <a href="/account/register">Join</a>
+          </div>
+        </div>
+      </nav>
+
+      <nav>
+        <p class="mnaco"><strong>LEARN</strong></p>
+        <div class="nav-group">
+          {% for link in linklists['footer-learn-new'].links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        </div>
+      </nav>
+
+      <nav>
+        <p class="mnaco"><strong>CONNECT</strong></p>
+        <div class="nav-group">
+          {% for link in linklists['footer-support-new'].links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        </div>
+
+        <div class="socials desktop-only">
+          <a href="https://www.facebook.com/dangercoffeeofficial/" target='_blank'><img src="{{ 'icon_fb.svg' | asset_url }}" /></a>
+          <a href="https://www.instagram.com/dangercoffeeofficial/" target='_blank'><img src="{{ 'icon_ig.svg' | asset_url }}" /></a>
+          <a href="https://www.youtube.com/@DangerCoffeeOfficial" target='_blank'><img src="{{ 'icon_yt.svg' | asset_url }}" /></a>
+        </div>
+      </nav>
+    </div>
+    
+  </div>
+
+  {% render 'footer-bottom' %}
+
+
+  <script>
+    $(".mnaco").click(function(){
+    //$(this).parent().parent().find(".mnaco.active + .nav-group").slideUp()
+    
+      $(this).toggleClass("active")
+      
+      $(this).parent().find(".nav-group").slideToggle()
+    })
+  </script>
+</footer>
+
+<style>
+  @media screen and (max-width:800px){
+    .mnaco {
+      background-image:url('{{'down-chevron.svg' | asset_url}}');
+      background-repeat: no-repeat;
+      background-position: 100% 50%;
+    }
+    .mnaco.active {
+      background-image:url('{{'up-chevron.svg' | asset_url}}');
+    }
+  }
+    
+</style>
+
+
+
+{% schema %}
+{
+  "name": "Footer",
+  "blocks": [
+      {
+        "type": "social_image",
+        "name": "Social Image",
+        "settings": [
+        {
+          "type": "url",
+          "id": "instagram-url",
+          "label": "Instagram URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "social-image",
+          "label": "Social Image"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "newsletter-blurb",
+      "label": "Newsletter Blurb"
+    },
+  ]
+}
+{% endschema %}

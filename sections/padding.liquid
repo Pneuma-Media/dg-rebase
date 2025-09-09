@@ -1,0 +1,58 @@
+{% schema %}
+{
+  "name": "CNDL - Padding",
+  "tag": "section",
+  "class": "padding-module",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_all",
+      "label": "Padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "override_mobile",
+      "label": "Override on Mobile",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_mobile",
+      "label": "Mobile Padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Padding"
+    }
+  ]
+}
+{% endschema %}
+
+{% assign desktop_padding = section.settings.padding_all | append: 'px' %}
+{% assign mobile_padding = section.settings.padding_mobile | append: 'px' %}
+
+<div class="custom-padding-module-{{ section.id }}" style="padding-top: {{ desktop_padding }}; padding-bottom: {{ desktop_padding }};">
+  <!-- Your content goes here -->
+</div>
+
+{% if section.settings.override_mobile %}
+  <style>
+    @media screen and (max-width: 749px) {
+      .custom-padding-module-{{ section.id }} {
+        padding-top: {{ mobile_padding }} !important;
+        padding-bottom: {{ mobile_padding }} !important;
+      }
+    }
+  </style>
+{% endif %}

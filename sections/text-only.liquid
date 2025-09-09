@@ -1,0 +1,46 @@
+
+<div class="text-only-div">
+  {% render 'markdown', raw: section.settings.answer%}
+</div>
+
+<style>
+  .text-only-div{
+    padding-top: 100px;
+    padding-bottom: 100px;
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+  .text-only-div h3{
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+    .text-only-div p{
+    line-height: 1.5em;
+  }
+    @media screen and (max-width:980px) {
+        .text-only-div{
+    padding-top: 100px;
+    padding-bottom: 100px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+    }
+</style>
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": [
+      {
+      "type": "textarea",
+      "id": "answer",
+      "label": "Answer"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

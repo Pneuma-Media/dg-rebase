@@ -1,0 +1,38 @@
+<div class="blinds-text-wrapper" aria-label="{{ text | replace:"*", " " | replace:"#", " " }}">
+
+
+  {% assign text_split = text | split:" " %}
+  {% for word in text_split %}
+    {% assign word_split = word | split:"" %}
+    <div class="blinds-word" aria-hidden="true">
+      {% for char in word_split %}
+
+        {% if char == "#" %}
+          </div> <!-- close current blinds word -->
+          
+          <div class="blinds-word break mobile-only"></div>
+
+          <div class="blinds-word"> <!-- reopen the one we just closed -->
+        {% elsif char == "*" %}
+          </div> <!-- close current blinds word -->
+          
+          <div class="blinds-word break desktop-only"></div>
+
+          <div class="blinds-word"> <!-- reopen the one we just closed -->
+        {% else %}
+          <span class="char-clip">
+            <span style="--i:{{ forloop.index0 | times: 20 }}ms">{{ char }}</span>
+          </span>
+        {% endif %}
+        
+      {% endfor %}
+
+      {% unless forloop.last %}
+        <span class="char-clip">
+          <span style="--i:{{ forloop.index0 | times: 20 }}ms">&nbsp;</span>
+        </span>
+      {% endunless %}
+    </div>
+  {% endfor %}
+
+</div>

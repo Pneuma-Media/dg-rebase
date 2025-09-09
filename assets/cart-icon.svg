@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="17" height="18" viewBox="0 0 17 18">
+  <defs>
+    <clipPath id="clip-Artboard_1">
+      <rect width="17" height="18"/>
+    </clipPath>
+  </defs>
+  <g id="Artboard_1" data-name="Artboard – 1" clip-path="url(#clip-Artboard_1)">
+    <path id="Cart" d="M14.716,5.3a.672.672,0,0,0-.671-.63H12.029V4A3.363,3.363,0,0,0,8.669.639H7.325A3.363,3.363,0,0,0,3.965,4v.672H1.948a.672.672,0,0,0-.671.63L.6,16.054a.672.672,0,0,0,.671.714H14.717a.672.672,0,0,0,.671-.714L14.716,5.3ZM5.309,4A2.018,2.018,0,0,1,7.325,1.983H8.669A2.018,2.018,0,0,1,10.685,4v.672H5.309V4ZM1.992,15.424,2.58,6.016H3.965v.672a.672.672,0,0,0,1.344,0V6.016h5.376v.672a.672.672,0,0,0,1.344,0V6.016h1.385L14,15.424Z" transform="translate(0.396 0.361)" fill="#fff"/>
+  </g>
+</svg>

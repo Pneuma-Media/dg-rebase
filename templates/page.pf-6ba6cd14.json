@@ -1,0 +1,143 @@
+{
+  "sections": {
+    "hero_cBtqrT": {
+      "type": "hero",
+      "name": "CNDL - Hero",
+      "settings": {
+        "theme": "black",
+        "title": "",
+        "title_size": 6,
+        "mobile_title_size": 14,
+        "subtitle": "",
+        "main_text": "<h1>Thank You!<br/><br/></h1><p>You are about to experience some of the world's best coffee. What sets Danger Ceremonial Grade apart isn't just its incredible flavor; it's also renowned as the cleanest microlot coffee available globally.<br/><br/>By remineralizing the beans, we've added trace minerals, enhancing your coffee experience to a whole new level whilst providing your body with the right nutrients to feel dangerously good.</p>",
+        "main_text_mobile": "<h1>THANK YOU!<br/><br/></h1><p>You are about to experience some of the world's best coffee.</p><p>What sets Danger Ceremonial Grade apart isn't just its incredible flavor; it's also renowned as the cleanest microlot coffee available globally.<br/><br/>By remineralizing the beans, we've added trace minerals, enhancing your coffee experience to a whole new level whilst providing your body with the right nutrients to feel dangerously good.</p>",
+        "btn_label": "",
+        "btn_link": "",
+        "background_image": "shopify://shop_images/Dave.webp",
+        "bg_position": "contain",
+        "background_video": "",
+        "bottom_stats": false,
+        "show_dave": false
+      }
+    },
+    "rich_text_mDikDK": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_EhADEg": {
+          "type": "heading",
+          "settings": {
+            "heading": "Never miss a release",
+            "heading_size": "h1"
+          }
+        },
+        "text_qPaamM": {
+          "type": "text",
+          "settings": {
+            "text": "<h5><strong>To get exclusive access to all future Ceremonial Grade releases, make sure to SUBSCRIBE TO DANGER COFFEE!</strong></h5>"
+          }
+        },
+        "button_dRGV3J": {
+          "type": "button",
+          "settings": {
+            "button_label": "Start a subscription",
+            "button_link": "shopify://pages/subscribe-and-save",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_EhADEg",
+        "text_qPaamM",
+        "button_dRGV3J"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "features_grid_M4869b": {
+      "type": "features-grid",
+      "blocks": {
+        "logo_zA4Jqq": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Enjoy_Great_Savings.webp",
+            "title": "ENJOY GREAT SAVINGS",
+            "description": "Save 10% on every reoccring order and save over $130 in annual savings."
+          }
+        },
+        "logo_WqbXgx": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Fresh_Roasted_Daily.webp",
+            "title": "FRESHLY ROASTED DAILY",
+            "description": "Roasted daily right her in the USA for the freshest coffee delivery."
+          }
+        },
+        "logo_dkwC9X": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Never_Run_Out.webp",
+            "title": "NEVER. RUN. OUT.",
+            "description": "Your coffee supply never runs out with fresh coffee delivered right to your door."
+          }
+        },
+        "logo_yDDNKA": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/No_Hassle.webp",
+            "title": "NO HASSLE",
+            "description": "Change it up whenever you want. No hassle, no-nonsense. Cancel, pause, swap, or gift."
+          }
+        },
+        "logo_APbtkT": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Exclusivity.webp",
+            "title": "EXCLUSIVITY",
+            "description": "Get exclusive access to product launches, discounts, and more, before anyone else."
+          }
+        }
+      },
+      "block_order": [
+        "logo_zA4Jqq",
+        "logo_WqbXgx",
+        "logo_dkwC9X",
+        "logo_yDDNKA",
+        "logo_APbtkT"
+      ],
+      "name": "CNDL - Features Grid",
+      "settings": {
+        "style": "inline"
+      }
+    },
+    "video_KFQAKU": {
+      "type": "video",
+      "name": "CNDL - Video",
+      "settings": {
+        "video_type": "youtube",
+        "youtube_video_id": "kLHWqbQnN94",
+        "desktop_video": ""
+      }
+    },
+    "pf-6ba6cd14": {
+      "type": "pf-6ba6cd14",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero_cBtqrT",
+    "rich_text_mDikDK",
+    "features_grid_M4869b",
+    "video_KFQAKU",
+    "pf-6ba6cd14"
+  ]
+}

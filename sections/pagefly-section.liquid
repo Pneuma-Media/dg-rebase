@@ -1,0 +1,118 @@
+
+{% if section.settings.section_id.size > 0 %}
+  <!-- PageFlyGlobalSection -->
+  {% render 'pagefly-main-js' %}
+  {% render 'pagefly-main-css' %}
+  {% include section.settings.section_id %}
+{% else %}
+  
+    {% if request.design_mode %}
+      <style>.pf-ph{font-size:14px!important;background:#fafafa;padding:20px;text-align:center;border:1px solid #f0f0f0;border-radius:4px;margin:15px}.pf-ph span{display:block;background:#e6f7ff;padding:8px 15px;border:1px solid #91d5ff}</style>
+      <div class="pf-ph">
+        <h3>PageFly Section</h3>
+        <span>No section selected. Please select your section from the list</span>
+      </div>
+    {% endif %}
+  
+{% endif %}
+
+{% schema %}
+{
+  "name": "PageFly Section",
+  "settings": [
+    {
+      "id": "section_id",
+      "type": "select",
+      "label": "Sections",
+      "options": [
+        {
+          "label": "Select section",
+          "value": ""
+        },
+        {
+          "label": "icons",
+          "value": "pf-a17d9eb8"
+        },
+        {
+          "label": "CTA 1,6,3",
+          "value": "pf-79fcc104"
+        },
+        {
+          "label": "Main Ceremonial Product Card",
+          "value": "pf-fbecab2f"
+        },
+        {
+          "label": "Ceremonial FAQ",
+          "value": "pf-a20e9270"
+        },
+        {
+          "label": "Ceremonial Process",
+          "value": "pf-96632fb0"
+        },
+        {
+          "label": "Ceremonial Coffee Details",
+          "value": "pf-b65a6aea"
+        },
+        {
+          "label": "Specialty Coffee",
+          "value": "pf-82d8492f"
+        },
+        {
+          "label": "Party Lab Testing",
+          "value": "pf-e9845cc6"
+        },
+        {
+          "label": "Difference Coffee",
+          "value": "pf-7b6e348f"
+        },
+        {
+          "label": "Single Origin",
+          "value": "pf-9211e510"
+        },
+        {
+          "label": "Dave Main",
+          "value": "pf-5db64ad4"
+        },
+        {
+          "label": "1 5 3 bags CTA section",
+          "value": "pf-b52fe316"
+        },
+        {
+          "label": "Banner",
+          "value": "pf-215b5b0e"
+        },
+        {
+          "label": "Benefits Of Subscription New",
+          "value": "pf-f4b225da"
+        },
+        {
+          "label": "Benefits Of Ceremonial",
+          "value": "pf-f088b2c1"
+        },
+        {
+          "label": "CT Final 101723",
+          "value": "pf-611792e7"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": "Find and edit your section on the [section listing](https://dangercoffee.myshopify.com/admin/apps/pagefly/sections)"
+    },
+    {
+      "type": "paragraph",
+      "content": "To add block to a section, please use the App Block element on PageFly section editor."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PageFly Section"
+    }
+  ]
+}
+{% endschema %}

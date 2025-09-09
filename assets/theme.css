@@ -1,0 +1,364 @@
+/* colors, fonts, utility snippets, etc */
+
+
+
+
+:root {
+  --color-black: #000000;
+  --color-light-black: #0E0E0E;
+  --color-white: #ffffff;
+  --color-gray: #757575;
+  --color-dark-gray: #565656;
+  --color-light-gray: #cfcfcf;
+  --color-red: #C8102E;
+  --color-dark-red: #A4001A;
+}
+html, body {
+  background:var(--color-black);
+  color:var(--color-white);
+  font-family:"vulf";
+  --swiper-navigation-size: 80px;
+}
+body.menu-active {
+  overflow:hidden;
+
+  
+}
+
+.theme-white {
+  background:var(--color-white);
+  color:var(--color-black);
+}
+
+
+
+.full-screen {
+  height:100vh;
+}
+
+
+.swiper-button-next:after, .swiper-rtl .swiper-button-prev:after, .swiper-button-prev:after, .swiper-rtl .swiper-button-next:after {
+  content:'';
+}
+
+
+
+
+a {
+  text-decoration:none;
+  color:var(--color-white);
+  font-family:"vulf", sans-serif;
+}
+p {
+  font-family:"vulf", sans-serif;
+  line-height:150%;
+  font-size:1em;
+}
+p a {
+  text-decoration:underline;
+  font-family:"vulf", sans-serif;
+}
+
+
+.button, button {
+    color: var(--color-white);
+    background: var(--color-red);
+    display: inline-block;
+    padding: 12px 36px;
+    text-transform: uppercase;
+    cursor:pointer;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 16px;
+    border: none;
+    width: auto;
+    font-family: 'adelle-sans';
+    -webkit-appearance:none;
+    line-height: 120%;
+    font-weight:600;
+    letter-spacing:1px;
+
+    &:hover {
+      background:var(--color-dark-red);
+      /* animation: flicker-once 0.4s linear forwards; */
+    }
+
+    &.dark {
+      background:var(--color-black);
+      border:1px solid var(--color-white);
+    }
+    &.light {
+      color:var(--color-black);
+      background:var(--color-white);
+    }
+}
+
+
+h1, *.h1 {
+  font-size:64px;
+  font-family:"vulf";
+  font-weight:800;
+  line-height:85%;
+  text-transform:uppercase;
+}
+h2, *.h2 {
+  font-size:40px;
+  font-family:"vulf";
+  font-weight:500;
+}
+h3, *.h3 {
+  font-size:32px;
+  font-family:"vulf";
+  line-height:100%;
+  text-transform:uppercase;
+  font-weight:500;
+}
+h4, *.h4 {
+  font-size:24px;
+  font-family:"vulf";
+  font-weight:500;
+  text-transform:uppercase;
+}
+h5, .h5 {
+  font-size:16px;
+  font-family:"vulf";
+  font-weight:400;
+  text-transform:uppercase;
+}
+
+.p {
+
+}
+.p.l {
+  font-size:24px;
+  font-family:"vulf";
+  font-weight:400;
+  text-transform:none;
+}
+.p.xl {
+  font-size:32px;
+  font-family:"vulf";
+  font-weight:400;
+  text-transform:none;
+}
+
+.accent {
+  font-family:"adelle-sans-condensed";
+  font-size:20px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+
+.chonk {
+  font-size: 10vw;
+  line-height:85%;
+  font-weight:800;
+  text-transform:none;
+}
+
+
+.text span {
+  font-size:16px;
+  font-family:"vulf", sans-serif;
+}
+.text p {
+  line-height: 200%;
+  font-size:1em;
+  font-family:"vulf", sans-serif;
+}
+.text ul {
+  list-style:circle;
+  padding-left:20px;
+  margin-top:12px;
+  margin-bottom:12px;
+}
+.text ul li {
+  font-family:"vulf", sans-serif;
+  font-size:14px;
+  line-height:150%;
+  padding:8px 0;
+}
+
+
+.auto-checker svg #check {
+  opacity:0;
+}
+.auto-checker.visible svg * {
+  transition-delay:var(--delay);
+}
+.auto-checker.visible svg #check {
+  opacity:1;
+}
+
+
+.red-text {
+  color:var(--color-red);
+}
+
+
+.stats-pill {
+  border:1px solid var(--color-red);
+  border-radius:100px;
+  padding:20px;
+  padding-bottom:0;
+  display:flex;
+  flex-wrap: nowrap;
+  overflow-x:hidden;
+  justify-content: space-around;
+  position:relative;
+
+  & > span {
+    margin-top:6px;
+  }
+
+  & .marquee-js {
+    display:flex;
+    overflow-x:initial;
+
+    & > div {
+      display:flex;
+      flex-wrap: nowrap;
+      justify-content: space-around;
+    }
+  }
+  
+  & .a-stat {
+    display:flex;
+    align-items:center;
+    padding:0 16px;
+    margin-bottom:18px;
+  }
+  & svg {
+    width: auto;
+    height: auto;
+    max-width: 30px;
+    min-width: 10px;
+  }
+  & span {
+    padding-left:20px;
+    white-space:nowrap;
+  }
+
+
+  & .static-text {
+    background: black;
+    left: 0;
+    position: absolute;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    margin: auto;
+    padding-right: 12px;
+  }
+}
+
+
+
+
+
+input {
+  background:transparent;
+  color:var(--color-white);
+  border-radius:0px;
+  padding:12px;
+  border: 1px solid var(--color-white);
+  outline:none;
+  font-size:16px;
+  line-height: 120%;
+}
+select {
+  -webkit-appearance:none;
+  color:black;
+  width:100%;
+  border:none;
+  border-radius:0;
+  cursor:pointer;
+  font-size:14px;
+  line-height:100%;
+  padding:16px 40px;
+  outline:none;
+  font-family:"vulf";
+}
+select.truckin {
+  background-repeat: no-repeat;
+  background-position: 10px 50%;
+  background-size: 20px; 
+  background-color:white;
+  background-image:url(//dangercoffee.com/cdn/shop/t/59/assets/truck-icon.svg?v=142029669362824812191755495556);
+
+  background: url("//dangercoffee.com/cdn/shop/t/59/assets/down-chevron-dark.svg?v=111398904444931606211755495555") no-repeat right 1rem center, 
+              url("//dangercoffee.com/cdn/shop/t/59/assets/truck-icon.svg?v=142029669362824812191755495556") no-repeat 10px 50%, white;
+}
+
+
+
+
+@keyframes flicker-once {
+  0%   { opacity: 1; }
+  19%   { opacity: 1; }
+  20%  { opacity: 0.6; }
+  29%  { opacity: 0.6; }
+  30%  { opacity: 1; }
+  59%  { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.flicker-once {
+  animation: flicker-once 0.6s linear forwards;
+}
+
+
+
+@media screen and (max-width:980px){
+
+  h1, *.h1  {
+    font-size:40px;
+  }
+  h2, *.h2 {
+    font-size:30px;
+  }
+  h3 {
+    font-size:20px;
+  }
+  h4 {
+    font-size:15px;
+  }
+
+  .p.xl {
+    font-size:22px;
+  }
+
+  .stats-pill span {
+    padding-left:10px;
+  }
+  .stats-pill {
+    padding-top:10px;
+  }
+  .stats-pill .a-stat {
+    margin-bottom:10px;
+  }
+  p {
+    font-size:14px;
+  }
+  .text p {
+    font-size:14px;
+  }
+
+  .p.l {
+    font-size:1.1em;
+  }
+
+  .accent {
+    font-size:14px;
+  }
+
+
+  .shopify-section.product-blocks .product-blocks .grid .span-6{
+    grid-column: span 12;
+  }
+
+}

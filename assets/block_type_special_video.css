@@ -1,0 +1,155 @@
+  @keyframes slow-rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes slow-rotate-back {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+.special-video {
+
+  height:600vh; /* adjust to make the scrolling more or less sensitive */
+  position:relative;
+
+  & video {
+    position:absolute;
+    background:black;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    
+  }
+  
+  & .intro-text {
+    position:absolute;
+    z-index:1;
+    margin:0 auto;
+    max-width:600px;
+    text-align:center;
+    right:0;
+    left:0;
+    padding-top:20vh;
+  }
+
+  & .final-atc {
+
+    opacity:0;
+    
+    position:absolute;
+    z-index:1;
+    bottom:10vh;
+    margin: auto;
+    display:flex;
+    max-width:800px;
+    text-align:center;
+    justify-content: space-between;
+    right:0;
+    left:0;
+    flex-wrap:wrap;
+
+    & h2 {
+      width:100%;
+      margin-bottom:60px;
+      text-transform:uppercase;
+    }
+    & > div {
+      width: 40%;
+      padding: 20px;
+      border: 2px solid var(--color-red);
+      border-radius: 100px;
+      padding: 20px 8%;
+      width: auto;
+      display: flex;
+      align-items: center;
+      max-width:45%;
+    }
+    & > div svg {
+      margin-right:12px;
+      width:70px;
+      height:auto;
+    }
+    & > div.red {
+      /* background:var(--color-red);
+      color:var(--color-white); */
+    }
+
+  }
+
+  & .circle-spinner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    margin: auto;
+    width: 35vw;
+    opacity:0;
+    height: 35vw;
+    & img {
+      height: 100%;width:100%;
+      position:absolute;
+      top:0;
+      left:0;
+    }
+    & img:first-child {
+      animation: slow-rotate 60s linear infinite;
+    }
+    & img:last-child {
+      animation: slow-rotate-back 60s linear infinite;
+    }
+  }
+
+
+  & .window {
+    height:100dvh;
+    position:sticky;
+    top:0;
+    background:rgba(255,255,255,0.3);
+  }
+
+  
+
+  @media screen and (max-width:800px){
+     .final-atc {
+        flex-direction:column;
+        padding:0 20px;
+        align-items:center;
+
+        & > div {
+          width:100%;
+          max-width:none;
+          justify-content: center;
+          margin-bottom:20px;
+        }
+
+        & > div svg {
+          width:40px;
+        }
+     }
+     .intro-text {
+      padding-left:30px;
+      padding-right:30px;
+     }
+    & .circle-spinner {
+        width:100vw;
+        height:100vw;
+        overflow:hidden;
+        max-width:100vw;
+        & img {
+          
+        }
+        
+    }
+  }
+
+}

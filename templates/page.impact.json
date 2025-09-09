@@ -1,0 +1,240 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "padding_tE7jwg": {
+      "type": "padding",
+      "name": "CNDL - Padding",
+      "settings": {
+        "padding_all": 10,
+        "override_mobile": false,
+        "padding_mobile": 0
+      }
+    },
+    "text_block_M4XnqF": {
+      "type": "text-block",
+      "name": "CNDL - Text",
+      "settings": {
+        "the_text": "<h1>Coffee that gives back.</h1><p><br/>Farm direct means more than just great coffee—it means ethical sourcing, premium quality, and supporting farmers the right way. Danger Coffee’s single-origin, SCA grade beans come directly from small estate farms using regenerative farming practices, creating coffee that’s better for people and the planet.</p>",
+        "container_size": "small",
+        "text_align": "center"
+      }
+    },
+    "padding_FGHkd6": {
+      "type": "padding",
+      "name": "CNDL - Padding",
+      "settings": {
+        "padding_all": 20,
+        "override_mobile": false,
+        "padding_mobile": 0
+      }
+    },
+    "video_split_QbAqtM": {
+      "type": "video-split",
+      "name": "CNDL - Video Image Split",
+      "settings": {
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/46f25fa22c1d4ff292194a723099424b.mp4",
+        "image": "shopify://shop_images/Sustainable_Farming.png"
+      }
+    },
+    "padding_K7fKwX": {
+      "type": "padding",
+      "name": "CNDL - Padding",
+      "settings": {
+        "padding_all": 20,
+        "override_mobile": false,
+        "padding_mobile": 20
+      }
+    },
+    "text_block_4e7WTg": {
+      "type": "text-block",
+      "name": "CNDL - Text",
+      "settings": {
+        "the_text": "<h2>WHY FARM DIRECT MATTERS</h2><p><br/>Most coffee goes through a long chain of middlemen, diluting quality and cutting into farmers’ earnings. Danger Coffee cuts out the middlemen—working directly with small estate farmers.</p>",
+        "container_size": "small",
+        "text_align": "center"
+      }
+    },
+    "split_slider_iKX9X8": {
+      "type": "split-slider",
+      "blocks": {
+        "slide_mnkAP4": {
+          "type": "slide",
+          "settings": {
+            "accent_text": "",
+            "title": "Guaranteed Clean",
+            "the_text": "<p>Sourced from sustainable, small estate farms. No pesticides, no mold-just lab tested purity in every cup. </p>",
+            "image": "shopify://shop_images/Clean.jpg"
+          }
+        },
+        "slide_bAAdrf": {
+          "type": "slide",
+          "settings": {
+            "accent_text": "",
+            "title": "FRESHNESS & QUALITY",
+            "the_text": "<p><br/>Harvested at peak ripeness and quickly shipped to you for maximum freshness. Always SCA grade.</p>",
+            "image": "shopify://shop_images/Quality.jpg"
+          }
+        },
+        "slide_ryr4T7": {
+          "type": "slide",
+          "settings": {
+            "accent_text": "",
+            "title": "True transparency",
+            "the_text": "<p><br/>Know exactly where your coffee comes from and how it’s grown. Traceable farms. Clear practices. Real relationships.</p>",
+            "image": "shopify://shop_images/Transparency.jpg"
+          }
+        },
+        "slide_FA4wrw": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "accent_text": "",
+            "title": "",
+            "the_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_mnkAP4",
+        "slide_bAAdrf",
+        "slide_ryr4T7",
+        "slide_FA4wrw"
+      ],
+      "name": "CNDL - Split Slider",
+      "settings": {
+        "image_position": "right"
+      }
+    },
+    "text_block_DykBd4": {
+      "type": "text-block",
+      "name": "CNDL - Text",
+      "settings": {
+        "the_text": "<h1>GIVING BACK TO FARMERS & THEIR COMMUNITIES</h1><p><br/>When you drink Danger Coffee, you’re doing more than fueling your day—you’re supporting real change in the communities behind every exceptional cup.</p>",
+        "container_size": "medium",
+        "text_align": "center"
+      }
+    },
+    "grid_slider_jFTkHL": {
+      "type": "grid-slider",
+      "blocks": {
+        "logo_x94Ung": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Fair_Earnings.jpg",
+            "title": "FAIR EARNINGS",
+            "description": "Higher than fair trade wages, honoring their dedication to cultivating top-tier coffee."
+          }
+        },
+        "logo_LqHhgk": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Healthcare.jpg",
+            "title": "FAMILY HEALTHCARE",
+            "description": "All farm workers and their families receive complete medical care."
+          }
+        },
+        "logo_4rrr68": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Training_Resources.jpg",
+            "title": "TRAINING & RESOURCES",
+            "description": "Skill-building programs to help farmers maintain sustainable practices and increase production."
+          }
+        },
+        "logo_EQDaqt": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_6227.png",
+            "title": "RELIABLE CLEAN WATER",
+            "description": "Sustainable water systems serving both coffee farms and local communities."
+          }
+        },
+        "logo_NwYRtR": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_6223.png",
+            "title": "REVITALIZED ECOSYSTEMS",
+            "description": "Thousands of native shade trees planted to protect crops, enrich soil, and support biodiversity."
+          }
+        }
+      },
+      "block_order": [
+        "logo_x94Ung",
+        "logo_LqHhgk",
+        "logo_4rrr68",
+        "logo_EQDaqt",
+        "logo_NwYRtR"
+      ],
+      "name": "CNDL - Grid Slider",
+      "settings": {}
+    },
+    "padding_BGdXFR": {
+      "type": "padding",
+      "name": "CNDL - Padding",
+      "settings": {
+        "padding_all": 40,
+        "override_mobile": false,
+        "padding_mobile": 20
+      }
+    },
+    "text_image_split_wnUpE8": {
+      "type": "text-image-split",
+      "blocks": {
+        "rich_text_XKxJJh": {
+          "type": "rich_text",
+          "settings": {
+            "content": "<h1>Sustainable Packaging<br/></h1><p>Danger Coffee is taking steps to limit your exposure to plastic. <br/><br/>Ceremonial Grade Coffee is packed in a reusable keepsake tin, paired with a fully compostable plant based inner bag.  </p><p>Danger Pods are made from 100% compostable, bio-based materials that naturally break down, leaving no waste behind. </p><p>Enjoy a cleaner, healthier coffee experience that’s better for both you and the planet.</p>",
+            "show_testimonial": false,
+            "text_alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "rich_text_XKxJJh"
+      ],
+      "name": "CNDL - Text Image Split",
+      "settings": {
+        "image": "shopify://shop_images/Rectangle_6234.png",
+        "image_position": "right",
+        "button_url": "",
+        "button_label": ""
+      }
+    },
+    "text_block_jFLgHF": {
+      "type": "text-block",
+      "name": "CNDL - Text",
+      "settings": {
+        "the_text": "<p><br/>With Danger Coffee, you’re not just getting mold-free, Remineralized™ fuel for your body—you’re making a choice that supports farmers, protects the planet, and delivers coffee that’s truly better in every way.</p><h2><br/>DRINK DANGER. BREW A BETTER WORLD. </h2>",
+        "container_size": "medium",
+        "text_align": "center"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "padding_tE7jwg",
+    "text_block_M4XnqF",
+    "padding_FGHkd6",
+    "video_split_QbAqtM",
+    "padding_K7fKwX",
+    "text_block_4e7WTg",
+    "split_slider_iKX9X8",
+    "text_block_DykBd4",
+    "grid_slider_jFTkHL",
+    "padding_BGdXFR",
+    "text_image_split_wnUpE8",
+    "text_block_jFLgHF"
+  ]
+}

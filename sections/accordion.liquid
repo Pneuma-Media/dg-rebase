@@ -1,0 +1,62 @@
+<!-- sections/accordion.liquid -->
+
+<div class="container block-type-accordion" >
+  <div class="accordion-wrapper" id="accordion-{{ section.id }}">
+    {% for block in section.blocks %}
+      <div class="accordion-item {% if forloop.first %}open{% endif %}" data-accordion-index="{{ forloop.index0 }}">
+        <img src="{{ 'down-chevron.svg' | asset_url }}" class="chevron"/>
+        <div class="accordion-title h4">{{ block.settings.title }}</div>
+        <div class="accordion-content">
+          {{ block.settings.content }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const container = document.getElementById("accordion-{{ section.id }}");
+    const items = container.querySelectorAll(".accordion-item");
+
+    items.forEach((item, index) => {
+      const title = item.querySelector(".accordion-title");
+      title.addEventListener("click", () => {
+        items.forEach(i => i.classList.remove("open"));
+        item.classList.add("open");
+      });
+    });
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "CNDL - Accordion",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "accordion_item",
+      "name": "Accordion Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "CNDL - Accordion"
+    }
+  ]
+}
+{% endschema %}

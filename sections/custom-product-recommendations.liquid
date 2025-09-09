@@ -1,0 +1,161 @@
+<div class="bg-v-dark-gray">
+
+
+  <div
+    class="product-recommendations container"
+  >
+
+
+      <div class="line-title">
+        <h3>{{ section.settings.title }}</h3>
+      </div>
+     
+
+      <div class="grid">
+        {% assign this_collection = collections[section.settings.selected_collection] %}
+        {%- for product in this_collection.products limit: 4 -%}
+
+
+          <div class="product span-3">
+            <a href="{{ product.url }}">
+
+              <div class="productImg" style="background-image:url('{{ product.images[1] | img_url: '700x' }}')">
+                <button class="button">Shop Now</button>
+                <div class="hoverImg" style="background-image:url('{{ product.images[0] | img_url: '700x' }}')"></div>
+              </div>
+
+              <div class="product-info">
+                <span class="product__title">{{ product.title }}</span>
+                <div class="bottom-meta">
+                  <div class='jdgm-widget jdgm-preview-badge'>
+                    {{ product.metafields.judgeme.badge }}
+                  </div>
+                  <span class="product__price">{{ product.price | money}}</span>
+                </div>
+                
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+      </div>
+    
+  </div>
+</div>
+<style>
+
+  .product-recommendations{
+    padding-top: 40px;
+    padding-bottom:60px;
+  }
+
+  .product-recommendations .line-title h3{
+    text-align: center;
+    width:100%;
+    padding-bottom: 20px;
+  }
+
+  .product-recommendations .bottom-meta {
+    width:100%;
+    display:flex;
+    align-items:center;
+
+    & .product__price {
+      margin-left:12px;
+    }
+  }
+  .product-recommendations > div{
+    padding-bottom: 50px;
+  }
+
+
+  .product-recommendations .product:hover .hoverImg {
+    opacity:1;
+  }
+  .product-recommendations .product .button {
+    opacity:0;
+  }
+  .product-recommendations .product:hover .button {
+    opacity:1;
+  }
+  .product{
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-recommendations .jdgm-prev-badge__text {
+    display:none;
+  }
+
+ .product-info strong{
+   margin-top: 20px;
+  }
+
+
+ .productImg{
+   padding-top: 100%;
+   background-position: center;
+   background-repeat:no-repeat;
+   background-size: cover;
+   border-radius:12px;
+   margin-bottom:20px;
+   border:1px solid var(--color-white);
+   position:relative;
+
+   & button {
+      position: absolute;
+      bottom: 12px;
+      right: 22px;
+      left: 22px;
+      margin: auto;
+      z-index:2;
+      width: auto;
+   }
+  }
+  .hoverImg {
+    opacity:0;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-position: center;
+    background-repeat:no-repeat;
+    background-size: cover;
+    border-radius:12px;
+  }
+
+ @media screen and (max-width:980px){
+    .grid .product.span-3{
+      grid-column: span 6;
+    }
+    .product-recommendations .product .button {
+      display:none;
+    }
+    
+
+ }
+</style>
+
+
+{% schema %}
+  {
+    "name": "CNDL - Related Products",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "collection",
+        "id": "selected_collection",
+        "label": "Select a collection"
+      }
+    ],
+    "presets": [
+      {
+        "name": "CNDL - Related Products"
+      }
+    ]
+  }
+{% endschema %}

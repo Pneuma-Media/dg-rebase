@@ -1,0 +1,105 @@
+<link rel="stylesheet" href="https://use.typekit.net/wpr4nfl.css" />
+
+<style>
+  @font-face {
+    font-family: 'vulf';
+    src: url("{{'font_vulfsans-regular.woff2' | asset_url }}") format('woff2');
+    font-weight:400;
+  }
+  @font-face {
+    font-family: 'vulf';
+    src: url("{{'font_vulfsans-light.woff2' | asset_url }}") format('woff2');
+    font-weight:300;
+  }
+  @font-face {
+    font-family: 'vulf';
+    src: url("{{'font_vulfsans-medium.woff2' | asset_url }}") format('woff2');
+    font-weight:500;
+  }
+  @font-face {
+    font-family: 'vulf';
+    src: url("{{'font_vulfsans-bold.woff2' | asset_url }}") format('woff2');
+    font-weight:600;
+  }
+
+  {% comment %} @font-face {
+    font-family: 'adelle';
+    src: url("{{'font_adelle-sans.woff2' | asset_url }}") format('woff2');
+    font-weight:400;
+  }
+  @font-face {
+    font-family: 'adelle';
+    src: url("{{'font_adelle-sans-condensed.woff2' | asset_url }}") format('woff2');
+    font-weight:500;
+  }
+  @font-face {
+    font-family: 'adelle';
+    src: url("{{'font_adelle-mono.woff2' | asset_url }}") format('woff2');
+    font-weight:400;
+    font-style:monospace;
+  } {% endcomment %}
+</style>
+
+
+{{ 'reset.css' | asset_url | stylesheet_tag }}
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+{{ 'util.css' | asset_url | stylesheet_tag }}
+{{ 'shell.css' | asset_url | stylesheet_tag }}
+{{ 'hacks.css' | asset_url | stylesheet_tag }}
+
+
+{{ 'block_type_hero.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_hero_text.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_product_slideshow.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_video.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_testimonials.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_accordion.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_subscribe_quick.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_subscribe.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_half_slider.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_split_slider.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_logo_grid.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_text_image_split.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_features_grid.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_text.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_padding.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_video_image_split.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_hero_text.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_grid_slider.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_key_facts.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_double_text.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_special_video.css' | asset_url | stylesheet_tag }}
+{{ 'block_type_split_text.css' | asset_url | stylesheet_tag }}
+
+
+
+
+
+{{ 'template__collection.css' | asset_url | stylesheet_tag }}
+
+{{ 'product.css' | asset_url | stylesheet_tag }}
+
+{% comment %}
+  template-specific css
+{% endcomment %}
+{% assign css_template = "template__" | append: template | append: ".css" | asset_url %}
+<link rel="stylesheet" href="{{css_template}}" type="text/css" />
+
+<style>
+/* .product-options-8132673437868 fieldset.option-group .option-buttons button:last-child {
+    display: none;
+} */
+  select:after {
+    content:' ';
+    display:block;
+    position:absolute;
+    right:0;
+    top:0;
+    height:10px;
+    width:10px;
+    background:red;
+  }
+  select {
+    position:relative;
+  }
+</style>

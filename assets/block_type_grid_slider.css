@@ -1,0 +1,12 @@
+.block-type-grid-slider {
+  padding:20px 0;
+  overflow-x:hidden;
+
+  text-align:center;
+
+  & img {
+    margin-bottom:24px;
+    width:100%;
+  }
+
+}

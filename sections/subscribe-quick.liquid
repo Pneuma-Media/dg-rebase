@@ -1,0 +1,205 @@
+<div class="block-type-sub-quick" id="{{ section.id }}">
+  <div class="left">
+
+    {% if section.settings.title %}
+      <h2 class="h1">{{ section.settings.title | newline_to_br }}</h2>
+    {% endif %}
+
+    {% if section.settings.subtitle %}
+      <h3 class="p l">{{ section.settings.subtitle }}</h3>
+    {% endif %}
+
+
+    <div class="sub-stats">
+      {% if section.settings.checkbox-stats != blank %}
+        {% assign checkboxes_split = section.settings.checkbox-stats | newline_to_br | split: '<br />' %}
+
+        {% for box in checkboxes_split %} 
+          <div>
+            {% render 'icon_checkbox.svg' %}
+            <span>{{box}}</span>
+          </div>
+        {% endfor %}
+
+      {% endif %}
+    </div>
+
+
+    <div class="product-blocks">
+      {% for block in section.blocks %}
+
+        {% assign this_product = all_products[block.settings.product] %}
+        <div class="product-selection  {% if forloop.index0 == 0 %} active {% endif %}" data-index="{{ forloop.index0 }}">
+
+
+          <h4>{{ this_product.title }}</h4>
+          {{ this_product.metafields.custom.short_description | metafield_tag }}
+          {% if this_product.compare_at_price > this_product.price %}
+            <span class="compare-at accent"><s>{{ this_product.compare_at_price | money }}</s></span>
+          {% endif %}
+
+          <span class="price accent red-text">{{ this_product.price | money }}</span>
+          
+
+        </div>
+
+      {% endfor %}
+    </div>
+
+
+
+
+    {% for block in section.blocks %}
+
+      {% assign this_product = all_products[block.settings.product] %}
+
+     
+      <select class="truckin {% if forloop.index0 == 0 %} active {% endif %}" data-index="{{ forloop.index0 }}" data-variant-id="{{ this_product.first_available_variant.id }}">
+        <option value="" disabled>Select a Schedule</option>
+
+
+      {% for group in this_product.selling_plan_groups %}
+        {% if group.app_id != "4836205" or group.name != "Subscribe & Save 10%" %} {% continue %} {% endif %}
+        
+
+        {% for plan in group.selling_plans %}
+          {% assign is_default = false %}
+          {% if plan.name contains "every 2 weeks" %}
+            {% assign is_default = true %}
+          {% endif %}
+
+          <option value="{{ plan.id }}" {% if is_default %} selected {% endif %}>{{plan.name}}</option>
+        {% endfor %}
+      {% endfor %}
+
+      </select>
+
+    {% endfor %}
+
+    <button class="atc">Subscribe & Save 10%</button>
+
+
+
+
+    {% if section.settings.text %}
+      <div class="rte">
+        {% if section.settings.accent_image %}
+          <img src="{{ section.settings.accent_image | img_url: 'master' }}" alt="">
+        {% endif %}
+        {{ section.settings.text }}
+      </div>
+    {% endif %}
+
+    
+  
+  </div>
+  <div class="right">
+    <img src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.title | escape }}">
+  </div>
+</div>
+
+
+<script>
+
+  $("#{{ section.id }} .product-selection").click(function(){
+    console.log("OK")
+    $("#{{ section.id }} .product-selection.active").removeClass("active")
+    $(this).addClass("active")
+
+    var index = $(this).attr("data-index")
+    $("#{{ section.id }} select.active").removeClass("active")
+    $("#{{ section.id }} select[data-index="+index+"]").addClass("active")
+  })
+
+$("#{{ section.id }} button.atc").on("click", function () {
+  $(this).html("Going…");
+  const that = $(this);
+
+  const selectedPlan = $("#{{ section.id }} select.active").val();
+  const variantId     = $("#{{ section.id }} select.active").attr("data-variant-id");
+
+  console.log(selectedPlan);
+  console.log(variantId);
+
+  CartJS.addItem(
+    variantId,
+    1,
+    { selling_plan: parseInt(selectedPlan, 10) },
+    {
+      success: function (line_item) {
+        sc_this_line_item = line_item;              // <- assumes this is defined elsewhere
+        Rebuy.SmartCart.show();
+        Rebuy.Cart.fetchShopifyCart();
+        that.html("Subscribe &amp; Save 10%");
+      }
+    }
+  );
+});
+
+
+</script>
+
+{% schema %}
+{
+  "name": "CNDL - Quick Subscribe",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Main image"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "textarea",
+      "id": "checkbox-stats",
+      "label": "Checkboxes (One per Line)"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Rich text"
+    },
+    {
+      "type": "image_picker",
+      "id": "accent_image",
+      "label": "Accent image (optional)",
+      "info": "Decorative image shown with the rich text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Quick Subscribe",
+      "category": "Custom",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}

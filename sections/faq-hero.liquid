@@ -1,0 +1,42 @@
+
+<div class="container narrow">
+  <h1>{{section.settings.main-title}}</h1>
+</div>
+
+
+
+<style>
+
+  .container.narrow{
+    margin-top: 200px;
+  }
+  .container.narrow h1.chonk{
+    font-size: 30px;
+    letter-spacing: 2px;
+    text-shadow: none;
+    padding-bottom: 10px;
+    color: white;
+  }
+  @media screen and (max-width:980px){
+
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "main-title",
+      "label": "Main Page Title"
+    }
+  ],
+  "blocks": [
+
+   ]
+}
+{% endschema %}

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+    
+
+    
+
+    <title>{{ page_title }}</title>
+
+    {% render 'meta-tags' %}
+
+    {% render 'judgeme_core' %}
+
+
+    <!-- vendors -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.1.0/anime.min.js"></script>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css">
+
+    <script src="{{'rivets.js' | asset_url }}"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/shopify-cartjs/1.1.0/cart.min.js"></script>
+    <script>$(function(){CartJS.init({{ cart | json }});})</script>
+
+    <script src="{{'scrollreveal.js' | asset_url }}"></script>
+    <style>*[reveal] {visibility:hidden;}</style>
+
+
+
+
+    
+    <script src="{{'theme.js' | asset_url }}"></script>
+    <script src="{{'scroll-ties.js' | asset_url }}"></script>
+
+    {{ content_for_header }}
+
+
+    {% render 'custom-css' %}
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "rnhvuoo3cq");
+</script>
+
+  {% include "omega_twitter_multi_pixel" %}</head>
+            
+
+  <body>
+
+
+
+   {% if page.handle contains 'coffee-new-fb' %}
+     {{ 'attn-lab-coffee-new-fb.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {% if page.metafields.global.is_attn_labs.value %}
+      {% section 'attn-lab-announcement' %}
+      {% section 'attn-lab-header' %}
+  {% else %}
+        {% section 'announcement' %}
+        {% section 'header' %}
+  {% endif %}
+
+
+    {% render 'search-modal' %}
+
+    <main role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+    {% if product.gift_card? %}
+  <style>
+    :root {
+      --main-gift-accent-color: rgb(200, 16, 46) !important;
+      --main-gift-accent-color-font: rgb(255, 255, 255) !important;
+      --main-gift-outline-color-font: rgb(255, 255, 255) !important;
+      --main-gift-border-radius: 0px !important;
+      --main-gift-border-radius-small: 0px !important;
+    }
+    
+    .sc-builder {
+      max-width: 1320px;
+      background-color: transparent !important;
+    }
+    
+    .sc-builder > div {
+      gap: 30px !important;
+    }
+    
+    .sc-builder > h1 {
+      display: none !important;
+      padding: 0 !important;
+      font-size: 64px !important;
+      margin-top: -50px !important;
+    }
+    
+    .sc-builder h4,
+    .sc-card-options h4,
+    .sc-card-gallery h4,
+    .sc-card-text h4 {
+      font-size: 16px !important;
+      color: rgb(255, 255, 255) !important;
+      font-weight: 500 !important;
+    }
+    
+    .sc-builder .sc-mobile__container {
+      padding: 0 !important;
+      display: block !important;
+      margin-top: 20px !important;
+    }
+    
+    @media screen and (max-width: 760px) {
+      .sc-mobile__container {
+        margin: 0 20px !important;
+        margin-top: -5px !important;
+      }
+    }
+    
+    .sc-builder .sc-mobile__container .sc-giftr-card__add {
+      padding-left: 0 !important;
+      max-height: 100% !important;
+      flex-wrap: wrap !important;
+    }
+    
+    @media screen and (max-width: 760px) {
+      .sc-builder .sc-mobile__container .sc-giftr-card__add {
+        padding-left: 20px !important;
+      }
+    }
+    
+    .sc-giftr-card__add button {
+      margin-top: 15px !important;
+      flex: 1 100% !important;
+      padding: 14px 30px !important;
+      height: 20px !important;
+      border: 1px solid rgb(0, 0, 0) !important;
+      font-family: adelle-sans !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      letter-spacing: 1px !important;
+      border-radius: 0px !important;
+      line-height: unset;
+    }
+    
+    .sc-giftr-card__add .sc-quantity-selector {
+      background-color: rgb(255, 255, 255) !important;
+      margin: 10px 10px 10px 0 !important;
+      height: 48px !important;
+      border: 1px solid rgb(0, 0, 0) !important;
+      color: rgb(0, 0, 0) !important;
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      border-radius: 0px !important;
+    }
+    
+    .sc-builder .sc-gift-card .sc-gift-card__container,
+    .sc-builder .sc-gift-card .sc-giftr-card__add {
+      width: 100% !important;
+    }
+    
+    .sc-gift-card__description {
+      margin-left: 0 !important;
+    }
+    
+    .sc-builder .sc-mobile__container .sc-gift-card__description {
+      padding-left: 0 !important;
+    }
+    
+    .sc-giftr-card__price,
+    .sc-giftr-card__add .sc-giftr-card__price {
+      display: none !important;
+    }
+    
+    @media screen and (min-width: 761px) {
+      .sc-builder .sc-configurator {
+        order: 2 !important;
+        padding-right: 0 !important;
+      }
+    
+      .sc-builder .sc-gift-card {
+        order: 1 !important;
+      }
+    
+      .sc-builder .sc-mobile__container .sc-giftr-card__add {
+        padding-right: 0 !important;
+      }
+    
+      .sc-builder .sc-mobile__container .sc-gift-card__description,
+      .sc-builder .sc-gift-card .sc-giftr-card__add {
+        display: none !important;
+      }
+    }
+    
+    .sc-gift-card--floating > h1,
+    .sc-gift-card--floating .icon-review--container {
+      display: none !important;
+    }
+    
+    .sc-configurator h1,
+    .sc-configurator .icon-review--container {
+      display: block !important;
+    }
+    
+    @media screen and (max-width: 760px) {
+      .sc-gift-card--floating > h1,
+      .sc-gift-card--floating .icon-review--container {
+        display: block !important;
+      }
+    
+      .sc-configurator h1,
+      .sc-configurator .icon-review--container {
+        display: none !important;
+      }
+    }
+    
+    .sc-card-options .sc-card-option__value.sc-card-option__value--selected,
+    .sc-card-tabs .sc-card-tab.sc-card-tab--active {
+      font-family: vulf, sans-serif !important;
+      outline: 2px solid rgb(200, 16, 46) !important;
+      background-color: rgb(255, 255, 255) !important;
+      color: rgb(0, 0, 0) !important;
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      letter-spacing: 1px !important;
+      border-radius: 0px !important;
+    }
+    
+    .sc-card-option__value,
+    .sc-card-tabs .sc-card-tab {
+      font-family: vulf, sans-serif !important;
+      padding: 17px 0 !important;
+      border: 2px solid rgb(255, 255, 255) !important;
+      background-color: rgb(255, 255, 255) !important;
+      color: rgb(0, 0, 0) !important;
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      letter-spacing: 1px !important;
+      border-radius: 0px !important;
+    }
+
+    .sc-card-options .sc-card-option__value.sc-card-option__value--selected input {
+    	font-weight: 900 !important;
+    }
+  
+    .sc-card-options .sc-card-option__value input {
+      padding: 10px 5px 11px 13px !important;
+      height: 15px !important;
+      margin-left: 0 !important;
+      font-weight: 700 !important;
+    }
+
+    .sc-card-options .sc-card-option__value.sc-card-option__value--selected input::placeholder {
+      color: rgb(0, 0, 0) !important;
+    }
+    
+    .sc-textfield .sc-textfield__resizable,
+    .sc-card-text .sc-textfield__resizable,
+    .sc-card-text input,
+    .sc-card-type .sc-textfield__resizable,
+    .sc-card-type input {
+      background-color: rgb(255, 255, 255) !important;
+      color: rgb(0, 0, 0) !important;
+      z-index: 1 !important;
+    }
+    
+    .sc-textfield label,
+    .sc-card-datepicker label {
+      color: rgb(0, 0, 0) !important;
+    }
+    
+    .sc-card-datepicker {
+      background-color: #fff !important;
+    }
+    
+    .sc-card-datepicker input {
+      background-color: transparent !important;
+    }
+    
+    .sc-card-datepicker .sc-send-now {
+      color: rgb(0, 0, 0) !important;
+    }
+    
+    .sc-card-datepicker .sc-send-now span {
+      background-color: rgb(200, 16, 46) !important;
+      color: rgb(255, 255, 255) !important;
+    }
+    
+    .sc-textfield .sc-textfield__limit {
+      color: rgb(255, 255, 255) !important;
+    }
+    
+    .sc-gift-card .sc-gift-card__description h2 {
+      color: rgb(255, 255, 255) !important;
+    }
+    
+    .sc-card-preview {
+      background-color: rgb(255, 255, 255) !important;
+      border: 2px solid rgb(200, 16, 46) !important;
+      color: rgb(0, 0, 0) !important;
+      font-size: 16px !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.4px !important;
+      padding: 5px 27px 5px 28px !important;
+    }
+    
+    .sc-video {
+      background-color: rgb(255, 255, 255) !important;
+      color: rgb(0, 0, 0) !important;
+      border: 1px dashed red !important;
+      margin: 3px 0 !important;
+    }
+    
+    .sc-footer a {
+      font-size: 0 !important;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      line-height: initial;
+    }
+    
+    .sc-footer a::before {
+      content: ' ';
+      display: block;
+      width: 50px;
+      height: 50px;
+      background: center center url() no-repeat;
+      background-size: cover;
+      margin: auto;
+    }
+  </style> 
+   <script>
+  (function() {
+    // if (!window.GiftCardHeroCustom) window.GiftCardHeroCustom = {};
+    // window.GiftCardHeroCustom.disableCartRedirect = true;
+    // window.GiftCardHeroCustom.cartCallback = function(data) {
+    //   document.dispatchEvent(new CustomEvent('ajaxProduct:added', {
+    //     detail: {
+    //       product: data
+    //     }
+    //   }));
+    // };
+    
+    var moveElement = function(className, anchorElementClass)  {
+      var element = document.querySelector(className);
+      var anchorElements = document.querySelectorAll(anchorElementClass);
+      for (var i = 0; i < anchorElements.length; i++) {
+       anchorElement = anchorElements[i];
+       if (element) {
+         var cloned = element.cloneNode(true);
+         anchorElement.parentNode.insertBefore(cloned, anchorElement);
+       }
+      }
+    };
+    window.addEventListener('gift:hero:builder.initialized', function() {
+      moveElement('.icon-review--container', '.sc-configurator > form, .sc-gift-card__container');
+      moveElement('.sc-builder > h1', '.sc-configurator > form, .sc-gift-card__container');
+    });
+  })();
+</script>
+{% endif %} 
+
+    <script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init(); }; h.appendChild(s); })(); </script>
+    
+  </body>
+</html>
+<!-- BEGIN SMARTRR RENDER SNIPPET -->
+{% render 'smartrr-bundle-css' %}
+{% render 'smartrr-bundle-modal', smartrr_default_page_url:
+'/pages/smartrr-bundle' %}<!-- END SMARTRR RENDER SNIPPET -->

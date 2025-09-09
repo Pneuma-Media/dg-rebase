@@ -1,0 +1,498 @@
+{% comment %}
+  Bundle Builder – add to /sections/bundle-builder.liquid
+  Displays the current collection’s products, lets shoppers pick up to 6,
+  then fires one CartJS.addItems() request.
+{% endcomment %}
+
+<section class="byob-bundle-builder container">
+
+  {% section 'byob-intro' %}
+
+  <div class="split">
+    <ul class="bundle-builder__products" id="coffee-list">
+    {% for product in collection.products %}
+      {% for variant in product.variants %}
+        <li class="bundle-product coffee"
+
+          {% assign roast_level = product.metafields.shopify.coffee-roast.value | first %}
+          {% assign roast_level = roast_level.label %}
+          {% if product.title contains "Decaf" %}
+            {% assign roast_level = "Decaf" %}
+          {% endif %}
+          
+          {% assign product_form = product.metafields.shopify.coffee-product-form.value | first %}
+          {% assign product_form = product_form.label %}
+
+          {% if product_form == blank %} {% assign product_form = "Pods" %}{% endif %}
+
+          {% if product.options_by_name["Coffee roast"] != blank %}
+            {% assign roast_level = variant.option1 %}
+          {% endif %}
+          
+          data-format="{{ product_form }}"
+          data-roast="{{ roast_level }}"
+
+          data-price="{{ variant.price }}"
+
+          data-title="{{ product.title | escape }}"
+          data-variant-id="{{ variant.id }}">
+
+          
+
+          <div class="bundle-image">
+            
+
+            {% if variant.image != blank %}
+              <img
+              src="{{ variant.image | img_url: '400x' }}"
+              alt="{{ product.title | escape }}"
+              loading="lazy">
+            {% else %}
+              <img
+              src="{{ product.featured_image | img_url: '400x' }}"
+              alt="{{ product.title | escape }}"
+              loading="lazy">
+            {% endif %}
+            
+
+             <button type="button"
+              class="bundle-product__add button"
+              data-variant-id="{{ variant.id }}">
+              Add
+            </button>
+          </div>
+          
+          <h3 class="bundle-product__title p l">{{ product.title }} {{ variant.title }}</h3>
+          <div class="bottom-meta">
+            <div class='jdgm-widget jdgm-preview-badge'>
+              {{ product.metafields.judgeme.badge }}
+            </div>
+            {{ variant.price | money }}
+          </div>
+        </li>
+      {% endfor %}
+
+    {% endfor %}
+  </ul>
+
+    <div class="bundle-builder__summary">
+      <h3>Your Selection</h3>
+      <p class="xl">Add a few more items for free shipping!</p>
+      <ul id="bundle-preview" class="bundle-preview"></ul>
+      <button id="bundle-submit"
+              class="button"
+              disabled>
+        Add to cart
+      </button>
+    </div>
+    
+  </div>
+
+</section>
+
+
+<script>
+
+  //sorting
+
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const select    = document.getElementById('filter-sel');
+    const container = document.getElementById('coffee-list');
+    const items     = [...container.querySelectorAll('.coffee')];
+
+    const filterItems = criterion => {
+      const value = criterion.toLowerCase();         // make it case‑insensitive
+
+      items.forEach(el => {
+        if (value === 'all') {
+          el.style.display = '';                     // reset
+          return;
+        }
+
+        const { format, roast, grind } = el.dataset; // destructure once
+        const matches =
+          (format && format.toLowerCase() === value) ||
+          (roast  && roast.toLowerCase()  === value) ||
+          (grind  && grind.toLowerCase()  === value);
+
+        el.style.display = matches ? '' : 'none';
+      });
+    };
+
+    select.addEventListener('change', e => filterItems(e.target.value));
+
+    // Optional: enforce the default filter on initial load
+    // filterItems(select.value);
+  });
+
+
+
+  (() => {
+    const max = 6;
+    const bundle = [];
+
+    const free_ship_threshold = 65 // this ought to be a Section field
+
+    const $preview  = document.getElementById('bundle-preview');
+    const $count    = document.getElementById('bundle-count');
+    const $submit   = document.getElementById('bundle-submit');
+
+    function render() {
+      $preview.innerHTML = '';
+
+      /* existing items */
+      bundle.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.className = 'bundle-preview__item';
+        li.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" width="48" height="48">
+          <button class="bundle-preview__remove" aria-label="Remove"
+                  data-index="${index}">Remove</button>
+        `;
+        $preview.appendChild(li);
+      });
+
+      if (bundle.length == 0){
+        $(".bundle-builder__summary").removeClass("active")
+      }
+      else {
+        $(".bundle-builder__summary").addClass("active")
+      }
+
+      /* empty placeholders */
+      for (let i = bundle.length; i < max; i++) {
+        const li = document.createElement('li');
+        li.className = 'bundle-preview__placeholder';
+        li.innerHTML = '<span class="placeholder-slot"></span>';
+        $preview.appendChild(li);
+      }
+
+      /* count + button state */
+      $submit.disabled   = bundle.length === 0;
+
+      /* remove listeners */
+      $preview.querySelectorAll('.bundle-preview__remove').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = +btn.dataset.index;
+          bundle.splice(idx, 1);
+          render();
+        });
+      });
+
+      render_discounts()
+      
+    }
+
+    function render_discounts(){
+      var total = 0
+      for (product of bundle){
+        total += parseInt(product.price)
+      }
+
+      if (total >= 6500){
+        document.querySelector(".bundle-builder__summary p.xl").innerHTML = "<img src='https://cdn.shopify.com/s/files/1/0610/0785/5788/files/icon_checkbox_ebcbd878-1f7c-41fa-af28-6b222a932690.svg?v=1747625224' />Your order qualifies for free shipping."
+      }
+      else {
+        document.querySelector(".bundle-builder__summary p.xl").innerHTML = "Add a few more items for free shipping."
+      }
+
+
+    }
+
+    // Add‑to‑bundle clicks
+    document.querySelectorAll('.bundle-product__add').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (bundle.length >= max) {
+          alert(`You can only add ${max} products.`);
+          return;
+        }
+
+        const $card     = btn.closest('.bundle-product');
+        const variantId = parseInt(btn.dataset.variantId, 10);
+        const title     = btn.closest('.bundle-product').dataset.title;
+        const price     = btn.closest('.bundle-product').dataset.price;
+        const image     = $card.querySelector('img').src;
+
+        bundle.push({ id: variantId, quantity: 1, title, image, price });
+        render();
+      });
+    });
+
+    // Submit to cart
+    $submit.addEventListener('click', () => {
+      CartJS.addItems(bundle, {
+        success() { window.location.assign('/cart'); }
+      });
+    });
+
+    render();
+  })();
+</script>
+
+<style>
+
+  #chat-button {
+    display:none;
+  }
+  .byob-bundle-builder {
+    & .split {
+      display:flex;
+      align-items:flex-start;
+    }
+
+
+    & .jdgm-prev-badge__text {
+      display:none;
+    }
+    & .jdgm-preview-badge {
+      margin-right:12px;
+    }
+
+    & .bottom-meta {
+      display: flex;
+      align-items: center;
+    }
+
+    & select {
+      background:black;
+      color:white;
+      border:1px solid white;
+      margin-top:60px;
+      -webkit-appearance:none;
+      max-width:300px;
+      background-image:url('{{ 'down-chevron.svg' | asset_url }}');
+      background-repeat: no-repeat;
+      background-size: auto;
+      background-position: calc(100% - 20px) 50%;
+    }
+
+
+
+
+    & .bundle-builder__header {
+      border:1px solid var(--color-white);
+      border-radius:12px;
+      margin:60px 0 90px;
+      display:flex;
+
+      & .left {
+        width: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding:90px 40px;
+        & .inner {
+          max-width:350px;
+        }
+      }
+      & .right {
+        width:50%;
+        position:relative;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        overflow: hidden;
+        & img {
+          position:absolute;
+          top:0;
+          left:0;
+          height:100%;
+          width:100%;
+          object-fit:cover;
+        }
+      }
+    }
+
+
+    & #bundle-preview {
+      display:flex;
+      padding:0px 40px;
+      justify-content:space-between;
+      flex-wrap:wrap;
+
+      & li {
+        margin-bottom:40px;
+        width:calc(50% - 10px);
+        border-radius:10000px;
+        background:var(--color-white);
+        aspect-ratio: 1/1;
+        position:relative;
+
+        & img {
+          position:absolute;
+          top:0;
+          left:0;
+          width:100%;
+          height:100%;
+          border-radius:10000px;
+        }
+      }
+    }
+
+    & .bundle-builder__products {
+      width:100%;
+      display:grid;
+      justify-content:space-between;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    & .bundle-product {
+      width: calc(100% - 20px);
+      margin-bottom:40px;
+
+      & .bundle-image {
+        border-radius:12px;
+        position:relative;
+        padding-bottom:20px;
+        aspect-ratio:1/1;
+        margin-bottom:20px;
+        background:var(--color-white);
+      }
+      & img {
+        width:100%;
+        border-radius:12px;
+        object-fit:contain;
+        aspect-ratio:1.2/1;
+      }
+      & .bundle-product__add {
+        position: absolute;
+        bottom: 24px;
+        left: 0;
+        right: 0;
+        margin: auto;
+        width: calc(100% - 40px);
+      }
+    }
+    & .bundle-builder__summary {
+        width: 400px;
+        height: auto;
+        position: sticky;
+        top: 90px;
+        
+        & .xl {
+          padding:0 30px 20px;
+          text-align:center;
+          display:flex;
+          align-items:center;
+          & img {
+            
+          }
+        }
+
+    & h3 {
+      text-align:center;
+      padding:0 40px;
+      margin-bottom:20px;
+    }
+    
+    & .bundle-preview__remove {
+      position: absolute;
+      width: 100%;
+      left: 0;
+      bottom: -20px;
+      background: none;
+      padding: 0;
+      text-decoration: underline;
+    }
+    & .bundle-preview__placeholder:before {
+      content: ' ';
+      height: 90%;
+      width: 90%;
+      border: 1px dashed var(--color-dark-gray);
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: 0;
+      margin: auto;
+      border-radius: 10000px;
+    }
+          
+    & #bundle-submit {
+      width: calc(100% - 90px);
+      margin: 0 auto;
+      display: block;
+    }
+  }
+
+  @media screen and (max-width:800px){
+  
+    & .bundle-product {
+      width:calc(100% - 20px);
+
+      & .bundle-product__add {
+        bottom:10px;
+      }
+    }
+
+    & .bundle-builder__products {
+      grid-template-columns: 1fr 1fr;
+    }
+    & .bundle-builder__header {
+      flex-direction:column;
+      margin-top:0;
+      position:relative;
+      padding-bottom:40%;
+      & .left {
+        width:100%;
+        
+      }
+      & .right {
+        position:absolute;
+        bottom:0;
+        left:0;
+        width:100%;
+        height:30%;
+      }
+    }
+        
+    .bundle-builder__summary.active{
+      transform:translateY(0%);
+    }
+    .bundle-builder__summary {
+      position:fixed;
+      bottom:0;
+      width:100%;
+      left:0;
+      top:auto;
+      z-index:10;
+      background:black;
+      transform:translateY(100%);
+      transition: transform 0.2s ease;
+
+      & #bundle-submit {
+          width:100%;
+        }
+
+      & h3 {
+        padding-top:20px;
+        margin-bottom:8px;
+      }
+
+      & #bundle-preview {
+        width: 100%;
+        white-space: nowrap;
+        overflow-x: scroll;
+        padding: 0 20px;
+        padding-left:10%;
+        display: flex;
+        overflow:hidden;
+        flex-wrap: nowrap;
+
+        
+        & li {
+          width:calc(30% - 4px);
+          margin-bottom:30px;
+          font-size:12px;
+          margin-left: -6%;
+          border:1px solid black;
+          & button {
+            font-size:12px;
+          }
+        }
+      }
+    }
+  }
+</style>

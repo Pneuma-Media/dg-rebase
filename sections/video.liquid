@@ -1,0 +1,74 @@
+<div class="block-type-video" id="{{ section.id }}">
+  <section>
+    {% if section.settings.video_type == 'youtube' %}
+      <div class="video">
+        <div class="container">
+          <!-- YouTube iFrame -->
+          <iframe
+            src="https://www.youtube.com/embed/{{ section.settings.youtube_video_id | escape }}"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    {% else %}
+      <div class="video">
+        <div class="container">
+          <!-- Native MP4 Video -->
+          <video
+            class="bg_vid"
+            playsinline
+            controls
+            poster="{{ section.settings.image | img_url: '900x' | escape }}"
+          >
+            <source src="{{ section.settings.desktop_video | escape }}" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    {% endif %}
+  </section>
+</div>
+
+
+
+{% schema %}
+{
+  "name": "CNDL - Video Section",
+  "settings": [
+    {
+      "type": "radio",
+      "id": "video_type",
+      "label": "Select Video Type",
+      "options": [
+        { "value": "youtube", "label": "YouTube" },
+        { "value": "native", "label": "Native MP4" }
+      ],
+      "default": "native"
+    },
+    {
+      "type": "text",
+      "id": "youtube_video_id",
+      "label": "YouTube Video ID",
+      "info": "Only used when 'YouTube' is selected above"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Poster Image"
+    },
+    {
+      "type": "url",
+      "id": "desktop_video",
+      "label": "MP4 Video URL",
+      "info": "Only used when 'Native MP4' is selected above"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "CNDL - Video"
+    }
+  ]
+}
+{% endschema %}

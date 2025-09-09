@@ -1,0 +1,94 @@
+{% if section.settings.show_hero %}
+  {% render 'collection-hero' %}
+{% endif %}
+
+
+
+<div class="collection-title container">
+    <div class="product-intro">
+        <h1>{{ collection.title }}</h1>
+        {{ collection.description }}
+    </div>
+
+
+    <div class="product-filters">
+
+      {% if section.settings.show_filters %}
+         {% render 'product-filters' %} 
+      {% endif %}
+      
+
+    </div>
+</div>
+
+<div {% if section.settings.alt_grid %} class="alt-grid" {% endif %}>
+  {% render 'product-grid'  %}
+</div>
+
+
+{% schema %}
+{
+  "name": "CNDL - Collection Main",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "alt_grid",
+      "label": "Alt Grid Layout?",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero",
+      "label": "Show Hero Image?",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show Filters?",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Image Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "number",
+          "id": "index",
+          "label": "Position"
+        },
+        
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Image Blocks",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,166 @@
+<div class="bg-v-dark-gray">
+
+
+  <div
+    class="product-recommendations container"
+    data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4"
+  >
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+
+      <div class="line-title">
+        <h3>Customers Also Bought</h3>
+      </div>
+     
+
+      <div class="grid">
+        {%- for product in recommendations.products -%}
+
+
+          <div class="product span-3">
+            <a href="{{ product.url }}">
+
+              <div class="productImg" style="background-image:url('{{ product.images[1] | img_url: '700x' }}')">
+                <button class="button">Shop Now</button>
+                <div class="hoverImg" style="background-image:url('{{ product.images[0] | img_url: '700x' }}')"></div>
+              </div>
+
+              <div class="product-info">
+                <span class="product__title">{{ product.title }}</span>
+                <div class="bottom-meta">
+                  <div class='jdgm-widget jdgm-preview-badge'>
+                    {{ product.metafields.judgeme.badge }}
+                  </div>
+                  <span class="product__price">{{ product.price | money}}</span>
+                </div>
+                
+              </div>
+            </a>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+<style>
+
+.product-recommendations{
+  padding-top: 40px;
+  padding-bottom:60px;
+}
+
+.product-recommendations > h3{
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.product-recommendations .bottom-meta {
+  width:100%;
+  display:flex;
+  align-items:center;
+
+  & .product__price {
+    margin-left:12px;
+  }
+}
+.product-recommendations > div{
+  padding-bottom: 50px;
+}
+
+
+.product-recommendations .product:hover .hoverImg {
+  opacity:1;
+}
+.product{
+  display: flex;
+  flex-direction: column;
+}
+
+  .product-recommendations .jdgm-prev-badge__text {
+    display:none;
+  }
+
+ .product-info strong{
+   margin-top: 20px;
+  }
+
+
+ .productImg{
+   padding-top: 100%;
+   background-position: center;
+   background-repeat:no-repeat;
+   background-size: cover;
+   border-radius:12px;
+   margin-bottom:20px;
+   border:1px solid var(--color-white);
+   position:relative;
+
+   & button {
+      position: absolute;
+      bottom: 12px;
+      right: 22px;
+      left: 22px;
+      margin: auto;
+      width: auto;
+   }
+  }
+  .hoverImg {
+    opacity:0;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-position: center;
+    background-repeat:no-repeat;
+    background-size: cover;
+    border-radius:12px;
+  }
+
+ @media screen and (max-width:980px){
+   .grid .product.span-3{
+     grid-column: span 6;
+    }
+ }
+</style>
+
+{% javascript %}
+  const handleIntersection = (entries, observer) => {
+    if (!entries[0].isIntersecting) return;
+
+    observer.unobserve(productRecommendationsSection);
+
+    const url = productRecommendationsSection.dataset.url;
+
+    fetch(url)
+      .then(response => response.text())
+      .then(text => {
+        const html = document.createElement('div');
+        html.innerHTML = text;
+        const recommendations = html.querySelector('.product-recommendations');
+
+        if (recommendations && recommendations.innerHTML.trim().length) {
+          productRecommendationsSection.innerHTML = recommendations.innerHTML;
+        }
+      })
+      .catch(e => {
+        console.error(e);
+      });
+  };
+
+  const productRecommendationsSection = document.querySelector('.product-recommendations');
+  const observer = new IntersectionObserver(handleIntersection, {rootMargin: '0px 0px 200px 0px'});
+
+  observer.observe(productRecommendationsSection);
+{% endjavascript %}
+
+{% schema %}
+  {
+    "name": "Product recommendations",
+    "settings": [],
+    "presets": [
+      {
+        "name": "Auto-Related Products"
+      }
+    ]
+  }
+{% endschema %}

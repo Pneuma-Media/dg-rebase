@@ -1,0 +1,17 @@
+<div class="option-container">
+    <label class="h5">Select Roast</label>
+    <div class="coffee-nav accent">
+        {% for coffee in section.settings.selected_products %}
+            {% assign short_title = coffee.title | split:" " | first %}
+            {% if coffee.handle == product.handle %}
+                <a href="{{ coffee.url }}" class="active faux-radio">{{ short_title }}</a>
+            {% else %}
+                <a href="{{ coffee.url }}" class="faux-radio">{{ short_title }}</a>
+            {% endif %}
+            
+        {% endfor %}
+        
+        {% comment %} <a href="/">Dark</a>
+        <a href="/">Decaf</a> {% endcomment %}
+    </div>
+</div>

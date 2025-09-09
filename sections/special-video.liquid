@@ -1,0 +1,196 @@
+
+
+<div class="special-video">
+
+
+
+
+  <div class="window">
+
+    <video id="the-video" playsinline muted autoplay>
+    </video>
+    
+
+    <div class="intro-text">
+      {{ section.settings.intro_text }}
+    </div>
+
+
+    <div class="circle-spinner">
+      <img src="{{ 'circle-spinner-outer.svg' | asset_url }}">
+      <img src="{{ 'circle-spinner-inner.svg' | asset_url }}">
+    </div>
+
+    <div class="final-atc">
+      <h2>The Pure + Powerful<br>Science of Danger Coffee</h2>
+      <div class="accent">
+        {% render 'icon_mold-free.svg' %}
+        Mold-Free SCA GRADE Beans
+      </div>
+      <div class="red accent">
+        {% render 'icon_remineralized.svg' %}
+        Supercharged with Minerals
+      </div>
+    </div>
+  
+  </div>
+
+</div>
+
+<script type="module">
+(async () => {
+  /** 1. URL of the file in Shopify → Settings → Files */
+  const CDNUri = 'https://cdn.shopify.com/videos/c/o/v/8819cd763d59447492ed0a9ae96fde1a.mp4';
+
+  /** 2. Grab the entire file.  (No Range header = one request) */
+  const res = await fetch(CDNUri, { mode: 'cors' });
+  if (!res.ok) throw new Error(`Download failed: ${res.status}`);
+
+  /** 3. Convert to a Blob.  Safari needs the correct MIME type. */
+  let blob = await res.blob();
+  if (!blob.type || !blob.type.includes('video')) {
+    blob = blob.slice(0, blob.size, 'video/mp4');          // re‑tag
+  }
+
+  /** 4. Drop it on the player. */
+  const localUrl = URL.createObjectURL(blob);
+  const vid      = document.getElementById('the-video');
+  vid.src        = localUrl;
+
+  /** 5. Optional: play once first frame is ready. */
+  vid.addEventListener('loadeddata', () => vid.pause(), { once:true });
+})();
+</script>
+
+<script>
+
+
+  window.scrolltied = new ScrollTide({nomarkers: true});
+  window.container_target = document.querySelector(".special-video")
+  const video = document.getElementById('the-video');
+
+  scrolltied.add(new Scroller({
+      id:"video-play",
+      container:container_target,
+      
+      window_offset: 1,
+      el_start: 0.16, /* 100 / total height in vh */
+      el_end:1,
+      anime: anime({
+          targets: "#the-video",
+          autoplay: false,
+          duration: 10000,
+          easing: 'linear',
+          change: function(anim) {
+            const progress = anim.progress;
+            //console.log(video.currentTime)
+            //console.log(progress * video.duration)
+            if (video.readyState == 4)
+              video.currentTime = progress * video.duration;
+          }
+      }),
+      markers: true,
+  }))
+
+
+
+  //fade intro out
+  scrolltied.add(new Scroller({
+      id:"intro-out",
+      container:container_target,
+      
+      window_offset: 0,
+      el_start: 0,
+      el_end:0.1,
+      anime: anime({
+          targets: ".intro-text",
+          autoplay: false,
+          duration: 100,
+          opacity: 0,
+          translateY: "-120px",
+          easing: 'linear',
+      }),
+      markers: true,
+  }))
+
+
+
+
+  //circle spinner in and out
+  scrolltied.add(new Scroller({
+      id:"circle-spinner",
+      container:container_target,
+      
+      window_offset: 1.0,
+      el_start: 0.45,
+      el_end:0.55,
+      anime: anime({
+          targets: ".circle-spinner",
+          autoplay: false,
+          duration: 100,
+          opacity: 1.0,
+          easing: 'linear',
+      }),
+      markers: true,
+  }))
+  scrolltied.add(new Scroller({
+      id:"circle-spinner-out",
+      container:container_target,
+      window_offset: 1.0,
+      el_start: 0.85,
+      el_end:0.9,
+      anime: anime({
+          targets: ".circle-spinner img",
+          autoplay: false,
+          duration: 100,
+          opacity: 0,
+          easing: 'linear',
+      }),
+      markers: true,
+  }))
+
+
+  scrolltied.add(new Scroller({
+      id:"final-atc-in",
+      container:container_target,
+      window_offset: 1.0,
+      el_start: 0.9,
+      el_end:0.95,
+      anime: anime({
+          targets: ".final-atc",
+          autoplay: false,
+          duration: 100,
+          opacity: 1,
+          easing: 'linear',
+      }),
+      markers: true,
+  }))
+
+    scrolltied.start()
+    scrolltied.update()
+
+
+
+
+
+</script>
+
+
+
+{% schema %}
+{
+  "name": "CNDL - Special Video",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "intro_text",
+      "label": "Intro Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Special Video"
+    }
+  ]
+}
+{% endschema %}

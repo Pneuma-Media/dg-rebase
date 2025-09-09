@@ -1,0 +1,170 @@
+{%- comment -%}
+  BLOG‑MAIN SECTION
+  ================
+
+  • Save as sections/blog-main.liquid
+  • In your blog template JSON (e.g. templates/blog.json), add:
+      { "type": "blog-main", "settings": {} }
+  • The grid auto‑adjusts from one column on mobile to as many as will fit (min 280 px).
+{%- endcomment -%}
+
+<style>
+  /* -------- BLOG GRID -------- */
+  .blog-grid {
+    --card-gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--card-gap);
+    margin: 0;
+    padding-top:60px;
+    list-style: none;
+  }
+
+  /* -------- CARD -------- */
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  }
+
+  .blog-card__image-wrapper {
+    position: relative;
+    padding-top: 56.25%; /* 16:9 */
+    overflow: hidden;
+  }
+  .blog-card__image-wrapper img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .blog-card__content {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem 1.5rem;
+    flex: 1;
+  }
+  .blog-card__meta {
+    font-size: .75rem;
+    color: #666;
+    margin-bottom: .5rem;
+  }
+  .blog-card__title {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    margin: 0 0 .5rem;
+  }
+  .blog-card__excerpt {
+    font-size: .875rem;
+    line-height: 1.6;
+    color: #fff;
+    margin-bottom: auto;
+  }
+  .blog-card__readmore {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .5rem 1rem;
+    border: 1px solid #000;
+    background: var(--color-red);
+    color: #fff;
+    font-size: .875rem;
+    text-align: center;
+    transition: background .2s;
+  }
+  .blog-card__readmore:hover {
+    background: var(--color-dark-red);
+  }
+
+  /* -------- PAGINATION -------- */
+  .blog-pagination {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+  }
+  .blog-pagination__link {
+    padding: .5rem .75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: .875rem;
+    background: #f8f8f8;
+    color: #333;
+    transition: background .2s;
+  }
+  .blog-pagination__link[aria-current="page"],
+  .blog-pagination__link:hover {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+  }
+</style>
+
+{%- paginate blog.articles by 12 -%}
+<ul class="blog-grid container">
+  {%- for article in blog.articles -%}
+    <li class="blog-card">
+      {%- if article.image != blank -%}
+        <a href="{{ article.url }}" class="blog-card__image-wrapper">
+          {{ article.image | image_url: width: 740 | image_tag: loading: 'lazy', widths: '370,500,740', sizes: '280px' }}
+        </a>
+      {%- endif -%}
+
+      <div class="blog-card__content">
+        {% comment %} <p class="blog-card__meta">
+          {{ article.published_at | date: '%b %d, %Y' }}{%- if article.author != blank -%} • {{ article.author }}{%- endif -%}
+        </p> {% endcomment %}
+
+        <h2 class="blog-card__title">
+          <a href="{{ article.url }}">{{ article.title }}</a>
+        </h2>
+
+        {%- if article.excerpt != blank -%}
+          <p class="blog-card__excerpt">
+            {{ article.excerpt | strip_html | truncate: 140 }}
+          </p>
+        {%- endif -%}
+
+        <a href="{{ article.url }}" class="blog-card__readmore button">Read more</a>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>
+
+{%- if paginate.pages > 1 -%}
+  <nav class="blog-pagination" role="navigation">
+    {%- if paginate.previous -%}
+      <a class="blog-pagination__link" href="{{ paginate.previous.url }}#main">Previous</a>
+    {%- endif -%}
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a class="blog-pagination__link" href="{{ part.url }}#main">{{ part.title }}</a>
+      {%- else -%}
+        <span class="blog-pagination__link" aria-current="page">{{ part.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if paginate.next -%}
+      <a class="blog-pagination__link" href="{{ paginate.next.url }}#main">Next</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog main",
+  "settings": [],
+  "presets": [
+    { "name": "Blog main" }
+  ]
+}
+{% endschema %}

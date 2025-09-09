@@ -1,0 +1,12 @@
+
+.block-type-padding {
+  .pt-none { padding-top: 0; }
+  .pt-small { padding-top: 1rem; }
+  .pt-medium { padding-top: 2rem; }
+  .pt-large { padding-top: 4rem; }
+
+  .pb-none { padding-bottom: 0; }
+  .pb-small { padding-bottom: 1rem; }
+  .pb-medium { padding-bottom: 2rem; }
+  .pb-large { padding-bottom: 4rem; }
+}

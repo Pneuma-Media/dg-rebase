@@ -1,0 +1,404 @@
+<div class="product-options">
+  {% assign current_variant = product.selected_or_first_available_variant %}
+  {% assign option_index = 0 %}
+
+  <form method="post" action="/cart/add">
+    <input type="hidden" name="id" id="variant-id" value="{{ current_variant.id }}">
+
+
+    {% for option in product.options_with_values %}
+      <fieldset class="option-group" data-option-index="{{ forloop.index0 }}">
+        <legend class="h5">{{ option.name }}</legend>
+        <div class="option-buttons">
+          {% for value in option.values %}
+            <button
+              type="button"
+              class="option-button light faux-radio {% if forloop.index == 1 %} selected {% endif %}"
+              data-value="{{ value }}"
+            >
+              <span class="accent">{{ value }}</span>
+              {% if value == "310g" or value == "775g" %}
+                <span class="servings">({% render 'servings-translation', size: value %} servings)</span>
+              {% endif %}
+            </button>
+          {% endfor %}
+
+        </div>
+      </fieldset>
+      {% assign option_index = option_index | plus: 1 %}
+
+
+
+    {% endfor %}
+  
+    <legend class="h5">Quantity</legend>
+    <select id="qty">
+      {% for i in (1..30) %}
+        <option value="{{ i }}">{{ i }}</option>
+      {% endfor %}
+    </select>
+
+    <br><br><br>
+
+  </form>
+</div>
+
+
+<style>
+  select#qty {
+    background: url("{{  'down-chevron-dark.svg' | asset_url }}") no-repeat right 1rem center, white;
+    -webkit-appearance:none;
+  }
+</style>
+
+
+<script>
+  window.selected_variant = {{  product.first_available_variant | json }}
+
+  const productData = {{ product | json }};
+  const form = document.getElementById('product-form');
+  const variantInput = document.getElementById('variant-id');
+  const selectedOptions = Array(productData.options.length).fill(null);
+
+  document.querySelectorAll('.option-button').forEach(button => {
+    button.addEventListener('click', (e) => {
+      const fieldset = button.closest('.option-group');
+      const index = parseInt(fieldset.dataset.optionIndex);
+      const value = button.dataset.value;
+      // Update selected value
+      selectedOptions[index] = value;
+
+      // Deselect others in group
+      fieldset.querySelectorAll('.option-button').forEach(b => b.classList.remove('selected'));
+      button.classList.add('selected');
+
+      // Find matching variant
+      const matchingVariant = productData.variants.find(v => {
+        return v.options.every((opt, i) => selectedOptions[i] === opt);
+      });
+
+      if (matchingVariant) {
+        variantInput.value = matchingVariant.id;
+        selected_variant = matchingVariant
+        update_prices(matchingVariant)
+        
+      }
+
+    });
+  });
+
+  function update_prices(matchingVariant){
+    if (!matchingVariant)
+      matchingVariant = window.selected_variant
+
+    var qty = parseInt($("#qty").val())
+    var regular_price = matchingVariant.price * qty
+
+
+    var multiplier = parseFloat((1 - (window.sub_discount/100.0)))
+
+    console.log(regular_price)
+    console.log(multiplier)
+     console.log(qty)
+
+    var subscription_price = regular_price * multiplier;
+
+    console.log("Final sub:" + subscription_price)
+
+    $(".price .subscribe.normal").html((subscription_price/100).toFixed(2))
+    $(".price .subscribe.strike").html((regular_price/100).toFixed(2))
+
+    $(".price .normal.one-time").html((regular_price/100).toFixed(2))
+    
+    $(".cart-js-trigger").attr("data-variant-id", matchingVariant.id)
+  }
+</script>
+
+
+{% comment %} 
+
+{% for product_option in product.options_with_values %}
+
+
+  <div class="option-type active option-{{product_option.name | downcase }}" data-option-name="{{product_option.name | downcase}}">
+
+    <select reveal data-delay="100" name="{{product_option.name | downcase}}">
+      <option disabled>{{product_option.name}}</option>
+      {% for option in product_option.values %}
+        {% if forloop.first == true %}
+          <option class="option-button active" selected value="{{option | downcase}}" data-option="{{option | handleize}}">{{option}}</option>
+        {% else %}
+          <option class="option-button" value="{{option | downcase}}" data-option="{{option | downcase | handleize}}">{{option}}</option>
+        {% endif %}
+      {% endfor %}
+    </select>
+
+
+  </div>
+
+
+{% endfor %}
+
+
+
+<select {% if forloop.index0 == 0 %} class="active" {% endif %}>
+  <option value="" disabled>Select a Schedule</option>
+
+
+  {% for group in product.selling_plan_groups %}
+    {% if group.app_id != "4836205" or group.name != "Subscribe & Save 10%" %} {% continue %} {% endif %}
+    
+
+    {% for plan in group.selling_plans %}
+      {% assign is_default = false %}
+      {% if plan.name contains "every 4 weeks" %}
+        {% assign is_default = true %}
+      {% endif %}
+
+      <option value="{{ plan.id }}" {% if is_default %} selected {% endif %}>{{plan.name}} {% if is_default %}(Recommended){% endif %}</option>
+    {% endfor %}
+  {% endfor %}
+
+</select>
+
+
+
+<select id="product-select" name="id" style="display:none;">
+  {% for variant in product.variants %}
+    <option value="{{variant.id}}" data-sku="{{variant.sku}}" data-price="{% render 'pretty-price', price: variant.price %}" data-policy="{{variant.inventory_policy}}" data-option-1="{{variant.option1}}" data-option-2="{{variant.option2}}" data-option-3="{{variant.option3}}" data-id="{{variant.id}}" data-stock="{{variant.inventory_quantity}}">{{variant.title}}</option>
+  {% endfor %}
+</select>
+
+
+
+
+<script>
+
+  var product = {{product | json}}
+
+
+  {%- assign wcp_prd_var = product -%}
+  {% if customer.tags contains 'wholesale' %}
+    product = {%- render 'wcp_product_json' with wcp_prd_var -%}
+  {% endif %}
+
+
+
+  $(function(){
+    do_qty_check()
+
+    var variant_id = toolkit.get_query_variable("variant")
+    if (variant_id != "" && variant_id != null){
+      do_deeplink()
+    }
+    else {
+      do_variant_check()
+    }
+  })
+
+
+  function do_deeplink(){
+    var variant_id = toolkit.get_query_variable("variant")
+    select_variant(variant_id)
+  }
+
+
+  function select_variant(variant_id){
+
+    // //first find out which variant we have to select
+    // var selected = ["","",""]
+    // $(".option-type option:selected").each(function(i,e){
+    //   var this_option_value = $(this).attr("data-value")
+    //   selected[i] = this_option_value
+    // })
+    // console.log("Selected: " + selected)
+
+    //var props = `[data-option-1='${selected[0]}'][data-option-2='${selected[1]}'][data-option-3='${selected[2]}']`
+
+    $("#product-select").find(`option[value=${variant_id}]`).prop('selected', true)
+
+    var this_qty = $("#product-select").find("option:selected").attr("data-stock")
+    toolkit.set_query_variable("variant",variant_id)
+
+    var this_price = $("#product-select").find("option:selected").attr("data-price")
+
+
+    var found_variant = false
+    for (var variant of product.variants){
+      if (variant.id == parseInt(variant_id)){
+        found_variant = variant
+        break;
+      }
+    }
+
+
+    //console.log(found_variant.featured_image);
+    if (found_variant.featured_image){
+      $(".zoomDiv img").attr("src", found_variant.featured_image.src);
+    }
+    $(".button.atc").attr("data-variant-id",found_variant.id)
+
+    if (!found_variant.available){
+        $(".button.atc").removeClass("active").html("Sold Out")
+        $(".bis-popup").show()
+    }
+    else {
+      $(".button.atc").addClass("active").html("Add to Cart")
+      $(".bis-popup").hide()
+    }
+
+    //upate the price
+    $(".variant-price").html("$" + (variant.price/100.0).toFixed(2) );
+    $(".product-price").html("$" + (variant.price/100.0).toFixed(2) );
+
+
+
+    //update the dropdowns
+    $(".product-options .option-type").each(function(i,e){
+
+      var option_name = $(this).attr("name")
+
+
+      if (i == 0){
+        var slugged = slugify(found_variant.option1)
+      }
+
+      if (i == 1){
+        var slugged = slugify(found_variant.option2)
+      }
+
+      if (i == 2){
+        var slugged = slugify(found_variant.option3)
+      }
+
+      var selector = `option[data-option='${slugged}']`
+      console.log(selector)
+      $(this).find(selector).prop("selected",true)
+      $(this).find(selector).prop("selected",true)
+
+      // console.log(option_name + ":" + $(e).val())
+      // console.log(e.val())
+      // var this_option_value = $(this).attr("data-value")
+      // selected[i] = this_option_value
+    })
+
+
+
+  }
+
+
+
+  $(".option-type .sizeBox").click(function(){
+
+    var parent = $(this).closest(".option-type")
+
+
+    $(this).parent().find(".sizeBox.active").removeClass("active")
+    $(".option-type.active").removeClass("active")
+    $(this).parent().find(".option-button.active").removeClass("active")
+    $(this).addClass("active")
+    $(parent).addClass("active")
+    $(this).find('.option-button').addClass("active")
+
+
+   	do_variant_check()
+
+
+  })
+
+
+  $(".option-type select").change(function(){
+    var parent = $(this).closest(".option-type")
+    $(parent).addClass("active")
+    do_variant_check()
+  })
+
+
+  function do_variant_check(){
+
+    var total_selected = $(".option-type.active").length
+
+
+    //if the user has selected one of each option, finally
+    //show the "add to cart" button"
+    if (total_selected == product.options.length){
+
+
+      //loop through the selected variants and select the right one from product.variants
+      for (variant of product.variants){
+
+
+        //find it
+        if (variant.option3 && $(".option-type[data-option-name='"+product.options[2].toLowerCase()+"']") ){
+          	var selected_option_3 = $(".option-type[data-option-name='"+product.options[2].toLowerCase()+"']").find("select").val().toLowerCase()
+        }
+
+        if (variant.option2 && $(".option-type[data-option-name='"+product.options[1].toLowerCase()+"']") ){
+        	var selected_option_2 = $(".option-type[data-option-name='"+product.options[1].toLowerCase()+"']").find("select").val().toLowerCase()
+        }
+
+
+        if (variant.option1 && $(".option-type[data-option-name='"+product.options[0].toLowerCase()+"']") ){
+        	var selected_option_1 = $(".option-type[data-option-name='"+product.options[0].toLowerCase()+"']").find("select").val().toLowerCase()
+        }
+
+
+        var found_variant = false
+        if (
+          	(!variant.option3 || variant.option3.toLowerCase() == selected_option_3) &&
+            (!variant.option2 || variant.option2.toLowerCase() == selected_option_2) &&
+            (!variant.option1 || variant.option1.toLowerCase() == selected_option_1)
+        )
+        {
+        	found_variant = variant
+        }
+
+
+        //select the variant
+        if (found_variant){
+
+            select_variant(variant.id)
+
+        }
+
+
+
+      }
+
+
+
+
+    }
+
+    else {
+    	do_qty_check()
+    }
+
+
+  }
+
+
+  function do_qty_check(){
+
+    var total_selected = $(".option-button.active").length
+    if (total_selected == 0) return
+
+
+    for (var variant of product.variants){
+      if (!variant.available){
+      	console.log("wasn't available")
+      }
+    }
+
+  }
+
+
+  const slugify = str =>
+  str
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/[\s_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+</script> {% endcomment %}
