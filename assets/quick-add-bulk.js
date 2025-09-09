@@ -102,14 +102,6 @@ if (!customElements.get('quick-add-bulk')) {
               reject(e);
             });
         });
-        fetch("/cart.js")
-          .then(response => response.json())
-          .then(cart => {
-            const countEl = document.getElementById("cart-count");
-            if (countEl) {
-              countEl.textContent = cart.item_count; // sirf number update
-            }
-          });
       }
 
       getSectionsUrl() {

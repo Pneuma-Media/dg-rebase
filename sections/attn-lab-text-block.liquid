@@ -1,0 +1,53 @@
+<div class="block-type-text" id="{{ section.id }}">
+
+  <section watch-visibility class="container container-size-{{ section.settings.container_size }} text-align-{{ section.settings.text_align }}">
+    {{ section.settings.the_text }}
+  </section>
+
+  
+
+</div>
+
+
+
+{% schema %}
+{
+  "name": "CNDL - Text",
+  "tag": "section",
+  "class": "text-block",
+  "settings": [
+    {
+      "type":"richtext",
+      "id":"the_text",
+      "label":"Main text"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "label": "Container Size",
+      "options": [
+        { "value": "full", "label": "Full" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "small", "label": "Narrow" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text Align",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Text"
+    }
+  ],
+  "blocks": []
+}
+{% endschema %}

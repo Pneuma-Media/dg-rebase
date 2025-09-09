@@ -23,11 +23,11 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css">
 
-    <script src="{{'rivets.js' | asset_url }}" defer="defer"></script>
+    <script src="{{'rivets.js' | asset_url }}"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/shopify-cartjs/1.1.0/cart.min.js"></script>
     <script>$(function(){CartJS.init({{ cart | json }});})</script>
 
-    <script src="{{'scrollreveal.js' | asset_url }}" defer="defer"></script>
+    <script src="{{'scrollreveal.js' | asset_url }}"></script>
     <style>*[reveal] {visibility:hidden;}</style>
 
 
@@ -35,7 +35,7 @@
 
     
     <script src="{{'theme.js' | asset_url }}"></script>
-    <script src="{{'scroll-ties.js' | asset_url }}" defer="defer"></script>
+    <script src="{{'scroll-ties.js' | asset_url }}"></script>
 
     {{ content_for_header }}
 
@@ -49,53 +49,17 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "rnhvuoo3cq");
 </script>
-{% comment %} <a href="/cart" class="h5 cart-count">
-  Cart (<span id="cart-count">{{ cart.item_count }}</span>)
-</a>  {% endcomment %}
 
-  {% include "omega_twitter_multi_pixel" %}
-
-<script>
-document.addEventListener("click", (e) => {
-  if (e.target.matches("form[action^='/cart/add'] [type=submit], .cart-js-trigger")) {
-    e.preventDefault();
-
-    const form = e.target.closest("form");
-    const formData = new FormData(form);
-
-    fetch("/cart/add.js", {
-      method: "POST",
-      body: formData
-    })
-    .then(res => res.json())
-    .then(() => fetch("/cart.js"))
-    .then(res => res.json())
-    .then(cart => {
-      // Agar ek hi element hai (class unique hai)
-      const countEl = document.querySelector(".cart-count");
-      if (countEl) {
-        countEl.textContent = cart.item_count; 
-      }
-
-      // Agar multiple jagah cart count show karna hai (header + drawer etc.)
-      document.querySelectorAll(".cart-count").forEach(el => {
-        el.textContent = cart.item_count;
-      });
-    })
-    .catch(err => console.error("Cart update error:", err));
-  }
-});
-</script>
-
-
-
-</head>
+  {% include "omega_twitter_multi_pixel" %}</head>
             
 
   <body>
 
 
 
+   {% if page.handle contains 'coffee-new-fb' %}
+     {{ 'attn-lab-coffee-new-fb.css' | asset_url | stylesheet_tag }}
+  {% endif %}
 
   {% if page.metafields.global.is_attn_labs.value %}
       {% section 'attn-lab-announcement' %}
@@ -131,6 +95,7 @@ document.addEventListener("click", (e) => {
     .sc-builder > div {
       gap: 30px !important;
     }
+    
     .sc-builder > h1 {
       display: none !important;
       padding: 0 !important;

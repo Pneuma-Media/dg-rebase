@@ -74,7 +74,7 @@
   }
   & .image {
     position:relative;
-    aspect-ratio: 0.96/1;
+    aspect-ratio: 0.9/1;
     border:1px solid var(--color-white);
     border-radius:12px;
     background-position: 50% 0%;
@@ -83,7 +83,7 @@
 
     & button {
       position:absolute;
-      bottom:7px;
+      bottom:20px;
       width:calc(100% - 40px);
       right:0;
       left:0;
@@ -110,7 +110,7 @@
     max-width:800px;
   }
   & h1 {
-    margin-bottom:0;
+    margin-bottom:20px;
   }
 }
 

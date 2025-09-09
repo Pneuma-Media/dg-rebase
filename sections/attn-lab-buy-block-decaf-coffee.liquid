@@ -1,4 +1,16 @@
 <style>
+.slider-galeria-thumbs {
+    float: left;
+    width: 16%;
+    margin-right: 2%;
+    height:100% !important;
+}
+
+.slider-galeria-thumbs .slick-list.draggable {
+    height: 100% !important;
+}
+
+
 #shopify-section-{{ section.id }}.spaced-section{
   padding-top:32px;
 }
@@ -633,7 +645,7 @@
                       <div class="atc-btn-wrapper">
                       {% if section.settings.show_addToCart_button %}
                         <button id="addToCartBtn">
-                        <img src="https://cdn-3.convertexperiments.com/uf/10022604/10021410/1677802541icons8-lock-30+%281%29.png" alt="Lock icon representing secure checkout for Danger Coffee online store" style="vertical-align: middle; margin-bottom: 5px; margin-left: 10px; width: 20px; height: 20px;">
+                        <img src="https://cdn-3.convertexperiments.com/uf/10022604/10021410/1677802541icons8-lock-30+%281%29.png" style="vertical-align: middle; margin-bottom: 5px; margin-left: 10px; width: 20px; height: 20px;">
                         Add to Cart <span class="atc-btn--total_price">($26.06)</span></button>
                         {% comment %} <button
                           form="{{product_form_id}}"

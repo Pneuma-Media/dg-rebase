@@ -66,9 +66,7 @@ button#addToCartBtn img {
     display: inline-block;
 }
 
-section#subs-product .slick-list.draggable {
-   height:100% !important;
-}
+
 
 span.atc-btn--total_price {
     font-size: 20px;

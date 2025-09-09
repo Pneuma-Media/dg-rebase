@@ -87,7 +87,8 @@
       & .left, & .right {
         width:100%;
         & .chonk {
-          font-size:18vw!important;
+          font-size: 12vw !important;
+          padding: 20px 20px 30px;
         }
       }
       & .right {

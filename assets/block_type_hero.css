@@ -166,13 +166,23 @@
 
 @media all and (max-width:767px){
   .home_page_banner.block_type_hero .text .chonk {
-    font-size: 30px!important;
+    font-size: 36px !important;
+    line-height: 40px !important;
   }
 
   .home_page_banner.block_type_hero .text .p {
       font-size: 16px!important;
       line-height: 18px !important;
       margin-bottom: 40px;
+  }
+  .home_page_banner.block_type_hero .button {
+    padding: 12px;
+    font-size: 11px;
+  }
+  /*  */
+  footer nav p.mnaco {
+    font-size: 20px !important;
+    line-height: 36px !important;
   }
 
 }

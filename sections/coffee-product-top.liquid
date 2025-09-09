@@ -6,8 +6,8 @@
 
   
 
-    <div class="product-intro test mobile-only">
-      <h1 class="h2" data-delay="100">{{product.title}}</h1>
+    <div class="product-intro mobile-only">
+      <h1 data-delay="100">{{product.title}}</h1>
 
       <div class="top-meta">
         {% comment %} <h2 class="p xl">{{ product.type }}</h2> {% endcomment %}
@@ -70,7 +70,7 @@
 
       </div>
 
-      <div class="text desktop-only">
+      <div class="text">
         <div data-delay="100" class="pad text">
           {{product.description}}
         </div>
@@ -86,27 +86,40 @@
 
         {% render 'product-options' %}
 
-        
-      <div class="product-atc">
-        <button data-delay="100" class="button atc atc-trigger cart-js-trigger" data-variant-id="{{ product.first_available_variant.id }}">Add To Cart</button>
-      </div>
-      
         {% render 'product-subscription-options' %}
 
 
       </div>
 
-      <div class="text mobile-only">
-        <div data-delay="100" class="pad text">
-          {{product.description}}
-        </div>
+          
+      <div class="product-atc">
+        <button data-delay="100" class="button atc atc-trigger cart-js-trigger" data-variant-id="{{ product.first_available_variant.id }}">Add To Cart</button>
       </div>
+<div class="product-price price h3" style="margin-top:12px;">
+  <p style="display:flex;font-size:28px;">
+    {% assign v = product.selected_or_first_available_variant %}
+    {% comment %}
+      If you use a metafield override, set your real namespace/key below.
+      Example: v.metafields.custom.price_override (variant-level)
+               product.metafields.custom.price_override (product-level fallback)
+    {% endcomment %}
+    {% assign price_override = v.metafields.custom.price_override | default: product.metafields.custom.price_override %}
+
+    {% if price_override %}
+      <span class="normal one-time" style="color:white">
+        {{ price_override | money }}
+      </span>
+    {% else %}
+      <span class="normal one-time" style="color:white">
+        {{ v.price | money }}
+      </span>
+    {% endif %}
+  </p>
+</div>
 
 
-      <div class="pdp_accordin">
-        {% render 'product-accordion' %}
-      </div>
-      
+
+      {% render 'product-accordion' %}
     </div> <!-- end product form -->
 
     

@@ -1,1 +1,302 @@
-{"sections":{"hero":{"type":"hero","settings":{"classname":"home_page_banner","theme":"black","title":"The magic is in the minerals.","title_size":7,"mobile_title_size":10,"subtitle":"Feel the difference of a mold-free coffee that does more than just wake you up.","main_text":"","main_text_mobile":"","btn_label":"Shop Best Sellers","btn_link":"shopify:\/\/collections\/best-selling-collection","background_image":"shopify:\/\/shop_images\/Hero_Image.webp","bg_position":"cover","background_video":"","bottom_stats":true,"show_dave":false}},"product_slideshow_PEUTAy":{"type":"product-slideshow","settings":{"classname":"mobile_reverse","collection":"homepage-featured-collection","section_title":"Upgrade Your Coffee.","section_paragraph":"With each delicious sip, Danger’s patent-pending formula remineralizes your body with more than 50 trace minerals, nutrients, and electrolytes that rehydrate, replenish, and reenergize you."}},"double_text_f7c7Bt":{"type":"double-text","custom_css":[".split .left h2 {font-size: 64px;}"],"name":"CNDL - Double Text","settings":{"richtext_1":"<h3>MORE THAN JUST COFFEE.<\/h3><h2><br\/>IT'S YOUR DAILY DOSE OF MINERALS. <\/h2><p><br\/>Minerals matter. And most people need more of them. \u2028Supporting your focus, energy, nutrient absorption, and hydration is as simple as drinking the right coffee.<\/p>","richtext_2":"<h5>Each Bag Contains<\/h5><h2><br\/>255MG FULVIC<\/h2><ul><li>Aids Nutrient Absorption<\/li><li>Supports Immune Health <\/li><li>Sustains Energy Levels <\/li><\/ul><h2><br\/>1035MG HUMIC<\/h2><ul><li>Gut Health & Detoxification<\/li><li>Improves Hydration<\/li><li>Assists Cell Renewal<\/li><\/ul><p><br\/>Based on a 310G bag.<\/p>","background_image":"shopify:\/\/shop_images\/Rectangle_6177.jpg"}},"half_slider_zkA7ED":{"type":"half-slider","blocks":{"slide_dhFedh":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/Farm_Direct_Icon_153b34df-b6cc-4c9f-9077-86d19ff192e6.svg","title":"Farm Direct","the_text":"<p>Great coffee starts at the source. Danger Coffee’s single origin, SCA grade beans come from small estate farms using regenerative practices, creating coffee that’s better for people and the planet.<\/p>","button_text":"Learn More","button_link":"shopify:\/\/pages\/impact"}},"slide_cXgU9a":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/mold_free_icon_a0fcabcf-cbe6-4fe6-8894-b806b5e822ce.svg","title":"MOLD-FREE","the_text":"<p>Most coffee is loaded with mold toxins that drain your energy and cause brain fog. Danger Coffee is lab tested and 100% mold-free, delivering clean energy and zero crash.<\/p>","button_text":"LEARN MORE","button_link":"shopify:\/\/pages\/science"}},"slide_URkNF7":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/remineralized_icon_42949162-71b0-4bfa-bc7e-f47e1acd3df7.svg","title":"REMINERALIZED™","the_text":"<p>Regular coffee depletes your body. Danger Coffee restores it. Packed with 50+ trace minerals and electrolytes, every sip rehydrates, replenishes, and powers up your body’s natural energy.<\/p>","button_text":"LEARN MORE","button_link":"shopify:\/\/pages\/science"}}},"block_order":["slide_dhFedh","slide_cXgU9a","slide_URkNF7"],"settings":{"title":"The Danger Difference","subtitle":"From the farm to each delicious sip, Danger Coffee is designed to fuel your body, not deplete it.","image":"shopify:\/\/shop_images\/Danger_Diff.webp"}},"logo_grid_t69jWX":{"type":"logo-grid","blocks":{"logo_Nbftgc":{"type":"logo","settings":{"image":"shopify:\/\/shop_images\/on_purpose.png","link":""}},"logo_zGUbEq":{"type":"logo","settings":{"image":"shopify:\/\/shop_images\/ultimate-human.webp","link":""}},"logo_6wNFTp":{"type":"logo","settings":{"image":"shopify:\/\/shop_images\/Rectangle_6188.png","link":""}},"logo_xyTQFY":{"type":"logo","settings":{"image":"shopify:\/\/shop_images\/Rectangle_6192.png","link":""}},"logo_QazXmW":{"type":"logo","settings":{"image":"shopify:\/\/shop_images\/Rectangle_6191.png","link":""}},"logo_nWxeen":{"type":"logo","settings":{"image":"shopify:\/\/shop_images\/Rectangle_6189.png","link":""}}},"block_order":["logo_Nbftgc","logo_zGUbEq","logo_6wNFTp","logo_xyTQFY","logo_QazXmW","logo_nWxeen"],"settings":{"title":"As Seen On"}},"testimonials_yeiiQN":{"type":"testimonials","blocks":{"text_testimonial_QJYMeG":{"type":"text_testimonial","settings":{"testimonial_name":"Danielle Z","is_verified":true,"title":"There's no going back","testimonial_quote":"I absolutely love this coffee. I live for coffee and since I have switched to Danger Coffee, my insides like me more and I have more energy."}},"text_testimonial_TFKGpx":{"type":"text_testimonial","settings":{"testimonial_name":"Melissa G","is_verified":true,"title":"Mornings just got upgraded","testimonial_quote":"I've never felt so good just from drinking coffee. It tastes great and gives me a clean boost of energy and focus without the jitters."}},"text_testimonial_7a94VP":{"type":"text_testimonial","settings":{"testimonial_name":"Mark B","is_verified":true,"title":"So good, its a power move","testimonial_quote":"I used to feel awful after drinking coffee. Neither my husband, nor myself feel any jitteriness or stomach issues with Danger Coffee."}},"text_testimonial_BXKjXw":{"type":"text_testimonial","settings":{"testimonial_name":"Mark B","is_verified":true,"title":"Brew like you mean it","testimonial_quote":"I love this Coffee! I love that I’m drinking something that is healthy, good for me and free of mold and toxins–and it’s delicious."}},"text_testimonial_F7LXtW":{"type":"text_testimonial","settings":{"testimonial_name":"Joyce A","is_verified":true,"title":"One sip closer to greatness","testimonial_quote":"This coffee is delicious and makes me feel like a superhero! There is no acidic taste which is really nice. Will drink this forever."}},"image_testimonial_yDiWXe":{"type":"image_testimonial","disabled":true,"settings":{"testimonial_image":"shopify:\/\/shop_images\/Rectangle_6006.webp","testimonial_name":"GARY BREKA","testimonial_quote":"“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.”"}},"video_testimonial_HHdyAB":{"type":"video_testimonial","disabled":true,"settings":{"testimonial_video_url":"https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/89e2c602eb1f41349e743c0e34c77bde.mp4","testimonial_name":"I Was Done With Coffee… Then I Tried Danger.","testimonial_quote":"Danger Coffee flipped the script—clean, mold-free, mineral-rich coffee that rehydrates, replenishes, and reenergizes without the crash."}},"image_testimonial_c68ydJ":{"type":"image_testimonial","disabled":true,"settings":{"testimonial_image":"shopify:\/\/shop_images\/Rectangle_6004.webp","testimonial_name":"Joe Rogan","testimonial_quote":"“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.”"}}},"block_order":["text_testimonial_QJYMeG","text_testimonial_TFKGpx","text_testimonial_7a94VP","text_testimonial_BXKjXw","text_testimonial_F7LXtW","image_testimonial_yDiWXe","video_testimonial_HHdyAB","image_testimonial_c68ydJ"],"settings":{"section_title":"This will ruin other coffee for you.","title_size":9}},"subscribe_quick_agUatt":{"type":"subscribe-quick","blocks":{"product_AbXXpR":{"type":"product","settings":{"product":"whole-bean-coffee"}},"product_aKDBYA":{"type":"product","settings":{"product":"whole-bean-dark-roast-coffee"}}},"block_order":["product_AbXXpR","product_aKDBYA"],"name":"Quick Subscribe","settings":{"image":"shopify:\/\/shop_images\/unnamed_12.jpg","title":"Never.\nRun. Out.","subtitle":"Select from Danger's best-sellers or build a subscription that fuels your routine.","checkbox-stats":"Save 10% on every order\nFree shipping on 3 or more bags\nPause, change or cancel anytime","text":"<p>Looking for something else? <a href=\"\/pages\/subscribe\" title=\"Subscribe\">Build your own subscription box.<\/a><\/p>","accent_image":"shopify:\/\/shop_images\/uuid-a02160b8-d165-479d-b51e-3f967ce8372d.svg"}},"hero_zHpedW":{"type":"hero","settings":{"classname":"","theme":"white","title":"Who knows what you might do?","title_size":8,"mobile_title_size":16,"subtitle":"","main_text":"<p>Your morning brew is doing more harm than good. After years of battling mineral loss and toxic mold exposure, I needed coffee that helped my body instead of depleting it. What if you could ditch the upset stomach, brain fog, and crash—and replace it with clean coffee that supports detox, hydration, energy, and focus? <br\/><br\/>That’s why I created Danger Coffee—a delicious, premium coffee and mineral supplement all in one. And of course, it’s mold-free. It’s coffee that makes your body and mind feel so good...who knows what you might do?<\/p>","main_text_mobile":"<p>What if you could ditch the upset stomach, brain fog, and crash—and replace it with clean coffee that supports detox, hydration, energy, and focus? That's why I created Danger Coffee.<\/p>","btn_label":"Dave's Story","btn_link":"shopify:\/\/pages\/story","background_image":"shopify:\/\/shop_images\/Dave.webp","bg_position":"contain","background_video":"","bottom_stats":false,"show_dave":true}},"pagefly-home":{"type":"pagefly-home","disabled":true,"settings":{}}},"order":["hero","product_slideshow_PEUTAy","double_text_f7c7Bt","half_slider_zkA7ED","logo_grid_t69jWX","testimonials_yeiiQN","subscribe_quick_agUatt","hero_zHpedW","pagefly-home"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "theme": "black",
+        "title": "The magic is in the minerals.",
+        "title_size": 9,
+        "mobile_title_size": 18,
+        "subtitle": "Feel the difference of a mold-free coffee that does more than just wake you up.",
+        "main_text": "",
+        "main_text_mobile": "",
+        "btn_label": "Shop Best Sellers",
+        "btn_link": "shopify://collections/best-selling-collection",
+        "background_image": "shopify://shop_images/Hero_Image.webp",
+        "bg_position": "contain",
+        "background_video": "",
+        "bottom_stats": true,
+        "show_dave": false
+      }
+    },
+    "product_slideshow_PEUTAy": {
+      "type": "product-slideshow",
+      "settings": {
+        "collection": "homepage-featured-collection",
+        "section_title": "Upgrade Your Coffee.",
+        "section_paragraph": "With each delicious sip, Danger’s patent-pending formula remineralizes your body with more than 50 trace minerals, nutrients, and electrolytes that rehydrate, replenish, and reenergize you."
+      }
+    },
+    "double_text_f7c7Bt": {
+      "type": "double-text",
+      "name": "CNDL - Double Text",
+      "settings": {
+        "richtext_1": "<h3>MORE THAN JUST COFFEE.</h3><h1><br/>IT'S YOUR DAILY DOSE OF MINERALS. </h1><h1></h1><p><br/>Minerals matter. And most people need more of them. Supporting your focus, energy, nutrient absorption, and hydration is as simple as drinking the right coffee.</p>",
+        "richtext_2": "<h5>Each Bag Contains</h5><h2><br/>255MG FULVIC</h2><ul><li>Aids Nutrient Absorption</li><li>Supports Immune Health </li><li>Sustains Energy Levels </li></ul><h2><br/>1035MG HUMIC</h2><ul><li>Gut Health & Detoxification</li><li>Improves Hydration</li><li>Assists Cell Renewal</li></ul><p><br/>Based on a 310G bag.</p>",
+        "background_image": "shopify://shop_images/Rectangle_6177.jpg"
+      }
+    },
+    "half_slider_zkA7ED": {
+      "type": "half-slider",
+      "blocks": {
+        "slide_dhFedh": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Farm_Direct_Icon_153b34df-b6cc-4c9f-9077-86d19ff192e6.svg",
+            "title": "Farm Direct",
+            "the_text": "<p>Great coffee starts at the source. Danger Coffee’s single origin, SCA grade beans come from small estate farms using regenerative practices, creating coffee that’s better for people and the planet.</p>",
+            "button_text": "Learn More",
+            "button_link": "shopify://pages/impact"
+          }
+        },
+        "slide_cXgU9a": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/mold_free_icon_a0fcabcf-cbe6-4fe6-8894-b806b5e822ce.svg",
+            "title": "MOLD-FREE",
+            "the_text": "<p>Most coffee is loaded with mold toxins that drain your energy and cause brain fog. Danger Coffee is lab tested and 100% mold-free, delivering clean energy and zero crash.</p>",
+            "button_text": "LEARN MORE",
+            "button_link": "shopify://pages/science"
+          }
+        },
+        "slide_URkNF7": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/remineralized_icon_42949162-71b0-4bfa-bc7e-f47e1acd3df7.svg",
+            "title": "REMINERALIZED™",
+            "the_text": "<p>Regular coffee depletes your body. Danger Coffee restores it. Packed with 50+ trace minerals and electrolytes, every sip rehydrates, replenishes, and powers up your body’s natural energy.</p>",
+            "button_text": "LEARN MORE",
+            "button_link": "shopify://pages/science"
+          }
+        }
+      },
+      "block_order": [
+        "slide_dhFedh",
+        "slide_cXgU9a",
+        "slide_URkNF7"
+      ],
+      "settings": {
+        "title": "The Danger Difference",
+        "subtitle": "From the farm to each delicious sip, Danger Coffee is designed to fuel your body, not deplete it.",
+        "image": "shopify://shop_images/Danger_Diff.webp"
+      }
+    },
+    "logo_grid_t69jWX": {
+      "type": "logo-grid",
+      "blocks": {
+        "logo_Nbftgc": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/on_purpose.png",
+            "link": ""
+          }
+        },
+        "logo_zGUbEq": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/ultimate-human.webp",
+            "link": ""
+          }
+        },
+        "logo_6wNFTp": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_6188.png",
+            "link": ""
+          }
+        },
+        "logo_xyTQFY": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_6192.png",
+            "link": ""
+          }
+        },
+        "logo_QazXmW": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_6191.png",
+            "link": ""
+          }
+        },
+        "logo_nWxeen": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_6189.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_Nbftgc",
+        "logo_zGUbEq",
+        "logo_6wNFTp",
+        "logo_xyTQFY",
+        "logo_QazXmW",
+        "logo_nWxeen"
+      ],
+      "settings": {
+        "title": "As Seen On"
+      }
+    },
+    "testimonials_yeiiQN": {
+      "type": "testimonials",
+      "blocks": {
+        "text_testimonial_QJYMeG": {
+          "type": "text_testimonial",
+          "settings": {
+            "testimonial_name": "Danielle Z",
+            "is_verified": true,
+            "title": "There's no going back",
+            "testimonial_quote": "I absolutely love this coffee. I live for coffee and since I have switched to Danger Coffee, my insides like me more and I have more energy."
+          }
+        },
+        "text_testimonial_TFKGpx": {
+          "type": "text_testimonial",
+          "settings": {
+            "testimonial_name": "Melissa G",
+            "is_verified": true,
+            "title": "Mornings just got upgraded",
+            "testimonial_quote": "I've never felt so good just from drinking coffee. It tastes great and gives me a clean boost of energy and focus without the jitters."
+          }
+        },
+        "text_testimonial_7a94VP": {
+          "type": "text_testimonial",
+          "settings": {
+            "testimonial_name": "Mark B",
+            "is_verified": true,
+            "title": "So good, its a power move",
+            "testimonial_quote": "I used to feel awful after drinking coffee. Neither my husband, nor myself feel any jitteriness or stomach issues with Danger Coffee."
+          }
+        },
+        "text_testimonial_BXKjXw": {
+          "type": "text_testimonial",
+          "settings": {
+            "testimonial_name": "Mark B",
+            "is_verified": true,
+            "title": "Brew like you mean it",
+            "testimonial_quote": "I love this Coffee! I love that I’m drinking something that is healthy, good for me and free of mold and toxins–and it’s delicious."
+          }
+        },
+        "text_testimonial_F7LXtW": {
+          "type": "text_testimonial",
+          "settings": {
+            "testimonial_name": "Joyce A",
+            "is_verified": true,
+            "title": "One sip closer to greatness",
+            "testimonial_quote": "This coffee is delicious and makes me feel like a superhero! There is no acidic taste which is really nice. Will drink this forever."
+          }
+        },
+        "image_testimonial_yDiWXe": {
+          "type": "image_testimonial",
+          "disabled": true,
+          "settings": {
+            "testimonial_image": "shopify://shop_images/Rectangle_6006.webp",
+            "testimonial_name": "GARY BREKA",
+            "testimonial_quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.”"
+          }
+        },
+        "video_testimonial_HHdyAB": {
+          "type": "video_testimonial",
+          "disabled": true,
+          "settings": {
+            "testimonial_video_url": "https://cdn.shopify.com/videos/c/o/v/89e2c602eb1f41349e743c0e34c77bde.mp4",
+            "testimonial_name": "I Was Done With Coffee… Then I Tried Danger.",
+            "testimonial_quote": "Danger Coffee flipped the script—clean, mold-free, mineral-rich coffee that rehydrates, replenishes, and reenergizes without the crash."
+          }
+        },
+        "image_testimonial_c68ydJ": {
+          "type": "image_testimonial",
+          "disabled": true,
+          "settings": {
+            "testimonial_image": "shopify://shop_images/Rectangle_6004.webp",
+            "testimonial_name": "Joe Rogan",
+            "testimonial_quote": "“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna.”"
+          }
+        }
+      },
+      "block_order": [
+        "text_testimonial_QJYMeG",
+        "text_testimonial_TFKGpx",
+        "text_testimonial_7a94VP",
+        "text_testimonial_BXKjXw",
+        "text_testimonial_F7LXtW",
+        "image_testimonial_yDiWXe",
+        "video_testimonial_HHdyAB",
+        "image_testimonial_c68ydJ"
+      ],
+      "settings": {
+        "section_title": "This will ruin other coffee for you.",
+        "title_size": 9
+      }
+    },
+    "subscribe_quick_agUatt": {
+      "type": "subscribe-quick",
+      "blocks": {
+        "product_AbXXpR": {
+          "type": "product",
+          "settings": {
+            "product": "whole-bean-coffee"
+          }
+        },
+        "product_aKDBYA": {
+          "type": "product",
+          "settings": {
+            "product": "whole-bean-dark-roast-coffee"
+          }
+        }
+      },
+      "block_order": [
+        "product_AbXXpR",
+        "product_aKDBYA"
+      ],
+      "name": "Quick Subscribe",
+      "settings": {
+        "image": "shopify://shop_images/unnamed_12.jpg",
+        "title": "Never.\nRun. Out.",
+        "subtitle": "Select from Danger's best-sellers or build a subscription that fuels your routine.",
+        "checkbox-stats": "Save 10% on every order\nFree shipping on 3 or more bags\nPause, change or cancel anytime",
+        "text": "<p>Looking for something else? <a href=\"/pages/subscribe\" title=\"Subscribe\">Build your own subscription box.</a></p>",
+        "accent_image": "shopify://shop_images/uuid-a02160b8-d165-479d-b51e-3f967ce8372d.svg"
+      }
+    },
+    "hero_zHpedW": {
+      "type": "hero",
+      "settings": {
+        "theme": "white",
+        "title": "Who knows what you might do?",
+        "title_size": 8,
+        "mobile_title_size": 16,
+        "subtitle": "",
+        "main_text": "<p>Your morning brew is doing more harm than good. After years of battling mineral loss and toxic mold exposure, I needed coffee that helped my body instead of depleting it. What if you could ditch the upset stomach, brain fog, and crash—and replace it with clean coffee that supports detox, hydration, energy, and focus? <br/><br/>That’s why I created Danger Coffee—a delicious, premium coffee and mineral supplement all in one. And of course, it’s mold-free. It’s coffee that makes your body and mind feel so good...who knows what you might do?</p>",
+        "main_text_mobile": "<p>What if you could ditch the upset stomach, brain fog, and crash—and replace it with clean coffee that supports detox, hydration, energy, and focus? That's why I created Danger Coffee.</p>",
+        "btn_label": "Dave's Story",
+        "btn_link": "shopify://pages/story",
+        "background_image": "shopify://shop_images/Dave.webp",
+        "bg_position": "contain",
+        "background_video": "",
+        "bottom_stats": false,
+        "show_dave": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "product_slideshow_PEUTAy",
+    "double_text_f7c7Bt",
+    "half_slider_zkA7ED",
+    "logo_grid_t69jWX",
+    "testimonials_yeiiQN",
+    "subscribe_quick_agUatt",
+    "hero_zHpedW"
+  ]
+}

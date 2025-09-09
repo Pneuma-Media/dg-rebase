@@ -1,0 +1,40 @@
+<div class="block-type-double-text">
+  <img src="{{ section.settings.background_image | img_url:'1200x' }}" class="bg-image" />
+  <div class="split container">
+    <div class="left">
+      {{ section.settings.richtext_1 }}
+    </div>
+    <div class="right">
+      {{ section.settings.richtext_2 }}
+      <a class="nav--links" href="#subs-product">SECURE YOUR OFFER</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CNDL - Double Text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "richtext_1",
+      "label": "Top Rich Text"
+    },
+    {
+      "type": "richtext",
+      "id": "richtext_2",
+      "label": "Bottom Rich Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Double Text"
+    }
+  ]
+}
+{% endschema %}

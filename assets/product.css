@@ -66,7 +66,7 @@
     .gallery-top .swiper-slide img,
     .gallery-top .swiper-slide video {
       width: 100%;
-      aspect-ratio: 1/0.9;
+      aspect-ratio: 1/1;
       display: block;
       object-fit: cover;
     }
@@ -103,13 +103,13 @@
     width:calc(50% - 20px);
 
     & > .text {
-      margin:10px 0 40px;
+      margin:20px 0 40px;
     }
 
     & .coffee-nav {
       display:flex;
       justify-content: space-between;
-      margin-bottom:15px;
+      margin-bottom:20px;
 
       & a {
         background:var(--color-white);
@@ -176,7 +176,7 @@
     }
 
     & .option-group {
-      margin-bottom:15px;
+      margin-bottom:20px;
 
       & button {
         padding-left:16px;
@@ -226,7 +226,6 @@
 
     & .product-atc button {
       width:100%;
-      margin-bottom: 15px;
     }
 
     & .option-buttons {
@@ -260,7 +259,7 @@
     & .top-meta {
       display:flex;
       align-items:end;
-      margin-top: 5px;
+      margin-top:18px;
       & .p.xl {
         margin-right:40px;
       }
@@ -289,7 +288,7 @@
       width:100%;
     }
     .product-intro h1 {
-      margin-bottom:5px;
+      margin-bottom:12px;
     }
 
 
@@ -305,11 +304,9 @@
     width:auto;
     margin-left:0;
     flex-grow:1;
-    margin-bottom:0;
+    margin-bottom:8px;
   }
-  .product-top {
-    margin-top:15px;
-  }
+  
   .product-top {
     & .product-form {
         & .qty-select {
@@ -320,6 +317,8 @@
         }
     }
   }
+
+
 }
 
 @media screen and (max-width:500px){

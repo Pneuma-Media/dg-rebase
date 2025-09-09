@@ -37,7 +37,7 @@
   <div class="the-image">
     <div class="inner">
       <div class="img-container">
-        <img src="{{ section.settings.image | img_url: '900x' }}" alt="Lifestyle shot of Aeropress brewing Danger Coffee for fresh, mold-free clean energy" />
+        <img src="{{ section.settings.image | img_url: '900x' }}" />
         {% if section.settings.button_label != blank %}
           <div class="img-bottom">
             <a href="{{ section.settings.button_url }}" class="button">{{ section.settings.button_label }}</a>

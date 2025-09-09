@@ -5,9 +5,7 @@
   <section watch-visibility>
 
     <div class="background">
-      {%-  assign alt =  section.settings.background_image.alt | default: 'Overhead shot of hands holding black coffee beside a Danger Coffee bag with red triangle logo.' %}
-    {%- assign widths = '198, 432, 642, 900, 1200' -%}
-    {{ section.settings.image | image_url: width: section.settings.image.width | image_tag: loading: 'lazy', widths: widths, alt: alt, title: alt }}
+      <img src="{{ section.settings.image | img_url:'1200x' }}" />
     </div>
 
     <div class="content">
@@ -29,7 +27,7 @@
               <div class="swiper-slide">
 
                 <div class="slide-inner">
-                  <img src="{{ block.settings.image | img_url: '400x' }}" alt="half-slider-image" loading="lazy" >
+                  <img src="{{ block.settings.image | img_url: '400x' }}" alt="">
                    <h4>{{ block.settings.title }}</h4>
                    {{ block.settings.the_text }}
                    {% if block.settings.button_link != blank %}

@@ -1,0 +1,102 @@
+<div class="block-type-logo-grid" id="{{ section.id }}">
+
+  <section>
+
+    
+    
+    
+
+    <h4>{{ section.settings.title }}</h4>
+
+
+    <div class="marquee-js logos-marquee">
+
+      <div>
+        <div class="logo-grid">
+          
+          {% for block in section.blocks %}
+            <span>
+              <img src="{{ block.settings.image | img_url: '300x' }}">
+            </span>
+          {% endfor %}
+        
+        </div>
+      </div>
+
+
+      <div>
+        <div class="logo-grid">
+          
+          {% for block in section.blocks %}
+            <span>
+              <img src="{{ block.settings.image | img_url: '300x' }}">
+            </span>
+          {% endfor %}
+        
+        </div>
+      </div>
+
+
+      <div>
+        <div class="logo-grid">
+          
+          {% for block in section.blocks %}
+            <span>
+              <img src="{{ block.settings.image | img_url: '300x' }}">
+            </span>
+          {% endfor %}
+        
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  
+
+</div>
+
+<script>
+  window.addEventListener('load', Marquee('.marquee-js.logos-marquee', 0.2))
+</script>
+
+
+{% schema %}
+{
+  "name": "CNDL - Logo Grid",
+  "tag": "section",
+  "class": "logo-grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Headline",
+    }
+  ],
+  "presets": [
+    {
+      "name": "CNDL - Logo Grid"
+    }
+  ],
+  "blocks": [
+     {
+       "name": "Logo",
+       "type": "logo",
+       "settings": [
+
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Logo",
+          },
+          {
+            "id":"link",
+            "label":"Link",
+            "type":"url"
+          }
+       ]
+     }
+   ]
+}
+{% endschema %}

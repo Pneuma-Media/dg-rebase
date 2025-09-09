@@ -4,7 +4,7 @@
   <div class="accordion-wrapper" id="accordion-{{ section.id }}">
     {% for block in section.blocks %}
       <div class="accordion-item {% if forloop.first %}open{% endif %}" data-accordion-index="{{ forloop.index0 }}">
-        <img src="{{ 'down-chevron.svg' | asset_url }}" class="chevron" alt="Down chevron icon for dropdown menus on Danger Coffee online store"/>
+        <img src="{{ 'down-chevron.svg' | asset_url }}" class="chevron"/>
         <div class="accordion-title h4">{{ block.settings.title }}</div>
         <div class="accordion-content">
           {{ block.settings.content }}
